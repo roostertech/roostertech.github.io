@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Independently verify data/questions.json by re-parsing each prompt and
+"""Independently verify data/number-systems.json by re-parsing each prompt and
 recomputing the correct answer, without reusing the generator's logic."""
 import json
 import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-questions = json.loads((root / "data" / "questions.json").read_text())
+questions = json.loads((root / "data" / "number-systems.json").read_text())
 BASE_NAME = {"binary": 2, "octal": 8, "decimal": 10, "hexadecimal": 16}
 
 

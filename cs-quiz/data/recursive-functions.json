@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(23).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 6) + 2</td><td>if x &gt; 10</td></tr><tr><td>(x)<sup>2</sup> + 1</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "32",
+      "30",
+      "28",
+      "26"
+    ],
+    "answer": "32",
+    "explanation": "f(23) = f(23 \u2212 6) + 2 = 32<br>f(17) = f(17 \u2212 6) + 2 = 30<br>f(11) = f(11 \u2212 6) + 2 = 28<br>f(5) = (5)<sup>2</sup> + 1 = 26<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 2,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(17).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 3) + 10</td><td>if x &gt; 8</td></tr><tr><td>(x)<sup>2</sup> \u2212 (x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "86",
+      "76",
+      "66",
+      "56"
+    ],
+    "answer": "86",
+    "explanation": "f(17) = f(17 \u2212 3) + 10 = 86<br>f(14) = f(14 \u2212 3) + 10 = 76<br>f(11) = f(11 \u2212 3) + 10 = 66<br>f(8) = (8)<sup>2</sup> \u2212 (8) = 56<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 3,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(15).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 2) + 1</td><td>if x &gt; 7</td></tr><tr><td>4</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "5"
+    ],
+    "answer": "8",
+    "explanation": "f(15) = f(15 \u2212 2) + 1 = 8<br>f(13) = f(13 \u2212 2) + 1 = 7<br>f(11) = f(11 \u2212 2) + 1 = 6<br>f(9) = f(9 \u2212 2) + 1 = 5<br>f(7) = 4 = 4<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 4,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(27).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 5) + 3</td><td>if x &gt; 12</td></tr><tr><td>2(x) \u2212 1</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "32",
+      "29",
+      "26",
+      "23"
+    ],
+    "answer": "32",
+    "explanation": "f(27) = f(27 \u2212 5) + 3 = 32<br>f(22) = f(22 \u2212 5) + 3 = 29<br>f(17) = f(17 \u2212 5) + 3 = 26<br>f(12) = 2(12) \u2212 1 = 23<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 5,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(21).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 4) \u2212 2</td><td>if x &gt; 9</td></tr><tr><td>(x)<sup>2</sup></td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "75",
+      "77",
+      "79",
+      "81"
+    ],
+    "answer": "75",
+    "explanation": "f(21) = f(21 \u2212 4) \u2212 2 = 75<br>f(17) = f(17 \u2212 4) \u2212 2 = 77<br>f(13) = f(13 \u2212 4) \u2212 2 = 79<br>f(9) = (9)<sup>2</sup> = 81<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 6,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(36).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 7) + 5</td><td>if x &gt; 15</td></tr><tr><td>3(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "60",
+      "55",
+      "50",
+      "45"
+    ],
+    "answer": "60",
+    "explanation": "f(36) = f(36 \u2212 7) + 5 = 60<br>f(29) = f(29 \u2212 7) + 5 = 55<br>f(22) = f(22 \u2212 7) + 5 = 50<br>f(15) = 3(15) = 45<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 7,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(18).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 3) \u2212 4</td><td>if x &gt; 6</td></tr><tr><td>(x) + 10</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "0",
+      "4",
+      "8",
+      "12"
+    ],
+    "answer": "0",
+    "explanation": "f(18) = f(18 \u2212 3) \u2212 4 = 0<br>f(15) = f(15 \u2212 3) \u2212 4 = 4<br>f(12) = f(12 \u2212 3) \u2212 4 = 8<br>f(9) = f(9 \u2212 3) \u2212 4 = 12<br>f(6) = (6) + 10 = 16<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 8,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(44).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 8) + 6</td><td>if x &gt; 20</td></tr><tr><td>(x)<sup>2</sup> \u2212 5(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "318",
+      "312",
+      "306",
+      "300"
+    ],
+    "answer": "318",
+    "explanation": "f(44) = f(44 \u2212 8) + 6 = 318<br>f(36) = f(36 \u2212 8) + 6 = 312<br>f(28) = f(28 \u2212 8) + 6 = 306<br>f(20) = (20)<sup>2</sup> \u2212 5(20) = 300<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 9,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(13).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 3) + x</td><td>if x &gt; 8</td></tr><tr><td>f(x + 1) \u2212 2</td><td>if 6 &lt; x \u2264 8</td></tr><tr><td>(x)<sup>2</sup> \u2212 (x)</td><td>if x \u2264 6</td></tr></table></div>",
+    "choices": [
+      "58",
+      "45",
+      "35",
+      "37"
+    ],
+    "answer": "58",
+    "explanation": "f(13) = f(13 \u2212 3) + 13 = 58<br>f(10) = f(10 \u2212 3) + 10 = 45<br>f(7) = f(7 + 1) \u2212 2 = 35<br>f(8) = f(8 + 1) \u2212 2 = 37<br>f(9) = f(9 \u2212 3) + 9 = 39<br>f(6) = (6)<sup>2</sup> \u2212 (6) = 30<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 10,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(12).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 2) + x</td><td>if x &gt; 5</td></tr><tr><td>f(x + 1) \u2212 4</td><td>if x &lt; 5</td></tr><tr><td>20</td><td>if x = 5</td></tr></table></div>",
+    "choices": [
+      "52",
+      "40",
+      "30",
+      "22"
+    ],
+    "answer": "52",
+    "explanation": "f(12) = f(12 \u2212 2) + 12 = 52<br>f(10) = f(10 \u2212 2) + 10 = 40<br>f(8) = f(8 \u2212 2) + 8 = 30<br>f(6) = f(6 \u2212 2) + 6 = 22<br>f(4) = f(4 + 1) \u2212 4 = 16<br>f(5) = 20 = 20<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 11,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(15).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 2) + 1</td><td>if x &gt; 7</td></tr><tr><td>f(x + 1) \u2212 2</td><td>if x &lt; 7</td></tr><tr><td>4</td><td>if x = 7</td></tr></table></div>",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "5"
+    ],
+    "answer": "8",
+    "explanation": "f(15) = f(15 \u2212 2) + 1 = 8<br>f(13) = f(13 \u2212 2) + 1 = 7<br>f(11) = f(11 \u2212 2) + 1 = 6<br>f(9) = f(9 \u2212 2) + 1 = 5<br>f(7) = 4 = 4<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 12,
+    "skill": "Recursive functions \u2014 one variable",
+    "prompt": "Find f(20).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x \u2212 5) + 3</td><td>if x &gt; 10</td></tr><tr><td>f(x + 1) \u2212 2</td><td>if 6 &lt; x \u2264 10</td></tr><tr><td>2(x) + 2</td><td>if x \u2264 6</td></tr></table></div>",
+    "choices": [
+      "21",
+      "18",
+      "15",
+      "17"
+    ],
+    "answer": "21",
+    "explanation": "f(20) = f(20 \u2212 5) + 3 = 21<br>f(15) = f(15 \u2212 5) + 3 = 18<br>f(10) = f(10 + 1) \u2212 2 = 15<br>f(11) = f(11 \u2212 5) + 3 = 17<br>f(6) = 2(6) + 2 = 14<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 13,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(4, 10).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x + 1, y \u2212 2) + 1</td><td>if x &lt; y</td></tr><tr><td>2f(x + 2, y \u2212 1) \u2212 2</td><td>if x = y</td></tr><tr><td>3\u00b7x \u2212 4\u00b7y</td><td>if x &gt; y</td></tr></table></div>",
+    "choices": [
+      "8",
+      "7",
+      "6",
+      "4"
+    ],
+    "answer": "8",
+    "explanation": "f(4, 10) = f(4 + 1, 10 \u2212 2) + 1 = 8<br>f(5, 8) = f(5 + 1, 8 \u2212 2) + 1 = 7<br>f(6, 6) = 2f(6 + 2, 6 \u2212 1) \u2212 2 = 6<br>f(8, 5) = 3\u00b78 \u2212 4\u00b75 = 4<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 14,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(12, 3).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x \u2212 3, y + 2) \u2212 1</td><td>if x &gt; y</td></tr><tr><td>y + x</td><td>if x = y</td></tr><tr><td>f(2\u00b7x + 1, y \u2212 4) + 1</td><td>if x &lt; y</td></tr></table></div>",
+    "choices": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "answer": "11",
+    "explanation": "f(12, 3) = f(12 \u2212 3, 3 + 2) \u2212 1 = 11<br>f(9, 5) = f(9 \u2212 3, 5 + 2) \u2212 1 = 12<br>f(6, 7) = f(2\u00b76 + 1, 7 \u2212 4) + 1 = 13<br>f(13, 3) = f(13 \u2212 3, 3 + 2) \u2212 1 = 12<br>f(10, 5) = f(10 \u2212 3, 5 + 2) \u2212 1 = 13<br>f(7, 7) = 7 + 7 = 14<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 15,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(2, 11).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x + 2, y \u2212 3) + 2</td><td>if x &lt; y</td></tr><tr><td>f(x \u2212 1, y) \u2212 3</td><td>if x = y</td></tr><tr><td>2\u00b7x + 5\u00b7y</td><td>if x &gt; y</td></tr></table></div>",
+    "choices": [
+      "41",
+      "39",
+      "37",
+      "42"
+    ],
+    "answer": "41",
+    "explanation": "f(2, 11) = f(2 + 2, 11 \u2212 3) + 2 = 41<br>f(4, 8) = f(4 + 2, 8 \u2212 3) + 2 = 39<br>f(6, 5) = 2\u00b76 + 5\u00b75 = 37<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 16,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(9, 4).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x \u2212 2, y + 1) \u2212 3</td><td>if x &gt; y</td></tr><tr><td>f(x + 2, y \u2212 2) + 1</td><td>if x = y</td></tr><tr><td>x<sup>2</sup> \u2212 3\u00b7y</td><td>if x &lt; y</td></tr></table></div>",
+    "choices": [
+      "1",
+      "4",
+      "7",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "f(9, 4) = f(9 \u2212 2, 4 + 1) \u2212 3 = 1<br>f(7, 5) = f(7 \u2212 2, 5 + 1) \u2212 3 = 4<br>f(5, 6) = 5<sup>2</sup> \u2212 3\u00b76 = 7<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 17,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(3, 9).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x + 3, y \u2212 1) \u2212 2</td><td>if x &lt; y</td></tr><tr><td>x\u00b7y \u2212 5</td><td>if x = y</td></tr><tr><td>4\u00b7x \u2212 y</td><td>if x &gt; y</td></tr></table></div>",
+    "choices": [
+      "25",
+      "27",
+      "29",
+      "26"
+    ],
+    "answer": "25",
+    "explanation": "f(3, 9) = f(3 + 3, 9 \u2212 1) \u2212 2 = 25<br>f(6, 8) = f(6 + 3, 8 \u2212 1) \u2212 2 = 27<br>f(9, 7) = 4\u00b79 \u2212 7 = 29<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 18,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(8, 2).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x \u2212 1, y + 3) + 4</td><td>if x &gt; y</td></tr><tr><td>2\u00b7y \u2212 x</td><td>if x = y</td></tr><tr><td>x + 2\u00b7y</td><td>if x &lt; y</td></tr></table></div>",
+    "choices": [
+      "30",
+      "26",
+      "22",
+      "31"
+    ],
+    "answer": "30",
+    "explanation": "f(8, 2) = f(8 \u2212 1, 2 + 3) + 4 = 30<br>f(7, 5) = f(7 \u2212 1, 5 + 3) + 4 = 26<br>f(6, 8) = 6 + 2\u00b78 = 22<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 19,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(5, 11).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x + 2, y \u2212 2) \u2212 1</td><td>if x &lt; y</td></tr><tr><td>f(x + 1, y + 1) + 2</td><td>if x = y</td></tr><tr><td>5\u00b7x \u2212 2\u00b7y</td><td>if x &gt; y</td></tr></table></div>",
+    "choices": [
+      "29",
+      "30",
+      "31",
+      "28"
+    ],
+    "answer": "29",
+    "explanation": "f(5, 11) = f(5 + 2, 11 \u2212 2) \u2212 1 = 29<br>f(7, 9) = f(7 + 2, 9 \u2212 2) \u2212 1 = 30<br>f(9, 7) = 5\u00b79 \u2212 2\u00b77 = 31<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 20,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(14, 5).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x \u2212 4, y + 2) + 3</td><td>if x &gt; y</td></tr><tr><td>3\u00b7y + 1</td><td>if x = y</td></tr><tr><td>2\u00b7x \u2212 3\u00b7y</td><td>if x &lt; y</td></tr></table></div>",
+    "choices": [
+      "-9",
+      "-12",
+      "-15",
+      "-8"
+    ],
+    "answer": "-9",
+    "explanation": "f(14, 5) = f(14 \u2212 4, 5 + 2) + 3 = -9<br>f(10, 7) = f(10 \u2212 4, 7 + 2) + 3 = -12<br>f(6, 9) = 2\u00b76 \u2212 3\u00b79 = -15<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 21,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(4, 13).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x + 1, y \u2212 3) + 5</td><td>if x &lt; y</td></tr><tr><td>x<sup>2</sup> + y</td><td>if x = y</td></tr><tr><td>6\u00b7x \u2212 y</td><td>if x &gt; y</td></tr></table></div>",
+    "choices": [
+      "53",
+      "48",
+      "43",
+      "38"
+    ],
+    "answer": "53",
+    "explanation": "f(4, 13) = f(4 + 1, 13 \u2212 3) + 5 = 53<br>f(5, 10) = f(5 + 1, 10 \u2212 3) + 5 = 48<br>f(6, 7) = f(6 + 1, 7 \u2212 3) + 5 = 43<br>f(7, 4) = 6\u00b77 \u2212 4 = 38<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 22,
+    "skill": "Recursive functions \u2014 two variables",
+    "prompt": "Find f(11, 6).<br><div class=\"piecewise\"><span>f(x, y) =</span><table><tr><td>f(x \u2212 2, y + 4) \u2212 2</td><td>if x &gt; y</td></tr><tr><td>4\u00b7x \u2212 y</td><td>if x = y</td></tr><tr><td>x\u00b7y \u2212 10</td><td>if x &lt; y</td></tr></table></div>",
+    "choices": [
+      "78",
+      "80",
+      "79",
+      "77"
+    ],
+    "answer": "78",
+    "explanation": "f(11, 6) = f(11 \u2212 2, 6 + 4) \u2212 2 = 78<br>f(9, 10) = 9\u00b710 \u2212 10 = 80<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 23,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(200))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/5] \u2212 2) + 10</td><td>if x &gt; 20</td></tr><tr><td>f([x/3] + 2) \u2212 5</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "4",
+      "27",
+      "14",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "f(200): f(200) = f([200/5] \u2212 2) + 10 = 27; f(38) = f([38/5] \u2212 2) + 10 = 17; f(5) = [5/2] + 5 = 7<br>f(27): f(27) = f([27/5] \u2212 2) + 10 = 14; f(3) = [3/2] + 3 = 4<br>f(14): f(14) = f([14/3] + 2) \u2212 5 = 4; f(6) = [6/2] + 6 = 9<br>So f(f(f(200))) = f(f(27)) = f(14) = 4."
+  },
+  {
+    "id": 24,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(150))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/5] \u2212 2) + 10</td><td>if x &gt; 20</td></tr><tr><td>f([x/3] + 2) \u2212 5</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "4",
+      "24",
+      "13",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "f(150): f(150) = f([150/5] \u2212 2) + 10 = 24; f(28) = f([28/5] \u2212 2) + 10 = 14; f(3) = [3/2] + 3 = 4<br>f(24): f(24) = f([24/5] \u2212 2) + 10 = 13; f(2) = [2/2] + 2 = 3<br>f(13): f(13) = f([13/3] + 2) \u2212 5 = 4; f(6) = [6/2] + 6 = 9<br>So f(f(f(150))) = f(f(24)) = f(13) = 4."
+  },
+  {
+    "id": 25,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(320))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/4] \u2212 3) + 8</td><td>if x &gt; 20</td></tr><tr><td>f([x/2] + 1) \u2212 4</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "6",
+      "25",
+      "12",
+      "7"
+    ],
+    "answer": "6",
+    "explanation": "f(320): f(320) = f([320/4] \u2212 3) + 8 = 25; f(77) = f([77/4] \u2212 3) + 8 = 17; f(16) = f([16/2] + 1) \u2212 4 = 9; f(9) = [9/2] + 9 = 13<br>f(25): f(25) = f([25/4] \u2212 3) + 8 = 12; f(3) = [3/2] + 3 = 4<br>f(12): f(12) = f([12/2] + 1) \u2212 4 = 6; f(7) = [7/2] + 7 = 10<br>So f(f(f(320))) = f(f(25)) = f(12) = 6."
+  },
+  {
+    "id": 26,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(96))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/3] \u2212 1) + 6</td><td>if x &gt; 20</td></tr><tr><td>f([x/2] + 3) \u2212 2</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "8",
+      "25",
+      "16",
+      "9"
+    ],
+    "answer": "8",
+    "explanation": "f(96): f(96) = f([96/3] \u2212 1) + 6 = 25; f(31) = f([31/3] \u2212 1) + 6 = 19; f(9) = [9/2] + 9 = 13<br>f(25): f(25) = f([25/3] \u2212 1) + 6 = 16; f(7) = [7/2] + 7 = 10<br>f(16): f(16) = f([16/2] + 3) \u2212 2 = 8; f(11) = f([11/2] + 3) \u2212 2 = 10; f(8) = [8/2] + 8 = 12<br>So f(f(f(96))) = f(f(25)) = f(16) = 8."
+  },
+  {
+    "id": 27,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(500))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/5] \u2212 4) + 12</td><td>if x &gt; 20</td></tr><tr><td>f([x/4] + 2) \u2212 6</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "1",
+      "25",
+      "13",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "f(500): f(500) = f([500/5] \u2212 4) + 12 = 25; f(96) = f([96/5] \u2212 4) + 12 = 13; f(15) = f([15/4] + 2) \u2212 6 = 1; f(5) = [5/2] + 5 = 7<br>f(25): f(25) = f([25/5] \u2212 4) + 12 = 13; f(1) = [1/2] + 1 = 1<br>f(13): f(13) = f([13/4] + 2) \u2212 6 = 1; f(5) = [5/2] + 5 = 7<br>So f(f(f(500))) = f(f(25)) = f(13) = 1."
+  },
+  {
+    "id": 28,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "[x] = greatest integer less than or equal to x.<br>Find f(f(f(180))).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/6] \u2212 2) + 9</td><td>if x &gt; 20</td></tr><tr><td>f([x/3] + 1) \u2212 3</td><td>if 10 \u2264 x \u2264 20</td></tr><tr><td>[x/2] + x</td><td>if x &lt; 10</td></tr></table></div>",
+    "choices": [
+      "3",
+      "21",
+      "10",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "f(180): f(180) = f([180/6] \u2212 2) + 9 = 21; f(28) = f([28/6] \u2212 2) + 9 = 12; f(2) = [2/2] + 2 = 3<br>f(21): f(21) = f([21/6] \u2212 2) + 9 = 10; f(1) = [1/2] + 1 = 1<br>f(10): f(10) = f([10/3] + 1) \u2212 3 = 3; f(4) = [4/2] + 4 = 6<br>So f(f(f(180))) = f(f(21)) = f(10) = 3."
+  },
+  {
+    "id": 29,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(36).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) \u2212 3</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) + 4</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>(x)<sup>2</sup></td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "75",
+      "78",
+      "81",
+      "76"
+    ],
+    "answer": "75",
+    "explanation": "f(36) = f(36/2) \u2212 3 = 75<br>f(18) = f(18/2) \u2212 3 = 78<br>f(9) = (9)<sup>2</sup> = 81<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 30,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(48).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) \u2212 2</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) + 5</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>3(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "12",
+      "14",
+      "16",
+      "18"
+    ],
+    "answer": "12",
+    "explanation": "f(48) = f(48/2) \u2212 2 = 12<br>f(24) = f(24/2) \u2212 2 = 14<br>f(12) = f(12/2) \u2212 2 = 16<br>f(6) = 3(6) = 18<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 31,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(27).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) + 4</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) \u2212 3</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>(x)<sup>2</sup> \u2212 2(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "40",
+      "43",
+      "39",
+      "35"
+    ],
+    "answer": "40",
+    "explanation": "f(27) = f(27 + 1) \u2212 3 = 40<br>f(28) = f(28/2) + 4 = 43<br>f(14) = f(14/2) + 4 = 39<br>f(7) = (7)<sup>2</sup> \u2212 2(7) = 35<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 32,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(64).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) \u2212 5</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) + 6</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>2(x) + 1</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "2",
+      "7",
+      "12",
+      "17"
+    ],
+    "answer": "2",
+    "explanation": "f(64) = f(64/2) \u2212 5 = 2<br>f(32) = f(32/2) \u2212 5 = 7<br>f(16) = f(16/2) \u2212 5 = 12<br>f(8) = 2(8) + 1 = 17<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 33,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(45).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) + 2</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) \u2212 4</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>(x)<sup>2</sup> + (x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "550",
+      "554",
+      "552",
+      "551"
+    ],
+    "answer": "550",
+    "explanation": "f(45) = f(45 + 1) \u2212 4 = 550<br>f(46) = f(46/2) + 2 = 554<br>f(23) = (23)<sup>2</sup> + (23) = 552<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 34,
+    "skill": "Recursive functions \u2014 even / odd / prime",
+    "prompt": "Find f(80).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(x/2) \u2212 1</td><td>if x is even and x &gt; 10</td></tr><tr><td>f(x + 1) + 3</td><td>if x is odd, not prime, and x &gt; 10</td></tr><tr><td>5(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "47",
+      "48",
+      "49",
+      "50"
+    ],
+    "answer": "47",
+    "explanation": "f(80) = f(80/2) \u2212 1 = 47<br>f(40) = f(40/2) \u2212 1 = 48<br>f(20) = f(20/2) \u2212 1 = 49<br>f(10) = 5(10) = 50<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 35,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "Find f(8).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(f(x \u2212 3)) + 3</td><td>if x &gt; 0</td></tr><tr><td>(x)<sup>2</sup> \u2212 2</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "8",
+      "5",
+      "2",
+      "-1"
+    ],
+    "answer": "8",
+    "explanation": "f(8) = f(f(8 \u2212 3)) + 3 = 8<br>f(5) = f(f(5 \u2212 3)) + 3 = 5<br>f(2) = f(f(2 \u2212 3)) + 3 = 2<br>f(-1) = (-1)<sup>2</sup> \u2212 2 = -1<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 36,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "Find f(11).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(f(x \u2212 2)) + 4</td><td>if x &gt; 0</td></tr><tr><td>(x) \u2212 2</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "9",
+      "7",
+      "5",
+      "3"
+    ],
+    "answer": "9",
+    "explanation": "f(11) = f(f(11 \u2212 2)) + 4 = 9<br>f(9) = f(f(9 \u2212 2)) + 4 = 7<br>f(7) = f(f(7 \u2212 2)) + 4 = 5<br>f(5) = f(f(5 \u2212 2)) + 4 = 3<br>f(3) = f(f(3 \u2212 2)) + 4 = 1<br>f(1) = f(f(1 \u2212 2)) + 4 = -1<br>f(-1) = (-1) \u2212 2 = -3<br>f(-3) = (-3) \u2212 2 = -5<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 37,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "Find f(11).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(f(x \u2212 4)) \u2212 1</td><td>if x &gt; 0</td></tr><tr><td>(x) \u2212 2</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "-12",
+      "-9",
+      "-6",
+      "-3"
+    ],
+    "answer": "-12",
+    "explanation": "f(11) = f(f(11 \u2212 4)) \u2212 1 = -12<br>f(7) = f(f(7 \u2212 4)) \u2212 1 = -9<br>f(3) = f(f(3 \u2212 4)) \u2212 1 = -6<br>f(-1) = (-1) \u2212 2 = -3<br>f(-3) = (-3) \u2212 2 = -5<br>f(-6) = (-6) \u2212 2 = -8<br>f(-9) = (-9) \u2212 2 = -11<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 38,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "Find f(8).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(f(x \u2212 3)) + 5</td><td>if x &gt; 0</td></tr><tr><td>(x) \u2212 2</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "6",
+      "3",
+      "0",
+      "-3"
+    ],
+    "answer": "6",
+    "explanation": "f(8) = f(f(8 \u2212 3)) + 5 = 6<br>f(5) = f(f(5 \u2212 3)) + 5 = 3<br>f(2) = f(f(2 \u2212 3)) + 5 = 0<br>f(-1) = (-1) \u2212 2 = -3<br>f(-3) = (-3) \u2212 2 = -5<br>f(0) = (0) \u2212 2 = -2<br>f(3) = f(f(3 \u2212 3)) + 5 = 1<br>f(-2) = (-2) \u2212 2 = -4<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 39,
+    "skill": "Recursive functions \u2014 nested calls",
+    "prompt": "Find f(9).<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f(f(x \u2212 3)) + 3</td><td>if x &gt; 0</td></tr><tr><td>\u2212(x)</td><td>if otherwise</td></tr></table></div>",
+    "choices": [
+      "9",
+      "6",
+      "3",
+      "0"
+    ],
+    "answer": "9",
+    "explanation": "f(9) = f(f(9 \u2212 3)) + 3 = 9<br>f(6) = f(f(6 \u2212 3)) + 3 = 6<br>f(3) = f(f(3 \u2212 3)) + 3 = 3<br>f(0) = \u2212(0) = 0<br>Now substitute backwards to get the answer."
+  },
+  {
+    "id": 40,
+    "skill": "Recursive functions \u2014 digits",
+    "prompt": "Find f(4827). ([x/10] drops the last digit; the added term is that digit.)<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/10]) + 'last digit'</td><td>if x &gt; 0</td></tr><tr><td>0</td><td>if x = 0</td></tr></table></div>",
+    "choices": [
+      "21",
+      "14",
+      "12",
+      "4"
+    ],
+    "answer": "21",
+    "explanation": "f(4827) = f([4827/10]) + 7 = 21<br>f(482) = f([482/10]) + 2 = 14<br>f(48) = f([48/10]) + 8 = 12<br>f(4) = f([4/10]) + 4 = 4<br>f(0) = 0 = 0<br>Now substitute backwards."
+  },
+  {
+    "id": 41,
+    "skill": "Recursive functions \u2014 digits",
+    "prompt": "Find f(90314). ([x/10] drops the last digit; the added term is that digit.)<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/10]) + 'last digit'</td><td>if x &gt; 0</td></tr><tr><td>0</td><td>if x = 0</td></tr></table></div>",
+    "choices": [
+      "17",
+      "13",
+      "12",
+      "9"
+    ],
+    "answer": "17",
+    "explanation": "f(90314) = f([90314/10]) + 4 = 17<br>f(9031) = f([9031/10]) + 1 = 13<br>f(903) = f([903/10]) + 3 = 12<br>f(90) = f([90/10]) + 0 = 9<br>f(9) = f([9/10]) + 9 = 9<br>f(0) = 0 = 0<br>Now substitute backwards."
+  },
+  {
+    "id": 42,
+    "skill": "Recursive functions \u2014 digits",
+    "prompt": "Find f(70707). (This counts how many digits of x are 7.)<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/10]) + '1 if last digit is 7, else 0'</td><td>if x &gt; 0</td></tr><tr><td>0</td><td>if x = 0</td></tr></table></div>",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": "3",
+    "explanation": "f(70707) = f([70707/10]) + 1 = 3<br>f(7070) = f([7070/10]) + 0 = 2<br>f(707) = f([707/10]) + 1 = 2<br>f(70) = f([70/10]) + 0 = 1<br>f(7) = f([7/10]) + 1 = 1<br>f(0) = 0 = 0<br>Now substitute backwards."
+  },
+  {
+    "id": 43,
+    "skill": "Recursive functions \u2014 digits",
+    "prompt": "Find f(2345). (This multiplies the digits of x.)<br><div class=\"piecewise\"><span>f(x) =</span><table><tr><td>f([x/10]) \u00d7 'last digit'</td><td>if x &gt; 0</td></tr><tr><td>1</td><td>if x = 0</td></tr></table></div>",
+    "choices": [
+      "120",
+      "60",
+      "24",
+      "100"
+    ],
+    "answer": "120",
+    "explanation": "f(2345) = f([2345/10]) \u00d7 5 = 120<br>f(234) = f([234/10]) \u00d7 4 = 24<br>f(23) = f([23/10]) \u00d7 3 = 6<br>f(2) = f([2/10]) \u00d7 2 = 2<br>f(0) = 1 = 1<br>Now substitute backwards."
+  },
+  {
+    "id": 44,
+    "skill": "Recursive functions \u2014 growth",
+    "prompt": "An amoeba is placed in a jar at noon. It splits into two amoebas at midnight, and this repeats every 12 hours for each amoeba. How many days will it take to have at least 1000 amoebas?",
+    "choices": [
+      "5",
+      "4.5",
+      "5.5",
+      "6"
+    ],
+    "answer": "5",
+    "explanation": "The count multiplies by 2 each step: after 0 days: 1; after 0.5 days: 2; after 1 days: 4; after 1.5 days: 8; after 2 days: 16; after 2.5 days: 32; after 3 days: 64; after 3.5 days: 128; after 4 days: 256; after 4.5 days: 512; after 5 days: 1024. The first count reaching 1000 gives the answer: 5 days."
+  },
+  {
+    "id": 45,
+    "skill": "Recursive functions \u2014 growth",
+    "prompt": "A bacteria culture doubles every 3 hours. Starting with 1 bacterium, how many hours until there are at least 500 bacteria?",
+    "choices": [
+      "27",
+      "24",
+      "30",
+      "26"
+    ],
+    "answer": "27",
+    "explanation": "The count multiplies by 2 each step: after 0 hours: 1; after 3 hours: 2; after 6 hours: 4; after 9 hours: 8; after 12 hours: 16; after 15 hours: 32; after 18 hours: 64; after 21 hours: 128; after 24 hours: 256; after 27 hours: 512. The first count reaching 500 gives the answer: 27 hours."
+  },
+  {
+    "id": 46,
+    "skill": "Recursive functions \u2014 growth",
+    "prompt": "A sheet of paper is folded in half repeatedly, doubling the number of layers each time. Starting with 1 layer, how many folds until there are at least 200 layers?",
+    "choices": [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "answer": "8",
+    "explanation": "The count multiplies by 2 each step: after 0 folds: 1; after 1 folds: 2; after 2 folds: 4; after 3 folds: 8; after 4 folds: 16; after 5 folds: 32; after 6 folds: 64; after 7 folds: 128; after 8 folds: 256. The first count reaching 200 gives the answer: 8 folds."
+  },
+  {
+    "id": 47,
+    "skill": "Recursive functions \u2014 growth",
+    "prompt": "A rumor spreads so that the number of people who know it triples every day. Starting with 1 person, how many days until at least 700 people know it?",
+    "choices": [
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    "answer": "6",
+    "explanation": "The count multiplies by 3 each step: after 0 days: 1; after 1 days: 3; after 2 days: 9; after 3 days: 27; after 4 days: 81; after 5 days: 243; after 6 days: 729. The first count reaching 700 gives the answer: 6 days."
+  },
+  {
+    "id": 48,
+    "skill": "Recursive functions \u2014 sequences",
+    "prompt": "A sequence is defined by f(1) = 1, f(2) = 1, and f(n) = f(n \u2212 1) + f(n \u2212 2) for n &gt; 2. Find f(9).",
+    "choices": [
+      "34",
+      "21",
+      "13",
+      "35"
+    ],
+    "answer": "34",
+    "explanation": "Build the sequence from the start: f(1) = 1, f(2) = 1, f(3) = 2, f(4) = 3, f(5) = 5, f(6) = 8, f(7) = 13, f(8) = 21, f(9) = 34. So f(9) = 34."
+  },
+  {
+    "id": 49,
+    "skill": "Recursive functions \u2014 sequences",
+    "prompt": "A sequence is defined by f(1) = 2, f(2) = 3, and f(n) = f(n \u2212 1) + f(n \u2212 2) for n &gt; 2. Find f(8).",
+    "choices": [
+      "55",
+      "34",
+      "21",
+      "56"
+    ],
+    "answer": "55",
+    "explanation": "Build the sequence from the start: f(1) = 2, f(2) = 3, f(3) = 5, f(4) = 8, f(5) = 13, f(6) = 21, f(7) = 34, f(8) = 55. So f(8) = 55."
+  },
+  {
+    "id": 50,
+    "skill": "Recursive functions \u2014 sequences",
+    "prompt": "A sequence is defined by f(1) = 1, f(2) = 2, and f(n) = 2\u00b7f(n \u2212 1) + f(n \u2212 2) for n &gt; 2. Find f(8).",
+    "choices": [
+      "408",
+      "169",
+      "70",
+      "409"
+    ],
+    "answer": "408",
+    "explanation": "Build the sequence from the start: f(1) = 1, f(2) = 2, f(3) = 5, f(4) = 12, f(5) = 29, f(6) = 70, f(7) = 169, f(8) = 408. So f(8) = 408."
+  }
+]

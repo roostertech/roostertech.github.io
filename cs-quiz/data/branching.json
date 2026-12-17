@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 8: B = 4: C = 9: D = 9\nIF 21 \u2264 A THEN C = D - 1 ELSE D = 3 * B\nD = D + A: B = B + 9: A = 2 * D\nIF ((B - C) \u2265 A) AND ((C + 9) &gt; (3 * D)) THEN A = A + 5 ELSE B = C\nB = D + A: A = A + 3: D = 2 * C\nIF (A + 7) &gt; B THEN D = D + 9 ELSE C = 3 * A\nIF B &gt; (B - A) THEN D = 3 * A ELSE D = A\nEND</pre>",
+    "choices": [
+      "A = 43, B = 60, C = 129, D = 129",
+      "A = 48, B = 65, C = 144, D = 144",
+      "A = 37, B = 51, C = 111, D = 111",
+      "A = 43, B = 60, C = 129, D = 43"
+    ],
+    "answer": "A = 43, B = 60, C = 129, D = 129",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>8</td><td>4</td><td>9</td><td>9</td></tr><tr><td>IF 21 \u2264 A \u2192 false: D = 3 * B</td><td>8</td><td>4</td><td>9</td><td>12</td></tr><tr><td>D = D + A: B = B + 9: A = 2 * D</td><td>40</td><td>13</td><td>9</td><td>20</td></tr><tr><td>IF ((B - C) \u2265 A) AND ((C + 9) &gt; (3 * D)) \u2192 false: B = C</td><td>40</td><td>9</td><td>9</td><td>20</td></tr><tr><td>B = D + A: A = A + 3: D = 2 * C</td><td>43</td><td>60</td><td>9</td><td>18</td></tr><tr><td>IF (A + 7) &gt; B \u2192 false: C = 3 * A</td><td>43</td><td>60</td><td>129</td><td>18</td></tr><tr><td>IF B &gt; (B - A) \u2192 true: D = 3 * A</td><td>43</td><td>60</td><td>129</td><td>129</td></tr></table>"
+  },
+  {
+    "id": 2,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 12: B = 6: C = 11: D = 5: E = 6\nIF (B - 8) &gt; C THEN B = C + 8 ELSE D = 3 * C\nIF ((E - 1) &lt; (A - E)) AND ((D - A) &gt; D) THEN D = E + B ELSE D = D + 5\nIF (D - C) &lt; B THEN C = B ELSE D = E - A\nIF E \u2265 (4 * D) THEN E = B + A ELSE E = 2 * A\nEND</pre>",
+    "choices": [
+      "A = 12, B = 6, C = 11, D = -6, E = 18",
+      "A = 12, B = 6, C = 11, D = -6, E = 24",
+      "A = 12, B = 6, C = 6, D = 12, E = 24",
+      "A = 12, B = 19, C = 19, D = 10, E = 24"
+    ],
+    "answer": "A = 12, B = 6, C = 11, D = -6, E = 18",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>12</td><td>6</td><td>11</td><td>5</td><td>6</td></tr><tr><td>IF (B - 8) &gt; C \u2192 false: D = 3 * C</td><td>12</td><td>6</td><td>11</td><td>33</td><td>6</td></tr><tr><td>IF ((E - 1) &lt; (A - E)) AND ((D - A) &gt; D) \u2192 false: D = D + 5</td><td>12</td><td>6</td><td>11</td><td>38</td><td>6</td></tr><tr><td>IF (D - C) &lt; B \u2192 false: D = E - A</td><td>12</td><td>6</td><td>11</td><td>-6</td><td>6</td></tr><tr><td>IF E \u2265 (4 * D) \u2192 true: E = B + A</td><td>12</td><td>6</td><td>11</td><td>-6</td><td>18</td></tr></table>"
+  },
+  {
+    "id": 3,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 6: B = 9: C = 5: D = 9\nIF (A + B) &lt; 26 THEN D = D + 7 ELSE C = 3 * A\nIF (2 * A) \u2265 (3 * B) THEN C = 3 * A ELSE D = A + D\nIF (B - C) &lt; C THEN D = D + 1 ELSE C = 3 * A\nB = D + A: A = A + 9: D = C + D\nIF B \u2264 C THEN A = A - 6 ELSE A = C + 11\nIF (B - A) &gt; A THEN C = A - 3 ELSE B = B + 7\nEND</pre>",
+    "choices": [
+      "A = 16, B = 36, C = 5, D = 28",
+      "A = 9, B = 29, C = 6, D = 28",
+      "A = 16, B = 29, C = 13, D = 28",
+      "A = 29, B = 29, C = 18, D = 34"
+    ],
+    "answer": "A = 16, B = 36, C = 5, D = 28",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>6</td><td>9</td><td>5</td><td>9</td></tr><tr><td>IF (A + B) &lt; 26 \u2192 true: D = D + 7</td><td>6</td><td>9</td><td>5</td><td>16</td></tr><tr><td>IF (2 * A) \u2265 (3 * B) \u2192 false: D = A + D</td><td>6</td><td>9</td><td>5</td><td>22</td></tr><tr><td>IF (B - C) &lt; C \u2192 true: D = D + 1</td><td>6</td><td>9</td><td>5</td><td>23</td></tr><tr><td>B = D + A: A = A + 9: D = C + D</td><td>15</td><td>29</td><td>5</td><td>28</td></tr><tr><td>IF B \u2264 C \u2192 false: A = C + 11</td><td>16</td><td>29</td><td>5</td><td>28</td></tr><tr><td>IF (B - A) &gt; A \u2192 false: B = B + 7</td><td>16</td><td>36</td><td>5</td><td>28</td></tr></table>"
+  },
+  {
+    "id": 4,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 11: B = 9: C = 2: D = 5\nIF (D - 7) \u2265 (B + 4) THEN C = D + 9 ELSE D = D - 3\nIF C &lt; (B - D) THEN A = A + 1 ELSE D = D - 9\nIF (B &lt; (2 * C)) AND (B &gt; (3 * A)) THEN D = D + B ELSE D = D + 6\nIF (C = B) OR ((2 * B) = (A - 3)) THEN A = A + 8 ELSE B = B - 8\nIF (C \u2265 20) OR ((B + C) &gt; 11) THEN B = C - B ELSE C = C + 7\nEND</pre>",
+    "choices": [
+      "A = 12, B = 1, C = 9, D = 8",
+      "A = 12, B = 1, C = 9, D = 11",
+      "A = 12, B = 1, C = 2, D = 8",
+      "A = 11, B = 1, C = 9, D = -1"
+    ],
+    "answer": "A = 12, B = 1, C = 9, D = 8",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>11</td><td>9</td><td>2</td><td>5</td></tr><tr><td>IF (D - 7) \u2265 (B + 4) \u2192 false: D = D - 3</td><td>11</td><td>9</td><td>2</td><td>2</td></tr><tr><td>IF C &lt; (B - D) \u2192 true: A = A + 1</td><td>12</td><td>9</td><td>2</td><td>2</td></tr><tr><td>IF (B &lt; (2 * C)) AND (B &gt; (3 * A)) \u2192 false: D = D + 6</td><td>12</td><td>9</td><td>2</td><td>8</td></tr><tr><td>IF (C = B) OR ((2 * B) = (A - 3)) \u2192 false: B = B - 8</td><td>12</td><td>1</td><td>2</td><td>8</td></tr><tr><td>IF (C \u2265 20) OR ((B + C) &gt; 11) \u2192 false: C = C + 7</td><td>12</td><td>1</td><td>9</td><td>8</td></tr></table>"
+  },
+  {
+    "id": 5,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 1: B = 9: C = 2\nIF (B - 3) \u2265 C THEN C = 3 * B ELSE B = C + A\nIF B &gt; A THEN C = 2 * C ELSE C = A - 12\nIF (B - A) = (3 * B) THEN B = B + 1 ELSE C = C + 7\nIF 12 &gt; C THEN C = 2 * B ELSE A = A - 7\nEND</pre>",
+    "choices": [
+      "A = -6, B = 9, C = 61",
+      "A = -6, B = 10, C = 54",
+      "A = 1, B = 9, C = 18",
+      "A = 1, B = 3, C = 6"
+    ],
+    "answer": "A = -6, B = 9, C = 61",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>1</td><td>9</td><td>2</td></tr><tr><td>IF (B - 3) \u2265 C \u2192 true: C = 3 * B</td><td>1</td><td>9</td><td>27</td></tr><tr><td>IF B &gt; A \u2192 true: C = 2 * C</td><td>1</td><td>9</td><td>54</td></tr><tr><td>IF (B - A) = (3 * B) \u2192 false: C = C + 7</td><td>1</td><td>9</td><td>61</td></tr><tr><td>IF 12 &gt; C \u2192 false: A = A - 7</td><td>-6</td><td>9</td><td>61</td></tr></table>"
+  },
+  {
+    "id": 6,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 11: B = 4: C = 7: D = 9\nIF A &gt; 10 THEN B = D + A ELSE D = B + C\nC = A: A = 2 * D: D = B + 7\nIF (B + D) &lt; (D - 9) THEN A = A + 2 ELSE A = A + 1\nB = B - 3: D = D - 4: C = D - 10\nIF 20 &gt; 22 THEN B = C - 3 ELSE D = B + 12\nEND</pre>",
+    "choices": [
+      "A = 19, B = 17, C = 13, D = 29",
+      "A = 20, B = 17, C = 13, D = 29",
+      "A = 19, B = 10, C = 13, D = 23",
+      "A = 23, B = 1, C = -3, D = 13"
+    ],
+    "answer": "A = 19, B = 17, C = 13, D = 29",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>11</td><td>4</td><td>7</td><td>9</td></tr><tr><td>IF A &gt; 10 \u2192 true: B = D + A</td><td>11</td><td>20</td><td>7</td><td>9</td></tr><tr><td>C = A: A = 2 * D: D = B + 7</td><td>18</td><td>20</td><td>11</td><td>27</td></tr><tr><td>IF (B + D) &lt; (D - 9) \u2192 false: A = A + 1</td><td>19</td><td>20</td><td>11</td><td>27</td></tr><tr><td>B = B - 3: D = D - 4: C = D - 10</td><td>19</td><td>17</td><td>13</td><td>23</td></tr><tr><td>IF 20 &gt; 22 \u2192 false: D = B + 12</td><td>19</td><td>17</td><td>13</td><td>29</td></tr></table>"
+  },
+  {
+    "id": 7,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 7: B = 8: C = 6: D = 7\nA = D + A: D = D + 1: C = A\nIF B &gt; (C - B) THEN A = A - 7 ELSE C = 2 * A\nIF (B - C) &lt; (4 * D) THEN A = A - D ELSE B = B + 9\nIF (C + 3) \u2264 A THEN D = D - 2 ELSE D = C + B\nEND</pre>",
+    "choices": [
+      "A = -1, B = 8, C = 14, D = 22",
+      "A = -1, B = 8, C = 14, D = 6",
+      "A = 7, B = 17, C = 14, D = 31",
+      "A = 6, B = 8, C = 28, D = 36"
+    ],
+    "answer": "A = -1, B = 8, C = 14, D = 22",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>7</td><td>8</td><td>6</td><td>7</td></tr><tr><td>A = D + A: D = D + 1: C = A</td><td>14</td><td>8</td><td>14</td><td>8</td></tr><tr><td>IF B &gt; (C - B) \u2192 true: A = A - 7</td><td>7</td><td>8</td><td>14</td><td>8</td></tr><tr><td>IF (B - C) &lt; (4 * D) \u2192 true: A = A - D</td><td>-1</td><td>8</td><td>14</td><td>8</td></tr><tr><td>IF (C + 3) \u2264 A \u2192 false: D = C + B</td><td>-1</td><td>8</td><td>14</td><td>22</td></tr></table>"
+  },
+  {
+    "id": 8,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 2: B = 8: C = 12: D = 8\nIF (C = (2 * B)) AND (D \u2264 18) THEN B = B + 1 ELSE A = A - 9\nIF ((B - 9) &gt; (C + 2)) OR ((A - 2) \u2264 C) THEN C = 2 * A ELSE A = B + 2\nIF (D + 4) = A THEN B = B + 9 ELSE B = B + 4\nIF (4 * C) = (B + 8) THEN B = A ELSE B = C\nC = C - 8: B = B - 7: A = 3 * C\nIF (D + C) &lt; B THEN D = D - 4 ELSE D = D + 11\nEND</pre>",
+    "choices": [
+      "A = -66, B = -21, C = -22, D = 19",
+      "A = -66, B = -14, C = -22, D = 19",
+      "A = -66, B = -21, C = -22, D = 4",
+      "A = -12, B = -3, C = -4, D = 19"
+    ],
+    "answer": "A = -66, B = -21, C = -22, D = 19",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>2</td><td>8</td><td>12</td><td>8</td></tr><tr><td>IF (C = (2 * B)) AND (D \u2264 18) \u2192 false: A = A - 9</td><td>-7</td><td>8</td><td>12</td><td>8</td></tr><tr><td>IF ((B - 9) &gt; (C + 2)) OR ((A - 2) \u2264 C) \u2192 true: C = 2 * A</td><td>-7</td><td>8</td><td>-14</td><td>8</td></tr><tr><td>IF (D + 4) = A \u2192 false: B = B + 4</td><td>-7</td><td>12</td><td>-14</td><td>8</td></tr><tr><td>IF (4 * C) = (B + 8) \u2192 false: B = C</td><td>-7</td><td>-14</td><td>-14</td><td>8</td></tr><tr><td>C = C - 8: B = B - 7: A = 3 * C</td><td>-66</td><td>-21</td><td>-22</td><td>8</td></tr><tr><td>IF (D + C) &lt; B \u2192 false: D = D + 11</td><td>-66</td><td>-21</td><td>-22</td><td>19</td></tr></table>"
+  },
+  {
+    "id": 9,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 1: B = 1: C = 2\nIF ((C - A) = (2 * B)) OR (A &lt; (C - A)) THEN B = 3 * B ELSE C = C + 6\nIF (A - B) &lt; (C + A) THEN C = C - 8 ELSE B = 2 * C\nIF (B \u2265 (C - 5)) OR (C = A) THEN C = 2 * A ELSE A = A - 5\nIF (4 = (C - 2)) AND (7 &lt; (3 * A)) THEN A = B + A ELSE B = A + 9\nIF C = (A + C) THEN C = C - 1 ELSE B = 3 * C\nEND</pre>",
+    "choices": [
+      "A = 1, B = 6, C = 2",
+      "A = 2, B = 6, C = 2",
+      "A = 1, B = 10, C = 1",
+      "A = -4, B = 0, C = 0"
+    ],
+    "answer": "A = 1, B = 6, C = 2",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>1</td><td>1</td><td>2</td></tr><tr><td>IF ((C - A) = (2 * B)) OR (A &lt; (C - A)) \u2192 false: C = C + 6</td><td>1</td><td>1</td><td>8</td></tr><tr><td>IF (A - B) &lt; (C + A) \u2192 true: C = C - 8</td><td>1</td><td>1</td><td>0</td></tr><tr><td>IF (B \u2265 (C - 5)) OR (C = A) \u2192 true: C = 2 * A</td><td>1</td><td>1</td><td>2</td></tr><tr><td>IF (4 = (C - 2)) AND (7 &lt; (3 * A)) \u2192 false: B = A + 9</td><td>1</td><td>10</td><td>2</td></tr><tr><td>IF C = (A + C) \u2192 false: B = 3 * C</td><td>1</td><td>6</td><td>2</td></tr></table>"
+  },
+  {
+    "id": 10,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 8: B = 12: C = 11: D = 5\nIF C = B THEN B = C ELSE B = B + 3\nIF (27 \u2265 D) AND ((D + 7) \u2264 C) THEN D = C + D ELSE C = C - 8\nIF (C - 3) &lt; 24 THEN A = A + 9 ELSE C = 3 * D\nIF C &gt; (3 * D) THEN B = A + 6 ELSE C = A + D\nEND</pre>",
+    "choices": [
+      "A = 17, B = 15, C = 22, D = 5",
+      "A = 17, B = 11, C = 22, D = 5",
+      "A = 8, B = 15, C = 13, D = 5",
+      "A = 17, B = 15, C = 33, D = 16"
+    ],
+    "answer": "A = 17, B = 15, C = 22, D = 5",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>8</td><td>12</td><td>11</td><td>5</td></tr><tr><td>IF C = B \u2192 false: B = B + 3</td><td>8</td><td>15</td><td>11</td><td>5</td></tr><tr><td>IF (27 \u2265 D) AND ((D + 7) \u2264 C) \u2192 false: C = C - 8</td><td>8</td><td>15</td><td>3</td><td>5</td></tr><tr><td>IF (C - 3) &lt; 24 \u2192 true: A = A + 9</td><td>17</td><td>15</td><td>3</td><td>5</td></tr><tr><td>IF C &gt; (3 * D) \u2192 false: C = A + D</td><td>17</td><td>15</td><td>22</td><td>5</td></tr></table>"
+  },
+  {
+    "id": 11,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 2: B = 11: C = 3\nIF B \u2264 A THEN A = A + 4 ELSE A = A - B\nIF A &gt; (2 * C) THEN C = C + 3 ELSE B = B + C\nIF 25 = A THEN C = A + 11 ELSE C = B\nIF (A - C) &lt; A THEN A = B ELSE B = C\nEND</pre>",
+    "choices": [
+      "A = 14, B = 14, C = 14",
+      "A = 11, B = 11, C = 11",
+      "A = 14, B = 14, C = 2",
+      "A = -9, B = 14, C = 14"
+    ],
+    "answer": "A = 14, B = 14, C = 14",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>2</td><td>11</td><td>3</td></tr><tr><td>IF B \u2264 A \u2192 false: A = A - B</td><td>-9</td><td>11</td><td>3</td></tr><tr><td>IF A &gt; (2 * C) \u2192 false: B = B + C</td><td>-9</td><td>14</td><td>3</td></tr><tr><td>IF 25 = A \u2192 false: C = B</td><td>-9</td><td>14</td><td>14</td></tr><tr><td>IF (A - C) &lt; A \u2192 true: A = B</td><td>14</td><td>14</td><td>14</td></tr></table>"
+  },
+  {
+    "id": 12,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 6: B = 7: C = 10: D = 5\nIF (A - 9) &gt; (D + 8) THEN B = A - 10 ELSE A = 2 * A\nIF (C - D) \u2265 (A - 4) THEN A = C + 10 ELSE D = B + 5\nIF (B + C) \u2265 A THEN A = 3 * D ELSE C = 2 * C\nD = C - A: B = A + 8: C = 2 * C\nIF A \u2265 (A - D) THEN A = C - 6 ELSE B = B + 4\nIF ((2 * D) &gt; (2 * B)) AND ((C + 2) \u2264 A) THEN C = 2 * D ELSE D = B - 3\nEND</pre>",
+    "choices": [
+      "A = 36, B = 48, C = 20, D = 45",
+      "A = 14, B = 44, C = 20, D = 41",
+      "A = 34, B = 28, C = 40, D = 25",
+      "A = 34, B = 20, C = 40, D = 17"
+    ],
+    "answer": "A = 36, B = 48, C = 20, D = 45",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>6</td><td>7</td><td>10</td><td>5</td></tr><tr><td>IF (A - 9) &gt; (D + 8) \u2192 false: A = 2 * A</td><td>12</td><td>7</td><td>10</td><td>5</td></tr><tr><td>IF (C - D) \u2265 (A - 4) \u2192 false: D = B + 5</td><td>12</td><td>7</td><td>10</td><td>12</td></tr><tr><td>IF (B + C) \u2265 A \u2192 true: A = 3 * D</td><td>36</td><td>7</td><td>10</td><td>12</td></tr><tr><td>D = C - A: B = A + 8: C = 2 * C</td><td>36</td><td>44</td><td>20</td><td>-26</td></tr><tr><td>IF A \u2265 (A - D) \u2192 false: B = B + 4</td><td>36</td><td>48</td><td>20</td><td>-26</td></tr><tr><td>IF ((2 * D) &gt; (2 * B)) AND ((C + 2) \u2264 A) \u2192 false: D = B - 3</td><td>36</td><td>48</td><td>20</td><td>45</td></tr></table>"
+  },
+  {
+    "id": 13,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 4: B = 9: C = 4: D = 2\nIF (C - 9) \u2265 12 THEN B = B - D ELSE A = C + D\nIF (B - C) &lt; (A + B) THEN B = 3 * B ELSE C = C - 7\nD = B + 12: C = B + A: B = 2 * B\nIF (D + B) &lt; A THEN A = C ELSE A = A + 4\nIF C \u2264 2 THEN A = 3 * B ELSE C = C - 1\nIF 25 \u2265 17 THEN A = D - A ELSE C = 2 * B\nEND</pre>",
+    "choices": [
+      "A = 29, B = 54, C = 32, D = 39",
+      "A = 6, B = 54, C = 32, D = 39",
+      "A = 25, B = 42, C = 24, D = 33",
+      "A = 11, B = 18, C = 14, D = 21"
+    ],
+    "answer": "A = 29, B = 54, C = 32, D = 39",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>4</td><td>9</td><td>4</td><td>2</td></tr><tr><td>IF (C - 9) \u2265 12 \u2192 false: A = C + D</td><td>6</td><td>9</td><td>4</td><td>2</td></tr><tr><td>IF (B - C) &lt; (A + B) \u2192 true: B = 3 * B</td><td>6</td><td>27</td><td>4</td><td>2</td></tr><tr><td>D = B + 12: C = B + A: B = 2 * B</td><td>6</td><td>54</td><td>33</td><td>39</td></tr><tr><td>IF (D + B) &lt; A \u2192 false: A = A + 4</td><td>10</td><td>54</td><td>33</td><td>39</td></tr><tr><td>IF C \u2264 2 \u2192 false: C = C - 1</td><td>10</td><td>54</td><td>32</td><td>39</td></tr><tr><td>IF 25 \u2265 17 \u2192 true: A = D - A</td><td>29</td><td>54</td><td>32</td><td>39</td></tr></table>"
+  },
+  {
+    "id": 14,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 11: B = 8: C = 9\nIF (13 &lt; B) OR ((C - B) &lt; 24) THEN B = 3 * C ELSE B = 2 * B\nIF C &gt; A THEN A = 2 * A ELSE C = C - 8\nIF C &lt; A THEN A = A + B ELSE C = B\nIF (B - 2) &gt; 24 THEN A = 3 * A ELSE A = A - 1\nIF B &gt; 14 THEN B = 3 * B ELSE B = B + A\nIF (A + B) \u2265 (4 * B) THEN B = B + 4 ELSE C = B\nEND</pre>",
+    "choices": [
+      "A = 114, B = 81, C = 81",
+      "A = 147, B = 81, C = 81",
+      "A = 37, B = 81, C = 81",
+      "A = 33, B = 81, C = 81"
+    ],
+    "answer": "A = 114, B = 81, C = 81",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>11</td><td>8</td><td>9</td></tr><tr><td>IF (13 &lt; B) OR ((C - B) &lt; 24) \u2192 true: B = 3 * C</td><td>11</td><td>27</td><td>9</td></tr><tr><td>IF C &gt; A \u2192 false: C = C - 8</td><td>11</td><td>27</td><td>1</td></tr><tr><td>IF C &lt; A \u2192 true: A = A + B</td><td>38</td><td>27</td><td>1</td></tr><tr><td>IF (B - 2) &gt; 24 \u2192 true: A = 3 * A</td><td>114</td><td>27</td><td>1</td></tr><tr><td>IF B &gt; 14 \u2192 true: B = 3 * B</td><td>114</td><td>81</td><td>1</td></tr><tr><td>IF (A + B) \u2265 (4 * B) \u2192 false: C = B</td><td>114</td><td>81</td><td>81</td></tr></table>"
+  },
+  {
+    "id": 15,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 12: B = 10: C = 7: D = 7: E = 6\nIF (A = E) AND (B &lt; (C - B)) THEN D = E ELSE E = 2 * B\nIF (A \u2265 E) AND (B &gt; D) THEN B = B - 2 ELSE B = A - D\nIF D &gt; C THEN B = A + 11 ELSE A = A + 9\nIF ((E + D) \u2265 B) AND ((D + C) &gt; (B + 2)) THEN A = A - 5 ELSE C = C + 8\nIF A &gt; (C - A) THEN A = A + 2 ELSE C = A + B\nEND</pre>",
+    "choices": [
+      "A = 18, B = 5, C = 7, D = 7, E = 20",
+      "A = 18, B = 8, C = 7, D = 7, E = 20",
+      "A = 23, B = 5, C = 15, D = 7, E = 20",
+      "A = 16, B = 5, C = 21, D = 7, E = 20"
+    ],
+    "answer": "A = 18, B = 5, C = 7, D = 7, E = 20",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>12</td><td>10</td><td>7</td><td>7</td><td>6</td></tr><tr><td>IF (A = E) AND (B &lt; (C - B)) \u2192 false: E = 2 * B</td><td>12</td><td>10</td><td>7</td><td>7</td><td>20</td></tr><tr><td>IF (A \u2265 E) AND (B &gt; D) \u2192 false: B = A - D</td><td>12</td><td>5</td><td>7</td><td>7</td><td>20</td></tr><tr><td>IF D &gt; C \u2192 false: A = A + 9</td><td>21</td><td>5</td><td>7</td><td>7</td><td>20</td></tr><tr><td>IF ((E + D) \u2265 B) AND ((D + C) &gt; (B + 2)) \u2192 true: A = A - 5</td><td>16</td><td>5</td><td>7</td><td>7</td><td>20</td></tr><tr><td>IF A &gt; (C - A) \u2192 true: A = A + 2</td><td>18</td><td>5</td><td>7</td><td>7</td><td>20</td></tr></table>"
+  },
+  {
+    "id": 16,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 10: B = 3: C = 1\nIF C &gt; B THEN C = A ELSE A = 2 * B\nIF 9 \u2264 B THEN C = C - 6 ELSE B = A - B\nIF (A + B) \u2264 (4 * C) THEN A = C ELSE C = A + C\nIF (3 * A) \u2265 15 THEN B = B + A ELSE A = C\nIF (B - A) &lt; B THEN C = C + 6 ELSE A = C\nEND</pre>",
+    "choices": [
+      "A = 6, B = 9, C = 13",
+      "A = 6, B = 9, C = 7",
+      "A = 7, B = 3, C = 13",
+      "A = 7, B = 9, C = 7"
+    ],
+    "answer": "A = 6, B = 9, C = 13",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>10</td><td>3</td><td>1</td></tr><tr><td>IF C &gt; B \u2192 false: A = 2 * B</td><td>6</td><td>3</td><td>1</td></tr><tr><td>IF 9 \u2264 B \u2192 false: B = A - B</td><td>6</td><td>3</td><td>1</td></tr><tr><td>IF (A + B) \u2264 (4 * C) \u2192 false: C = A + C</td><td>6</td><td>3</td><td>7</td></tr><tr><td>IF (3 * A) \u2265 15 \u2192 true: B = B + A</td><td>6</td><td>9</td><td>7</td></tr><tr><td>IF (B - A) &lt; B \u2192 true: C = C + 6</td><td>6</td><td>9</td><td>13</td></tr></table>"
+  },
+  {
+    "id": 17,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 10: B = 3: C = 4: D = 11\nB = B - A: A = 3 * A: C = C + 3\nIF (A + D) &gt; (D - 9) THEN B = A ELSE B = B + 5\nIF 18 \u2265 (4 * C) THEN A = A + 3 ELSE B = B + 4\nIF (2 * A) \u2264 (C + 4) THEN A = D - A ELSE D = A\nIF (C + 4) \u2265 D THEN D = 3 * C ELSE B = A + 3\nIF (6 \u2264 (C - D)) AND (D &lt; 27) THEN C = B - 11 ELSE A = A + 7\nEND</pre>",
+    "choices": [
+      "A = 37, B = 33, C = 7, D = 30",
+      "A = 40, B = 36, C = 7, D = 33",
+      "A = 37, B = 34, C = 7, D = 21",
+      "A = 30, B = 33, C = 22, D = 30"
+    ],
+    "answer": "A = 37, B = 33, C = 7, D = 30",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>10</td><td>3</td><td>4</td><td>11</td></tr><tr><td>B = B - A: A = 3 * A: C = C + 3</td><td>30</td><td>-7</td><td>7</td><td>11</td></tr><tr><td>IF (A + D) &gt; (D - 9) \u2192 true: B = A</td><td>30</td><td>30</td><td>7</td><td>11</td></tr><tr><td>IF 18 \u2265 (4 * C) \u2192 false: B = B + 4</td><td>30</td><td>34</td><td>7</td><td>11</td></tr><tr><td>IF (2 * A) \u2264 (C + 4) \u2192 false: D = A</td><td>30</td><td>34</td><td>7</td><td>30</td></tr><tr><td>IF (C + 4) \u2265 D \u2192 false: B = A + 3</td><td>30</td><td>33</td><td>7</td><td>30</td></tr><tr><td>IF (6 \u2264 (C - D)) AND (D &lt; 27) \u2192 false: A = A + 7</td><td>37</td><td>33</td><td>7</td><td>30</td></tr></table>"
+  },
+  {
+    "id": 18,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 9: B = 8: C = 9: D = 11: E = 11\nIF (A - 6) \u2264 (E - 5) THEN B = B + 2 ELSE C = 2 * B\nIF ((B + 2) &gt; (E - 2)) OR (24 = (A - 5)) THEN C = A + C ELSE C = A - 11\nA = A + 7: C = B + 12: B = B + C\nIF (2 * B) \u2265 (B + A) THEN C = B ELSE A = D + 8\nIF (4 * D) &lt; A THEN B = B + 5 ELSE E = C + 10\nC = E + A: E = D - B: B = E\nEND</pre>",
+    "choices": [
+      "A = 16, B = -21, C = 58, D = 11, E = -21",
+      "A = 19, B = -21, C = 51, D = 11, E = -21",
+      "A = 16, B = -17, C = 54, D = 11, E = -17",
+      "A = 16, B = -26, C = 27, D = 11, E = -26"
+    ],
+    "answer": "A = 16, B = -21, C = 58, D = 11, E = -21",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>9</td><td>8</td><td>9</td><td>11</td><td>11</td></tr><tr><td>IF (A - 6) \u2264 (E - 5) \u2192 true: B = B + 2</td><td>9</td><td>10</td><td>9</td><td>11</td><td>11</td></tr><tr><td>IF ((B + 2) &gt; (E - 2)) OR (24 = (A - 5)) \u2192 true: C = A + C</td><td>9</td><td>10</td><td>18</td><td>11</td><td>11</td></tr><tr><td>A = A + 7: C = B + 12: B = B + C</td><td>16</td><td>32</td><td>22</td><td>11</td><td>11</td></tr><tr><td>IF (2 * B) \u2265 (B + A) \u2192 true: C = B</td><td>16</td><td>32</td><td>32</td><td>11</td><td>11</td></tr><tr><td>IF (4 * D) &lt; A \u2192 false: E = C + 10</td><td>16</td><td>32</td><td>32</td><td>11</td><td>42</td></tr><tr><td>C = E + A: E = D - B: B = E</td><td>16</td><td>-21</td><td>58</td><td>11</td><td>-21</td></tr></table>"
+  },
+  {
+    "id": 19,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 6: B = 8: C = 10: D = 9\nIF C &lt; D THEN A = A + C ELSE B = B + 7\nIF (A - 3) &lt; (2 * C) THEN A = C - B ELSE C = C - 12\nA = C - 5: B = B - 4: C = A - 1\nIF C \u2265 17 THEN C = C - 4 ELSE D = 2 * B\nIF B &lt; 14 THEN A = B - 7 ELSE B = A\nEND</pre>",
+    "choices": [
+      "A = 4, B = 11, C = 4, D = 22",
+      "A = 5, B = 5, C = 4, D = 22",
+      "A = 4, B = 11, C = -8, D = 22",
+      "A = 4, B = 11, C = 0, D = 9"
+    ],
+    "answer": "A = 4, B = 11, C = 4, D = 22",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>6</td><td>8</td><td>10</td><td>9</td></tr><tr><td>IF C &lt; D \u2192 false: B = B + 7</td><td>6</td><td>15</td><td>10</td><td>9</td></tr><tr><td>IF (A - 3) &lt; (2 * C) \u2192 true: A = C - B</td><td>-5</td><td>15</td><td>10</td><td>9</td></tr><tr><td>A = C - 5: B = B - 4: C = A - 1</td><td>5</td><td>11</td><td>4</td><td>9</td></tr><tr><td>IF C \u2265 17 \u2192 false: D = 2 * B</td><td>5</td><td>11</td><td>4</td><td>22</td></tr><tr><td>IF B &lt; 14 \u2192 true: A = B - 7</td><td>4</td><td>11</td><td>4</td><td>22</td></tr></table>"
+  },
+  {
+    "id": 20,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 10: B = 3: C = 9: D = 5: E = 9\nIF ((C + 6) &gt; B) OR ((B - 8) &gt; 18) THEN C = C - 4 ELSE E = E - 3\nIF 29 &lt; C THEN A = B - 3 ELSE D = A - B\nIF 14 &gt; (2 * E) THEN E = 2 * A ELSE C = A + D\nIF ((D + B) \u2264 A) OR (E &lt; (D - C)) THEN E = 3 * B ELSE C = C + E\nEND</pre>",
+    "choices": [
+      "A = 10, B = 3, C = 17, D = 7, E = 9",
+      "A = 10, B = 3, C = 9, D = 7, E = 9",
+      "A = 10, B = 3, C = 26, D = 7, E = 9",
+      "A = 10, B = 3, C = 5, D = 7, E = 9"
+    ],
+    "answer": "A = 10, B = 3, C = 17, D = 7, E = 9",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>10</td><td>3</td><td>9</td><td>5</td><td>9</td></tr><tr><td>IF ((C + 6) &gt; B) OR ((B - 8) &gt; 18) \u2192 true: C = C - 4</td><td>10</td><td>3</td><td>5</td><td>5</td><td>9</td></tr><tr><td>IF 29 &lt; C \u2192 false: D = A - B</td><td>10</td><td>3</td><td>5</td><td>7</td><td>9</td></tr><tr><td>IF 14 &gt; (2 * E) \u2192 false: C = A + D</td><td>10</td><td>3</td><td>17</td><td>7</td><td>9</td></tr><tr><td>IF ((D + B) \u2264 A) OR (E &lt; (D - C)) \u2192 true: E = 3 * B</td><td>10</td><td>3</td><td>17</td><td>7</td><td>9</td></tr></table>"
+  },
+  {
+    "id": 21,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 4: B = 3: C = 9: D = 6\nIF D \u2265 C THEN A = C - A ELSE B = C + D\nIF D &lt; A THEN D = A - D ELSE C = 2 * D\nIF (D + 7) &gt; 11 THEN D = D + C ELSE B = D\nIF (D = A) AND ((A + 8) &lt; (3 * D)) THEN A = B - C ELSE D = B\nIF (3 * B) \u2264 (A - 8) THEN B = 3 * B ELSE C = A\nEND</pre>",
+    "choices": [
+      "A = 4, B = 15, C = 4, D = 15",
+      "A = 3, B = 15, C = 3, D = 18",
+      "A = 4, B = 6, C = 4, D = 6",
+      "A = 5, B = 3, C = 5, D = 3"
+    ],
+    "answer": "A = 4, B = 15, C = 4, D = 15",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>4</td><td>3</td><td>9</td><td>6</td></tr><tr><td>IF D \u2265 C \u2192 false: B = C + D</td><td>4</td><td>15</td><td>9</td><td>6</td></tr><tr><td>IF D &lt; A \u2192 false: C = 2 * D</td><td>4</td><td>15</td><td>12</td><td>6</td></tr><tr><td>IF (D + 7) &gt; 11 \u2192 true: D = D + C</td><td>4</td><td>15</td><td>12</td><td>18</td></tr><tr><td>IF (D = A) AND ((A + 8) &lt; (3 * D)) \u2192 false: D = B</td><td>4</td><td>15</td><td>12</td><td>15</td></tr><tr><td>IF (3 * B) \u2264 (A - 8) \u2192 false: C = A</td><td>4</td><td>15</td><td>4</td><td>15</td></tr></table>"
+  },
+  {
+    "id": 22,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 7: B = 5: C = 1: D = 10\nIF (4 * D) &gt; (3 * C) THEN A = 3 * C ELSE D = C + A\nIF A \u2264 (D - 8) THEN B = B + 2 ELSE B = C\nD = 2 * A: B = B - 8: A = A - B\nD = 3 * C: C = D + B: A = A - 7\nIF (4 * A) &gt; (B - 3) THEN B = C - D ELSE C = C - A\nEND</pre>",
+    "choices": [
+      "A = 3, B = -7, C = -4, D = 3",
+      "A = 3, B = -7, C = -7, D = 3",
+      "A = 7, B = -7, C = -4, D = 3",
+      "A = -3, B = -1, C = 5, D = 3"
+    ],
+    "answer": "A = 3, B = -7, C = -4, D = 3",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>7</td><td>5</td><td>1</td><td>10</td></tr><tr><td>IF (4 * D) &gt; (3 * C) \u2192 true: A = 3 * C</td><td>3</td><td>5</td><td>1</td><td>10</td></tr><tr><td>IF A \u2264 (D - 8) \u2192 false: B = C</td><td>3</td><td>1</td><td>1</td><td>10</td></tr><tr><td>D = 2 * A: B = B - 8: A = A - B</td><td>10</td><td>-7</td><td>1</td><td>6</td></tr><tr><td>D = 3 * C: C = D + B: A = A - 7</td><td>3</td><td>-7</td><td>-4</td><td>3</td></tr><tr><td>IF (4 * A) &gt; (B - 3) \u2192 true: B = C - D</td><td>3</td><td>-7</td><td>-4</td><td>3</td></tr></table>"
+  },
+  {
+    "id": 23,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 1: B = 1: C = 12: D = 7\nA = D - A: B = 3 * A: C = C - 6\nIF 17 &lt; A THEN B = A ELSE C = 3 * A\nIF A = (D + 2) THEN D = C ELSE A = B + C\nIF (2 * A) &gt; C THEN D = C - 3 ELSE A = A + 8\nEND</pre>",
+    "choices": [
+      "A = 36, B = 18, C = 18, D = 15",
+      "A = 44, B = 18, C = 18, D = 7",
+      "A = 14, B = 18, C = 18, D = 18",
+      "A = 12, B = 6, C = 6, D = 3"
+    ],
+    "answer": "A = 36, B = 18, C = 18, D = 15",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>1</td><td>1</td><td>12</td><td>7</td></tr><tr><td>A = D - A: B = 3 * A: C = C - 6</td><td>6</td><td>18</td><td>6</td><td>7</td></tr><tr><td>IF 17 &lt; A \u2192 false: C = 3 * A</td><td>6</td><td>18</td><td>18</td><td>7</td></tr><tr><td>IF A = (D + 2) \u2192 false: A = B + C</td><td>36</td><td>18</td><td>18</td><td>7</td></tr><tr><td>IF (2 * A) &gt; C \u2192 true: D = C - 3</td><td>36</td><td>18</td><td>18</td><td>15</td></tr></table>"
+  },
+  {
+    "id": 24,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 11: B = 4: C = 11: D = 7\nIF 22 &gt; 25 THEN A = B ELSE A = B + D\nIF (4 * C) &gt; (D - C) THEN D = C - B ELSE C = C - 6\nIF (B + A) &lt; (3 * B) THEN B = B - 4 ELSE D = 3 * B\nIF (A &gt; (4 * D)) OR (D \u2264 (A - 8)) THEN A = A - 8 ELSE D = A - D\nIF ((A + 3) = D) OR (20 &gt; (2 * C)) THEN C = D ELSE B = C - B\nIF (A + 4) &gt; (3 * B) THEN D = 2 * D ELSE A = A + 6\nEND</pre>",
+    "choices": [
+      "A = 17, B = 7, C = 11, D = -1",
+      "A = 11, B = 7, C = 11, D = -2",
+      "A = 17, B = 11, C = 11, D = 4",
+      "A = 10, B = 11, C = 11, D = -3"
+    ],
+    "answer": "A = 17, B = 7, C = 11, D = -1",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>11</td><td>4</td><td>11</td><td>7</td></tr><tr><td>IF 22 &gt; 25 \u2192 false: A = B + D</td><td>11</td><td>4</td><td>11</td><td>7</td></tr><tr><td>IF (4 * C) &gt; (D - C) \u2192 true: D = C - B</td><td>11</td><td>4</td><td>11</td><td>7</td></tr><tr><td>IF (B + A) &lt; (3 * B) \u2192 false: D = 3 * B</td><td>11</td><td>4</td><td>11</td><td>12</td></tr><tr><td>IF (A &gt; (4 * D)) OR (D \u2264 (A - 8)) \u2192 false: D = A - D</td><td>11</td><td>4</td><td>11</td><td>-1</td></tr><tr><td>IF ((A + 3) = D) OR (20 &gt; (2 * C)) \u2192 false: B = C - B</td><td>11</td><td>7</td><td>11</td><td>-1</td></tr><tr><td>IF (A + 4) &gt; (3 * B) \u2192 false: A = A + 6</td><td>17</td><td>7</td><td>11</td><td>-1</td></tr></table>"
+  },
+  {
+    "id": 25,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 3: B = 6: C = 7: D = 3\nIF B &gt; D THEN C = C + 7 ELSE B = B + 6\nIF (C &lt; A) OR (A &gt; C) THEN D = D + 4 ELSE A = A - 8\nIF (D + C) &lt; (D - B) THEN A = A - 2 ELSE B = D + C\nIF (B - C) &gt; (B + 7) THEN A = C + 2 ELSE C = C - 9\nEND</pre>",
+    "choices": [
+      "A = -5, B = 17, C = 5, D = 3",
+      "A = -7, B = 6, C = 5, D = 3",
+      "A = -5, B = 10, C = -2, D = 3",
+      "A = 3, B = 21, C = 5, D = 7"
+    ],
+    "answer": "A = -5, B = 17, C = 5, D = 3",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>3</td><td>6</td><td>7</td><td>3</td></tr><tr><td>IF B &gt; D \u2192 true: C = C + 7</td><td>3</td><td>6</td><td>14</td><td>3</td></tr><tr><td>IF (C &lt; A) OR (A &gt; C) \u2192 false: A = A - 8</td><td>-5</td><td>6</td><td>14</td><td>3</td></tr><tr><td>IF (D + C) &lt; (D - B) \u2192 false: B = D + C</td><td>-5</td><td>17</td><td>14</td><td>3</td></tr><tr><td>IF (B - C) &gt; (B + 7) \u2192 false: C = C - 9</td><td>-5</td><td>17</td><td>5</td><td>3</td></tr></table>"
+  },
+  {
+    "id": 26,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 2: B = 6: C = 6: D = 10\nIF B = C THEN B = 3 * A ELSE A = C + B\nIF (C &lt; (D + A)) AND ((3 * D) &gt; (C - A)) THEN D = B ELSE C = C - D\nIF (A - D) &lt; (C + 2) THEN D = D - 1 ELSE D = C + B\nIF A \u2264 4 THEN D = A + B ELSE A = A - 4\nD = 3 * C: A = C - A: B = A - B\nIF C &gt; D THEN C = 2 * D ELSE C = C - D\nEND</pre>",
+    "choices": [
+      "A = 4, B = -2, C = -12, D = 18",
+      "A = 8, B = 2, C = -12, D = 18",
+      "A = -2, B = -8, C = -12, D = 18",
+      "A = 4, B = -2, C = 36, D = 18"
+    ],
+    "answer": "A = 4, B = -2, C = -12, D = 18",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>2</td><td>6</td><td>6</td><td>10</td></tr><tr><td>IF B = C \u2192 true: B = 3 * A</td><td>2</td><td>6</td><td>6</td><td>10</td></tr><tr><td>IF (C &lt; (D + A)) AND ((3 * D) &gt; (C - A)) \u2192 true: D = B</td><td>2</td><td>6</td><td>6</td><td>6</td></tr><tr><td>IF (A - D) &lt; (C + 2) \u2192 true: D = D - 1</td><td>2</td><td>6</td><td>6</td><td>5</td></tr><tr><td>IF A \u2264 4 \u2192 true: D = A + B</td><td>2</td><td>6</td><td>6</td><td>8</td></tr><tr><td>D = 3 * C: A = C - A: B = A - B</td><td>4</td><td>-2</td><td>6</td><td>18</td></tr><tr><td>IF C &gt; D \u2192 false: C = C - D</td><td>4</td><td>-2</td><td>-12</td><td>18</td></tr></table>"
+  },
+  {
+    "id": 27,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 3: B = 9: C = 12: D = 11\nB = A - 3: C = A: A = 2 * A\nIF A &gt; (B - 1) THEN A = B - 11 ELSE A = A - 7\nIF B \u2264 C THEN C = C - 7 ELSE A = A - 5\nIF (3 * D) \u2265 4 THEN A = A + 6 ELSE D = B + D\nIF (A + C) = D THEN B = B - 6 ELSE D = D + 4\nEND</pre>",
+    "choices": [
+      "A = -5, B = 0, C = -4, D = 15",
+      "A = -11, B = 0, C = -4, D = 15",
+      "A = 5, B = 0, C = -4, D = 15",
+      "A = -5, B = -6, C = -4, D = 11"
+    ],
+    "answer": "A = -5, B = 0, C = -4, D = 15",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>3</td><td>9</td><td>12</td><td>11</td></tr><tr><td>B = A - 3: C = A: A = 2 * A</td><td>6</td><td>0</td><td>3</td><td>11</td></tr><tr><td>IF A &gt; (B - 1) \u2192 true: A = B - 11</td><td>-11</td><td>0</td><td>3</td><td>11</td></tr><tr><td>IF B \u2264 C \u2192 true: C = C - 7</td><td>-11</td><td>0</td><td>-4</td><td>11</td></tr><tr><td>IF (3 * D) \u2265 4 \u2192 true: A = A + 6</td><td>-5</td><td>0</td><td>-4</td><td>11</td></tr><tr><td>IF (A + C) = D \u2192 false: D = D + 4</td><td>-5</td><td>0</td><td>-4</td><td>15</td></tr></table>"
+  },
+  {
+    "id": 28,
+    "skill": "Branching \u2014 trace variables",
+    "prompt": "What are the final values of the variables after this program is run?<br><pre class=\"program\">A = 6: B = 9: C = 3: D = 12\nIF C = (D - 5) THEN B = D - A ELSE A = 3 * D\nIF (2 * A) \u2265 B THEN A = A - 1 ELSE A = A - 8\nIF (4 * B) \u2264 8 THEN A = A - 4 ELSE B = B - D\nA = A - 6: C = D + B: B = D\nB = A: A = D: D = D + 1\nEND</pre>",
+    "choices": [
+      "A = 12, B = 29, C = 9, D = 13",
+      "A = 12, B = 22, C = 9, D = 13",
+      "A = 12, B = 25, C = 21, D = 13",
+      "A = 12, B = -1, C = 6, D = 13"
+    ],
+    "answer": "A = 12, B = 29, C = 9, D = 13",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>6</td><td>9</td><td>3</td><td>12</td></tr><tr><td>IF C = (D - 5) \u2192 false: A = 3 * D</td><td>36</td><td>9</td><td>3</td><td>12</td></tr><tr><td>IF (2 * A) \u2265 B \u2192 true: A = A - 1</td><td>35</td><td>9</td><td>3</td><td>12</td></tr><tr><td>IF (4 * B) \u2264 8 \u2192 false: B = B - D</td><td>35</td><td>-3</td><td>3</td><td>12</td></tr><tr><td>A = A - 6: C = D + B: B = D</td><td>29</td><td>12</td><td>9</td><td>12</td></tr><tr><td>B = A: A = D: D = D + 1</td><td>12</td><td>29</td><td>9</td><td>13</td></tr></table>"
+  },
+  {
+    "id": 29,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 24: B = 5: C = 6: D = 7\nIF (A - 6) = 24 THEN C = C + 5 ELSE A = A + 1\nIF (A &lt; 7) AND ((2 * B) = C) THEN A = A + 1 ELSE B = 3 * D\nIF (D - 8) = (B + 7) THEN A = A + 4 ELSE D = D - 1\nC = C + 6: D = D + 2: A = A + 12\nIF (3 * B) \u2265 4 THEN C = B - D ELSE B = C - 4\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "82",
+      "80",
+      "84",
+      "91"
+    ],
+    "answer": "82",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>24</td><td>5</td><td>6</td><td>7</td></tr><tr><td>IF (A - 6) = 24 \u2192 false: A = A + 1</td><td>25</td><td>5</td><td>6</td><td>7</td></tr><tr><td>IF (A &lt; 7) AND ((2 * B) = C) \u2192 false: B = 3 * D</td><td>25</td><td>21</td><td>6</td><td>7</td></tr><tr><td>IF (D - 8) = (B + 7) \u2192 false: D = D - 1</td><td>25</td><td>21</td><td>6</td><td>6</td></tr><tr><td>C = C + 6: D = D + 2: A = A + 12</td><td>37</td><td>21</td><td>12</td><td>8</td></tr><tr><td>IF (3 * B) \u2265 4 \u2192 true: C = B - D</td><td>37</td><td>21</td><td>13</td><td>8</td></tr></table><br>PRINT (2 * A) + (B - C) = 82 with A = 37, B = 21, C = 13, D = 8."
+  },
+  {
+    "id": 30,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 36: B = 3: C = 10: D = 3\nIF (D - 2) \u2264 (A - 9) THEN B = B - C ELSE A = 3 * A\nIF B \u2264 (D - C) THEN B = C ELSE B = A - 3\nIF B \u2265 (A - 2) THEN D = D - 4 ELSE C = A + C\nIF (C - B) &gt; (4 * C) THEN D = D - 8 ELSE A = D + 9\nIF (A + B) &lt; C THEN B = D + 4 ELSE B = D + 1\nIF ((4 * D) &gt; (3 * A)) OR ((4 * B) \u2264 (4 * C)) THEN A = D + 11 ELSE C = 3 * B\nPRINT (A * B) - (C + D)\nEND</pre>",
+    "choices": [
+      "49",
+      "60",
+      "7",
+      "-9"
+    ],
+    "answer": "49",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>36</td><td>3</td><td>10</td><td>3</td></tr><tr><td>IF (D - 2) \u2264 (A - 9) \u2192 true: B = B - C</td><td>36</td><td>-7</td><td>10</td><td>3</td></tr><tr><td>IF B \u2264 (D - C) \u2192 true: B = C</td><td>36</td><td>10</td><td>10</td><td>3</td></tr><tr><td>IF B \u2265 (A - 2) \u2192 false: C = A + C</td><td>36</td><td>10</td><td>46</td><td>3</td></tr><tr><td>IF (C - B) &gt; (4 * C) \u2192 false: A = D + 9</td><td>12</td><td>10</td><td>46</td><td>3</td></tr><tr><td>IF (A + B) &lt; C \u2192 true: B = D + 4</td><td>12</td><td>7</td><td>46</td><td>3</td></tr><tr><td>IF ((4 * D) &gt; (3 * A)) OR ((4 * B) \u2264 (4 * C)) \u2192 true: A = D + 11</td><td>14</td><td>7</td><td>46</td><td>3</td></tr></table><br>PRINT (A * B) - (C + D) = 49 with A = 14, B = 7, C = 46, D = 3."
+  },
+  {
+    "id": 31,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 1: B = 1: C = 2: D = 1\nIF 3 \u2265 (D - 8) THEN D = 2 * C ELSE D = D + 8\nIF (26 &lt; (C + 8)) AND (27 &gt; (B + A)) THEN C = D + C ELSE C = A\nIF (B &gt; 10) AND (12 &lt; 8) THEN C = D - A ELSE B = D + 7\nIF ((B - D) = (D + 2)) AND ((3 * C) &gt; 7) THEN D = D - 7 ELSE B = B + 2\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "14",
+      "12",
+      "19",
+      "9"
+    ],
+    "answer": "14",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>1</td><td>1</td><td>2</td><td>1</td></tr><tr><td>IF 3 \u2265 (D - 8) \u2192 true: D = 2 * C</td><td>1</td><td>1</td><td>2</td><td>4</td></tr><tr><td>IF (26 &lt; (C + 8)) AND (27 &gt; (B + A)) \u2192 false: C = A</td><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>IF (B &gt; 10) AND (12 &lt; 8) \u2192 false: B = D + 7</td><td>1</td><td>11</td><td>1</td><td>4</td></tr><tr><td>IF ((B - D) = (D + 2)) AND ((3 * C) &gt; 7) \u2192 false: B = B + 2</td><td>1</td><td>13</td><td>1</td><td>4</td></tr></table><br>PRINT (2 * A) + (B - C) = 14 with A = 1, B = 13, C = 1, D = 4."
+  },
+  {
+    "id": 32,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 60: B = 6: C = 9: D = 3: E = 5\nIF E &lt; (D - A) THEN A = A - 3 ELSE C = C - E\nIF 13 &lt; (A + C) THEN A = B + E ELSE A = 3 * E\nIF D = (E + D) THEN E = 3 * C ELSE A = E\nIF (E - 6) \u2265 13 THEN E = E - 6 ELSE D = D - 5\nIF (C - 2) &lt; (D + 1) THEN C = C + 6 ELSE B = B + 2\nPRINT (A * B) - (C + D)\nEND</pre>",
+    "choices": [
+      "38",
+      "33",
+      "22",
+      "17"
+    ],
+    "answer": "38",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>60</td><td>6</td><td>9</td><td>3</td><td>5</td></tr><tr><td>IF E &lt; (D - A) \u2192 false: C = C - E</td><td>60</td><td>6</td><td>4</td><td>3</td><td>5</td></tr><tr><td>IF 13 &lt; (A + C) \u2192 true: A = B + E</td><td>11</td><td>6</td><td>4</td><td>3</td><td>5</td></tr><tr><td>IF D = (E + D) \u2192 false: A = E</td><td>5</td><td>6</td><td>4</td><td>3</td><td>5</td></tr><tr><td>IF (E - 6) \u2265 13 \u2192 false: D = D - 5</td><td>5</td><td>6</td><td>4</td><td>-2</td><td>5</td></tr><tr><td>IF (C - 2) &lt; (D + 1) \u2192 false: B = B + 2</td><td>5</td><td>8</td><td>4</td><td>-2</td><td>5</td></tr></table><br>PRINT (A * B) - (C + D) = 38 with A = 5, B = 8, C = 4, D = -2, E = 5."
+  },
+  {
+    "id": 33,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 24: B = 3: C = 3: D = 12\nIF (3 * B) = (4 * D) THEN B = C - B ELSE C = C - 7\nIF (A - 5) \u2265 30 THEN C = C + 8 ELSE D = B - 2\nIF C \u2264 D THEN A = 2 * A ELSE A = B - A\nIF 20 &lt; A THEN B = 2 * C ELSE D = B - 2\nIF ((B - 8) &lt; (D - 9)) AND ((C + 7) = D) THEN D = D - 8 ELSE A = A - 7\nIF C = (B + A) THEN B = 2 * C ELSE D = 2 * A\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "78",
+      "86",
+      "89",
+      "92"
+    ],
+    "answer": "78",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>24</td><td>3</td><td>3</td><td>12</td></tr><tr><td>IF (3 * B) = (4 * D) \u2192 false: C = C - 7</td><td>24</td><td>3</td><td>-4</td><td>12</td></tr><tr><td>IF (A - 5) \u2265 30 \u2192 false: D = B - 2</td><td>24</td><td>3</td><td>-4</td><td>1</td></tr><tr><td>IF C \u2264 D \u2192 true: A = 2 * A</td><td>48</td><td>3</td><td>-4</td><td>1</td></tr><tr><td>IF 20 &lt; A \u2192 true: B = 2 * C</td><td>48</td><td>-8</td><td>-4</td><td>1</td></tr><tr><td>IF ((B - 8) &lt; (D - 9)) AND ((C + 7) = D) \u2192 false: A = A - 7</td><td>41</td><td>-8</td><td>-4</td><td>1</td></tr><tr><td>IF C = (B + A) \u2192 false: D = 2 * A</td><td>41</td><td>-8</td><td>-4</td><td>82</td></tr></table><br>PRINT (2 * A) + (B - C) = 78 with A = 41, B = -8, C = -4, D = 82."
+  },
+  {
+    "id": 34,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 48: B = 11: C = 7: D = 10\nIF ((2 * D) &gt; (3 * B)) AND (B &gt; D) THEN A = A + 7 ELSE D = D - C\nIF (A - 3) &gt; B THEN A = A + 3 ELSE B = 2 * A\nIF (C + 3) \u2264 D THEN C = B - 8 ELSE C = C + 6\nIF (D + 5) = (4 * A) THEN A = A + 10 ELSE C = A\nIF 11 &gt; C THEN B = B + 2 ELSE A = A - 3\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "56",
+      "63",
+      "64",
+      "114"
+    ],
+    "answer": "56",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>48</td><td>11</td><td>7</td><td>10</td></tr><tr><td>IF ((2 * D) &gt; (3 * B)) AND (B &gt; D) \u2192 false: D = D - C</td><td>48</td><td>11</td><td>7</td><td>3</td></tr><tr><td>IF (A - 3) &gt; B \u2192 true: A = A + 3</td><td>51</td><td>11</td><td>7</td><td>3</td></tr><tr><td>IF (C + 3) \u2264 D \u2192 false: C = C + 6</td><td>51</td><td>11</td><td>13</td><td>3</td></tr><tr><td>IF (D + 5) = (4 * A) \u2192 false: C = A</td><td>51</td><td>11</td><td>51</td><td>3</td></tr><tr><td>IF 11 &gt; C \u2192 false: A = A - 3</td><td>48</td><td>11</td><td>51</td><td>3</td></tr></table><br>PRINT (2 * A) + (B - C) = 56 with A = 48, B = 11, C = 51, D = 3."
+  },
+  {
+    "id": 35,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 5: B = 12: C = 2: D = 9: E = 11\nA = 3 * E: D = 3 * B: B = B + E\nIF (A - 2) \u2264 (4 * C) THEN C = A - C ELSE B = E - 10\nIF (D + 2) &lt; (E + 2) THEN C = D + B ELSE E = 3 * B\nIF (2 * B) &lt; (E + 1) THEN A = C + E ELSE E = C\nIF D &gt; C THEN D = D + 3 ELSE D = D + 2\nD = A - D: A = A - 2: B = D\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "-30",
+      "-29",
+      "54",
+      "65"
+    ],
+    "answer": "-30",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>5</td><td>12</td><td>2</td><td>9</td><td>11</td></tr><tr><td>A = 3 * E: D = 3 * B: B = B + E</td><td>33</td><td>23</td><td>2</td><td>36</td><td>11</td></tr><tr><td>IF (A - 2) \u2264 (4 * C) \u2192 false: B = E - 10</td><td>33</td><td>1</td><td>2</td><td>36</td><td>11</td></tr><tr><td>IF (D + 2) &lt; (E + 2) \u2192 false: E = 3 * B</td><td>33</td><td>1</td><td>2</td><td>36</td><td>3</td></tr><tr><td>IF (2 * B) &lt; (E + 1) \u2192 true: A = C + E</td><td>5</td><td>1</td><td>2</td><td>36</td><td>3</td></tr><tr><td>IF D &gt; C \u2192 true: D = D + 3</td><td>5</td><td>1</td><td>2</td><td>39</td><td>3</td></tr><tr><td>D = A - D: A = A - 2: B = D</td><td>3</td><td>-34</td><td>2</td><td>-34</td><td>3</td></tr></table><br>PRINT (2 * A) + (B - C) = -30 with A = 3, B = -34, C = 2, D = -34, E = 3."
+  },
+  {
+    "id": 36,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 36: B = 9: C = 6: D = 9\nIF (B - 7) = (3 * C) THEN B = 3 * C ELSE A = A - 3\nIF B &gt; 2 THEN D = D - 2 ELSE B = B + D\nIF (4 * A) &lt; 19 THEN D = D - 12 ELSE C = D + 3\nIF (A - C) &lt; (A - 1) THEN B = 3 * D ELSE D = C - D\nIF D \u2264 (B + A) THEN B = B - 6 ELSE C = C - 1\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "71",
+      "75",
+      "77",
+      "78"
+    ],
+    "answer": "71",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>36</td><td>9</td><td>6</td><td>9</td></tr><tr><td>IF (B - 7) = (3 * C) \u2192 false: A = A - 3</td><td>33</td><td>9</td><td>6</td><td>9</td></tr><tr><td>IF B &gt; 2 \u2192 true: D = D - 2</td><td>33</td><td>9</td><td>6</td><td>7</td></tr><tr><td>IF (4 * A) &lt; 19 \u2192 false: C = D + 3</td><td>33</td><td>9</td><td>10</td><td>7</td></tr><tr><td>IF (A - C) &lt; (A - 1) \u2192 true: B = 3 * D</td><td>33</td><td>21</td><td>10</td><td>7</td></tr><tr><td>IF D \u2264 (B + A) \u2192 true: B = B - 6</td><td>33</td><td>15</td><td>10</td><td>7</td></tr></table><br>PRINT (2 * A) + (B - C) = 71 with A = 33, B = 15, C = 10, D = 7."
+  },
+  {
+    "id": 37,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 5: B = 7: C = 8: D = 11\nD = D + 1: A = C - A: C = A\nIF (C - B) \u2265 (3 * A) THEN A = A - 6 ELSE B = B - 4\nIF B = (B - D) THEN C = 2 * A ELSE C = C - 1\nIF (3 * D) = (B + A) THEN B = B - 8 ELSE C = C - 7\nIF (18 \u2264 C) AND (2 &lt; (D + 9)) THEN D = 2 * D ELSE C = B + C\nIF C \u2264 B THEN C = A - 12 ELSE C = D\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "18",
+      "16",
+      "-3",
+      "-11"
+    ],
+    "answer": "18",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>5</td><td>7</td><td>8</td><td>11</td></tr><tr><td>D = D + 1: A = C - A: C = A</td><td>3</td><td>7</td><td>3</td><td>12</td></tr><tr><td>IF (C - B) \u2265 (3 * A) \u2192 false: B = B - 4</td><td>3</td><td>3</td><td>3</td><td>12</td></tr><tr><td>IF B = (B - D) \u2192 false: C = C - 1</td><td>3</td><td>3</td><td>2</td><td>12</td></tr><tr><td>IF (3 * D) = (B + A) \u2192 false: C = C - 7</td><td>3</td><td>3</td><td>-5</td><td>12</td></tr><tr><td>IF (18 \u2264 C) AND (2 &lt; (D + 9)) \u2192 false: C = B + C</td><td>3</td><td>3</td><td>-2</td><td>12</td></tr><tr><td>IF C \u2264 B \u2192 true: C = A - 12</td><td>3</td><td>3</td><td>-9</td><td>12</td></tr></table><br>PRINT (2 * A) + (B - C) = 18 with A = 3, B = 3, C = -9, D = 12."
+  },
+  {
+    "id": 38,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 24: B = 11: C = 9: D = 12\nIF 23 = (C + 4) THEN D = D - 6 ELSE B = B - 6\nC = A - C: D = A - B: B = D\nIF (B - 3) &gt; (C + 8) THEN D = 3 * B ELSE A = C + A\nIF C &lt; (A - 6) THEN C = A - 2 ELSE B = C - 7\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "60",
+      "54",
+      "71",
+      "45"
+    ],
+    "answer": "60",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>24</td><td>11</td><td>9</td><td>12</td></tr><tr><td>IF 23 = (C + 4) \u2192 false: B = B - 6</td><td>24</td><td>5</td><td>9</td><td>12</td></tr><tr><td>C = A - C: D = A - B: B = D</td><td>24</td><td>19</td><td>15</td><td>19</td></tr><tr><td>IF (B - 3) &gt; (C + 8) \u2192 false: A = C + A</td><td>39</td><td>19</td><td>15</td><td>19</td></tr><tr><td>IF C &lt; (A - 6) \u2192 true: C = A - 2</td><td>39</td><td>19</td><td>37</td><td>19</td></tr></table><br>PRINT (2 * A) + (B - C) = 60 with A = 39, B = 19, C = 37, D = 19."
+  },
+  {
+    "id": 39,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 120: B = 2: C = 9: D = 10: E = 12\nIF 28 &gt; (C - 3) THEN E = B ELSE C = 3 * C\nIF (27 &gt; C) AND ((C + 7) &gt; (A + 8)) THEN D = C - A ELSE C = C + A\nIF 21 \u2264 (B + D) THEN A = E - B ELSE E = 3 * B\nIF A &lt; (C + 2) THEN B = B - 4 ELSE D = E + 4\nIF 3 = D THEN B = B + 10 ELSE C = C + 2\nPRINT (2 * A) + (B - C)\nEND</pre>",
+    "choices": [
+      "107",
+      "111",
+      "119",
+      "89"
+    ],
+    "answer": "107",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>120</td><td>2</td><td>9</td><td>10</td><td>12</td></tr><tr><td>IF 28 &gt; (C - 3) \u2192 true: E = B</td><td>120</td><td>2</td><td>9</td><td>10</td><td>2</td></tr><tr><td>IF (27 &gt; C) AND ((C + 7) &gt; (A + 8)) \u2192 false: C = C + A</td><td>120</td><td>2</td><td>129</td><td>10</td><td>2</td></tr><tr><td>IF 21 \u2264 (B + D) \u2192 false: E = 3 * B</td><td>120</td><td>2</td><td>129</td><td>10</td><td>6</td></tr><tr><td>IF A &lt; (C + 2) \u2192 true: B = B - 4</td><td>120</td><td>-2</td><td>129</td><td>10</td><td>6</td></tr><tr><td>IF 3 = D \u2192 false: C = C + 2</td><td>120</td><td>-2</td><td>131</td><td>10</td><td>6</td></tr></table><br>PRINT (2 * A) + (B - C) = 107 with A = 120, B = -2, C = 131, D = 10, E = 6."
+  },
+  {
+    "id": 40,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 3: B = 9: C = 7\nIF B &gt; C THEN B = A - B ELSE B = 3 * B\nIF (4 * B) = C THEN C = C - 2 ELSE B = B + 3\nIF (C &gt; (B - C)) AND ((4 * C) &gt; A) THEN C = B - 10 ELSE C = B\nIF (C + B) &lt; (C + 3) THEN A = A - 8 ELSE B = C\nPRINT (A * B) - (C + A)\nEND</pre>",
+    "choices": [
+      "33",
+      "23",
+      "51",
+      "57"
+    ],
+    "answer": "33",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>3</td><td>9</td><td>7</td></tr><tr><td>IF B &gt; C \u2192 true: B = A - B</td><td>3</td><td>-6</td><td>7</td></tr><tr><td>IF (4 * B) = C \u2192 false: B = B + 3</td><td>3</td><td>-3</td><td>7</td></tr><tr><td>IF (C &gt; (B - C)) AND ((4 * C) &gt; A) \u2192 true: C = B - 10</td><td>3</td><td>-3</td><td>-13</td></tr><tr><td>IF (C + B) &lt; (C + 3) \u2192 true: A = A - 8</td><td>-5</td><td>-3</td><td>-13</td></tr></table><br>PRINT (A * B) - (C + A) = 33 with A = -5, B = -3, C = -13."
+  },
+  {
+    "id": 41,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 8: B = 1: C = 2: D = 12\nIF D &gt; A THEN B = A ELSE C = A - 7\nIF 11 = (4 * B) THEN A = A - 8 ELSE B = B + 7\nIF (4 * A) &gt; 13 THEN D = C + B ELSE C = C + 6\nIF C = A THEN D = D - A ELSE B = A + D\nPRINT (A * B) - (C + D)\nEND</pre>",
+    "choices": [
+      "181",
+      "126",
+      "109",
+      "108"
+    ],
+    "answer": "181",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>8</td><td>1</td><td>2</td><td>12</td></tr><tr><td>IF D &gt; A \u2192 true: B = A</td><td>8</td><td>8</td><td>2</td><td>12</td></tr><tr><td>IF 11 = (4 * B) \u2192 false: B = B + 7</td><td>8</td><td>15</td><td>2</td><td>12</td></tr><tr><td>IF (4 * A) &gt; 13 \u2192 true: D = C + B</td><td>8</td><td>15</td><td>2</td><td>17</td></tr><tr><td>IF C = A \u2192 false: B = A + D</td><td>8</td><td>25</td><td>2</td><td>17</td></tr></table><br>PRINT (A * B) - (C + D) = 181 with A = 8, B = 25, C = 2, D = 17."
+  },
+  {
+    "id": 42,
+    "skill": "Branching \u2014 printed value",
+    "prompt": "What is printed when this program is run?<br><pre class=\"program\">A = 2: B = 1: C = 7: D = 2\nIF (4 * A) \u2264 (D + 7) THEN D = 3 * D ELSE A = 2 * C\nIF 18 &lt; (B + D) THEN A = B - D ELSE D = 3 * D\nIF C &gt; A THEN A = D ELSE C = 3 * C\nIF (C + D) \u2264 C THEN A = 2 * B ELSE D = A\nIF (D - B) &gt; (A + D) THEN D = D + 4 ELSE C = D - A\nPRINT ((A + C) / B) + D\nEND</pre>",
+    "choices": [
+      "36",
+      "28",
+      "47",
+      "12"
+    ],
+    "answer": "36",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>2</td><td>1</td><td>7</td><td>2</td></tr><tr><td>IF (4 * A) \u2264 (D + 7) \u2192 true: D = 3 * D</td><td>2</td><td>1</td><td>7</td><td>6</td></tr><tr><td>IF 18 &lt; (B + D) \u2192 false: D = 3 * D</td><td>2</td><td>1</td><td>7</td><td>18</td></tr><tr><td>IF C &gt; A \u2192 true: A = D</td><td>18</td><td>1</td><td>7</td><td>18</td></tr><tr><td>IF (C + D) \u2264 C \u2192 false: D = A</td><td>18</td><td>1</td><td>7</td><td>18</td></tr><tr><td>IF (D - B) &gt; (A + D) \u2192 false: C = D - A</td><td>18</td><td>1</td><td>0</td><td>18</td></tr></table><br>PRINT ((A + C) / B) + D = 36 with A = 18, B = 1, C = 0, D = 18."
+  },
+  {
+    "id": 43,
+    "skill": "Branching \u2014 early END",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 9: B = 9: C = 6: D = 7\nIF (C = (C - A)) OR ((A + 9) \u2265 (C - 6)) THEN A = B - 12 ELSE C = A - B\nIF (C + A) \u2264 (B + 5) THEN A = B ELSE C = C + 6\nIF (3 * D) &lt; A THEN B = D - B ELSE A = A - 5\nIF (C - 9) &gt; (A - 1) THEN PRINT A,B,C,D: END ELSE B = B + 9\nIF B &gt; (3 * C) THEN A = A - B ELSE A = C - D\nEND</pre>",
+    "choices": [
+      "A = -1, B = 18, C = 6, D = 7",
+      "A = -1, B = 7, C = 6, D = 7",
+      "A = -14, B = 18, C = 6, D = 7",
+      "A = 4, B = 9, C = 6, D = 7"
+    ],
+    "answer": "A = -1, B = 18, C = 6, D = 7",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>9</td><td>9</td><td>6</td><td>7</td></tr><tr><td>IF (C = (C - A)) OR ((A + 9) \u2265 (C - 6)) \u2192 true: A = B - 12</td><td>-3</td><td>9</td><td>6</td><td>7</td></tr><tr><td>IF (C + A) \u2264 (B + 5) \u2192 true: A = B</td><td>9</td><td>9</td><td>6</td><td>7</td></tr><tr><td>IF (3 * D) &lt; A \u2192 false: A = A - 5</td><td>4</td><td>9</td><td>6</td><td>7</td></tr><tr><td>IF (C - 9) &gt; (A - 1) \u2192 false: B = B + 9</td><td>4</td><td>18</td><td>6</td><td>7</td></tr><tr><td>IF B &gt; (3 * C) \u2192 false: A = C - D</td><td>-1</td><td>18</td><td>6</td><td>7</td></tr></table>"
+  },
+  {
+    "id": 44,
+    "skill": "Branching \u2014 early END",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 1: B = 3: C = 4: D = 8\nIF (3 * A) &lt; (B - D) THEN D = C - B ELSE B = B - 1\nIF (2 * A) &lt; 16 THEN A = B + A ELSE B = B - 8\nIF (4 * D) &gt; B THEN C = C - 5 ELSE A = A + C\nIF (C + 6) &lt; (2 * B) THEN PRINT A,B,C,D: END ELSE B = B - 2\nIF (3 * D) = (D - B) THEN C = D - 10 ELSE A = D + A\nEND</pre>",
+    "choices": [
+      "A = 11, B = 0, C = -1, D = 8",
+      "A = 15, B = 0, C = 4, D = 8",
+      "A = 3, B = 0, C = -2, D = 8",
+      "A = 9, B = -8, C = -1, D = 8"
+    ],
+    "answer": "A = 11, B = 0, C = -1, D = 8",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>1</td><td>3</td><td>4</td><td>8</td></tr><tr><td>IF (3 * A) &lt; (B - D) \u2192 false: B = B - 1</td><td>1</td><td>2</td><td>4</td><td>8</td></tr><tr><td>IF (2 * A) &lt; 16 \u2192 true: A = B + A</td><td>3</td><td>2</td><td>4</td><td>8</td></tr><tr><td>IF (4 * D) &gt; B \u2192 true: C = C - 5</td><td>3</td><td>2</td><td>-1</td><td>8</td></tr><tr><td>IF (C + 6) &lt; (2 * B) \u2192 false: B = B - 2</td><td>3</td><td>0</td><td>-1</td><td>8</td></tr><tr><td>IF (3 * D) = (D - B) \u2192 false: A = D + A</td><td>11</td><td>0</td><td>-1</td><td>8</td></tr></table>"
+  },
+  {
+    "id": 45,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 8: B = 12: C = 8: D = 6\nIF 3 &gt; (A + 9) THEN C = 2 * D ELSE C = C + 1\nIF ((2 * A) = (C + B)) OR ((C + B) &lt; (4 * D)) THEN C = D + 4 ELSE B = C\nIF ((3 * A) &gt; 13) AND (D &lt; A) THEN PRINT A,B,C,D: END ELSE A = B\nIF (2 * D) = A THEN A = D - B ELSE C = 3 * D\nEND</pre>",
+    "choices": [
+      "A = 8, B = 12, C = 10, D = 6",
+      "A = 8, B = 12, C = 12, D = 6",
+      "A = 8, B = 9, C = 9, D = 6",
+      "A = -6, B = 12, C = 10, D = 6"
+    ],
+    "answer": "A = 8, B = 12, C = 10, D = 6",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>8</td><td>12</td><td>8</td><td>6</td></tr><tr><td>IF 3 &gt; (A + 9) \u2192 false: C = C + 1</td><td>8</td><td>12</td><td>9</td><td>6</td></tr><tr><td>IF ((2 * A) = (C + B)) OR ((C + B) &lt; (4 * D)) \u2192 true: C = D + 4</td><td>8</td><td>12</td><td>10</td><td>6</td></tr><tr><td>IF ((3 * A) &gt; 13) AND (D &lt; A) \u2192 true: PRINT and END</td><td>8</td><td>12</td><td>10</td><td>6</td></tr></table>"
+  },
+  {
+    "id": 46,
+    "skill": "Branching \u2014 early END",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 1: B = 1: C = 3: D = 8\nIF 27 &gt; (2 * A) THEN B = B - 4 ELSE B = B - 9\nC = C + B: D = C + 6: A = D\nIF (3 * C) \u2265 (A + 9) THEN D = D + 1 ELSE C = C - 2\nIF (28 \u2264 B) AND (15 \u2264 29) THEN PRINT A,B,C,D: END ELSE D = B + C\nIF 12 \u2265 (D + A) THEN C = 3 * C ELSE B = B + 9\nEND</pre>",
+    "choices": [
+      "A = 6, B = -3, C = -6, D = -5",
+      "A = 6, B = -3, C = 0, D = -3",
+      "A = 6, B = 6, C = -2, D = -5",
+      "A = 6, B = -3, C = -2, D = 6"
+    ],
+    "answer": "A = 6, B = -3, C = -6, D = -5",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>1</td><td>1</td><td>3</td><td>8</td></tr><tr><td>IF 27 &gt; (2 * A) \u2192 true: B = B - 4</td><td>1</td><td>-3</td><td>3</td><td>8</td></tr><tr><td>C = C + B: D = C + 6: A = D</td><td>6</td><td>-3</td><td>0</td><td>6</td></tr><tr><td>IF (3 * C) \u2265 (A + 9) \u2192 false: C = C - 2</td><td>6</td><td>-3</td><td>-2</td><td>6</td></tr><tr><td>IF (28 \u2264 B) AND (15 \u2264 29) \u2192 false: D = B + C</td><td>6</td><td>-3</td><td>-2</td><td>-5</td></tr><tr><td>IF 12 \u2265 (D + A) \u2192 true: C = 3 * C</td><td>6</td><td>-3</td><td>-6</td><td>-5</td></tr></table>"
+  },
+  {
+    "id": 47,
+    "skill": "Branching \u2014 early END",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 9: B = 7: C = 3: D = 10\nD = D + 7: C = 2 * A: A = A - 11\nIF (A - D) &lt; (4 * B) THEN D = A ELSE C = 2 * B\nIF (D \u2265 C) AND (C \u2264 18) THEN PRINT A,B,C,D: END ELSE A = D - B\nIF 3 &gt; (C + 1) THEN C = B + A ELSE D = D + 8\nEND</pre>",
+    "choices": [
+      "A = -9, B = 7, C = 18, D = 6",
+      "A = -2, B = 7, C = 18, D = -2",
+      "A = -2, B = 7, C = 14, D = 17",
+      "A = -9, B = 7, C = -2, D = -2"
+    ],
+    "answer": "A = -9, B = 7, C = 18, D = 6",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>9</td><td>7</td><td>3</td><td>10</td></tr><tr><td>D = D + 7: C = 2 * A: A = A - 11</td><td>-2</td><td>7</td><td>18</td><td>17</td></tr><tr><td>IF (A - D) &lt; (4 * B) \u2192 true: D = A</td><td>-2</td><td>7</td><td>18</td><td>-2</td></tr><tr><td>IF (D \u2265 C) AND (C \u2264 18) \u2192 false: A = D - B</td><td>-9</td><td>7</td><td>18</td><td>-2</td></tr><tr><td>IF 3 &gt; (C + 1) \u2192 false: D = D + 8</td><td>-9</td><td>7</td><td>18</td><td>6</td></tr></table>"
+  },
+  {
+    "id": 48,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 1: B = 10: C = 11\nIF ((B - A) &gt; 19) OR (A \u2265 8) THEN B = B + 8 ELSE C = C - 2\nIF A &lt; C THEN C = C - 7 ELSE B = B + C\nIF C &gt; (A + 3) THEN PRINT A,B,C: END ELSE B = B - 7\nIF (5 &gt; A) OR (26 \u2265 (4 * A)) THEN C = 2 * C ELSE C = B - 8\nEND</pre>",
+    "choices": [
+      "A = 1, B = 3, C = 4",
+      "A = 1, B = 10, C = 2",
+      "A = 1, B = 3, C = -5",
+      "A = 1, B = 11, C = 8"
+    ],
+    "answer": "A = 1, B = 3, C = 4",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th></tr><tr><td>start</td><td>1</td><td>10</td><td>11</td></tr><tr><td>IF ((B - A) &gt; 19) OR (A \u2265 8) \u2192 false: C = C - 2</td><td>1</td><td>10</td><td>9</td></tr><tr><td>IF A &lt; C \u2192 true: C = C - 7</td><td>1</td><td>10</td><td>2</td></tr><tr><td>IF C &gt; (A + 3) \u2192 false: B = B - 7</td><td>1</td><td>3</td><td>2</td></tr><tr><td>IF (5 &gt; A) OR (26 \u2265 (4 * A)) \u2192 true: C = 2 * C</td><td>1</td><td>3</td><td>4</td></tr></table>"
+  },
+  {
+    "id": 49,
+    "skill": "Branching \u2014 early END",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 12: B = 12: C = 4: D = 2: E = 3\nIF ((C + B) \u2264 (C - 6)) OR (24 \u2264 (2 * C)) THEN A = A - 10 ELSE A = D + 2\nIF 26 &gt; (4 * C) THEN C = 2 * D ELSE E = E + 2\nIF (B + A) &lt; 10 THEN D = D + 4 ELSE E = A - B\nIF A &lt; (B - 9) THEN C = C + B ELSE B = A + B\nIF D \u2265 (3 * E) THEN PRINT A,B,C,D,E: END ELSE A = A + 3\nIF A &gt; B THEN E = E - 11 ELSE A = 3 * A\nEND</pre>",
+    "choices": [
+      "A = 4, B = 16, C = 4, D = 2, E = -8",
+      "A = 4, B = 12, C = 16, D = 2, E = -8",
+      "A = 21, B = 16, C = 4, D = 2, E = -8",
+      "A = 2, B = 12, C = 16, D = 2, E = -10"
+    ],
+    "answer": "A = 4, B = 16, C = 4, D = 2, E = -8",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>start</td><td>12</td><td>12</td><td>4</td><td>2</td><td>3</td></tr><tr><td>IF ((C + B) \u2264 (C - 6)) OR (24 \u2264 (2 * C)) \u2192 false: A = D + 2</td><td>4</td><td>12</td><td>4</td><td>2</td><td>3</td></tr><tr><td>IF 26 &gt; (4 * C) \u2192 true: C = 2 * D</td><td>4</td><td>12</td><td>4</td><td>2</td><td>3</td></tr><tr><td>IF (B + A) &lt; 10 \u2192 false: E = A - B</td><td>4</td><td>12</td><td>4</td><td>2</td><td>-8</td></tr><tr><td>IF A &lt; (B - 9) \u2192 false: B = A + B</td><td>4</td><td>16</td><td>4</td><td>2</td><td>-8</td></tr><tr><td>IF D \u2265 (3 * E) \u2192 true: PRINT and END</td><td>4</td><td>16</td><td>4</td><td>2</td><td>-8</td></tr></table>"
+  },
+  {
+    "id": 50,
+    "skill": "Branching \u2014 AND / OR conditions",
+    "prompt": "What values are printed when this program is run?<br><pre class=\"program\">A = 4: B = 9: C = 7: D = 5\nIF ((3 * A) &gt; 14) AND (25 &gt; (4 * A)) THEN D = 2 * C ELSE B = B - A\nC = C - 2: B = 2 * C: A = B + A\nIF (4 = 24) AND (B &gt; (A - 2)) THEN B = A ELSE C = C - 7\nIF (B - 6) &gt; C THEN PRINT A,B,C,D: END ELSE B = 2 * B\nIF ((C - 4) \u2264 11) AND (C &gt; B) THEN C = 2 * C ELSE A = A - 1\nEND</pre>",
+    "choices": [
+      "A = 14, B = 10, C = -2, D = 5",
+      "A = 14, B = 10, C = -2, D = 14",
+      "A = 14, B = 14, C = 5, D = 5",
+      "A = 13, B = 20, C = -2, D = 5"
+    ],
+    "answer": "A = 14, B = 10, C = -2, D = 5",
+    "explanation": "<table class=\"trace\"><tr><th>line</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>start</td><td>4</td><td>9</td><td>7</td><td>5</td></tr><tr><td>IF ((3 * A) &gt; 14) AND (25 &gt; (4 * A)) \u2192 false: B = B - A</td><td>4</td><td>5</td><td>7</td><td>5</td></tr><tr><td>C = C - 2: B = 2 * C: A = B + A</td><td>14</td><td>10</td><td>5</td><td>5</td></tr><tr><td>IF (4 = 24) AND (B &gt; (A - 2)) \u2192 false: C = C - 7</td><td>14</td><td>10</td><td>-2</td><td>5</td></tr><tr><td>IF (B - 6) &gt; C \u2192 true: PRINT and END</td><td>14</td><td>10</td><td>-2</td><td>5</td></tr></table>"
+  }
+]

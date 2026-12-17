@@ -385,7 +385,7 @@ assert len(QUESTIONS) == 50, len(QUESTIONS)
 prompts = [q["prompt"] for q in QUESTIONS]
 assert len(set(prompts)) == 50, "duplicate prompts"
 
-out = Path(__file__).resolve().parent.parent / "data" / "questions.json"
+out = Path(__file__).resolve().parent.parent / "data" / "number-systems.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(QUESTIONS, indent=2) + "\n")
 

@@ -4,15 +4,19 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-questions = json.loads((root / "data" / "questions.json").read_text())
-assert len(questions) == 50
-for q in questions:
-    assert len(q["choices"]) == 4 and len(set(q["choices"])) == 4
-    assert q["answer"] in q["choices"]
-    assert q["explanation"].strip()
+topics = {}
+for slug in ["number-systems", "recursive-functions", "branching"]:
+    questions = json.loads((root / "data" / f"{slug}.json").read_text())
+    assert len(questions) == 50, slug
+    for q in questions:
+        assert len(q["choices"]) == 4 and len(set(q["choices"])) == 4
+        assert q["answer"] in q["choices"]
+        assert q["explanation"].strip()
+    topics[slug] = questions
 
 template = (root / "tools" / "template.html").read_text()
-html = template.replace("__QUESTIONS_JSON__", json.dumps(questions))
-assert "__QUESTIONS_JSON__" not in html
+html = template.replace("__TOPICS_JSON__", json.dumps(topics))
+assert "__TOPICS_JSON__" not in html
 (root / "index.html").write_text(html)
-print("built", root / "index.html", len(html), "bytes,", len(questions), "questions")
+print("built", root / "index.html", len(html), "bytes,",
+      sum(len(v) for v in topics.values()), "questions in", len(topics), "topics")

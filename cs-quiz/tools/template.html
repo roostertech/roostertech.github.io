@@ -48,6 +48,15 @@
   .missed{border-top:1px solid var(--border);padding:14px 0;line-height:1.55}
   .missed .your{color:var(--bad)} .missed .right{color:var(--good)}
   footer{color:var(--muted);font-size:.85rem;margin-top:22px;line-height:1.5}
+  .piecewise{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:1.05rem}
+  .piecewise table{border-collapse:collapse;border-left:2px solid var(--muted);padding-left:8px}
+  .piecewise td{padding:2px 10px 2px 8px;white-space:nowrap}
+  .program{background:var(--panel2);border:1px solid var(--border);border-radius:12px;
+    padding:14px 16px;font-size:.98rem;line-height:1.6;overflow-x:auto;margin:12px 0 0}
+  .trace{border-collapse:collapse;font-size:.88rem;margin:4px 0}
+  .trace th,.trace td{border:1px solid var(--border);padding:5px 8px;text-align:left}
+  .trace th{color:var(--muted);font-weight:600}
+  .feedback .explain{overflow-x:auto}
   @media (max-width:520px){.prompt{font-size:1.08rem}.card{padding:16px}}
 </style>
 </head>
@@ -70,8 +79,8 @@
     <label>Topic
       <select id="topic">
         <option value="number-systems">Computer Number Systems (50)</option>
-        <option value="recursive-functions" disabled>Recursive Functions — coming soon</option>
-        <option value="branching" disabled>What Does This Program Do? Branching — coming soon</option>
+        <option value="recursive-functions">Recursive Functions (50)</option>
+        <option value="branching">What Does This Program Do? Branching (50)</option>
       </select>
     </label>
     <label>Questions this round
@@ -95,13 +104,14 @@
 </div>
 
 <script>
-const QUESTIONS = __QUESTIONS_JSON__;
+const TOPICS = __TOPICS_JSON__;
 
 const card = document.getElementById('card');
 const progressText = document.getElementById('progressText');
 const scoreText = document.getElementById('scoreText');
 const barFill = document.getElementById('barFill');
 const lengthSel = document.getElementById('length');
+const topicSel = document.getElementById('topic');
 
 let deck = [], idx = 0, picked = null, checked = false;
 let score = 0, answered = 0, missed = [];
@@ -116,8 +126,9 @@ function shuffle(a){
 }
 
 function start(){
-  const n = Math.min(parseInt(lengthSel.value,10), QUESTIONS.length);
-  deck = shuffle(QUESTIONS).slice(0,n).map(q => ({...q, shuffledChoices: shuffle(q.choices)}));
+  const questions = TOPICS[topicSel.value];
+  const n = Math.min(parseInt(lengthSel.value,10), questions.length);
+  deck = shuffle(questions).slice(0,n).map(q => ({...q, shuffledChoices: shuffle(q.choices)}));
   idx = 0; score = 0; answered = 0; missed = [];
   render();
 }
@@ -225,6 +236,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 lengthSel.addEventListener('change',start);
+topicSel.addEventListener('change',start);
 start();
 </script>
 </body>
