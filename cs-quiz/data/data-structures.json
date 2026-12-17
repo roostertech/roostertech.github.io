@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Data Structures \u2014 BST depth",
+    "prompt": "Find the depth (number of levels) of the binary search tree for:<br>BLUEBERRY",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": "5",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>B</td></tr><tr><td>2</td><td>L</td></tr><tr><td>3</td><td>E U</td></tr><tr><td>4</td><td>B E R Y</td></tr><tr><td>5</td><td>R</td></tr></table><br>The deepest level is 5, so the depth is 5."
+  },
+  {
+    "id": 2,
+    "skill": "Data Structures \u2014 BST depth",
+    "prompt": "Find the depth (number of levels) of the binary search tree for:<br>OCTOPUS",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": "5",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>O</td></tr><tr><td>2</td><td>C T</td></tr><tr><td>3</td><td>O U</td></tr><tr><td>4</td><td>P</td></tr><tr><td>5</td><td>S</td></tr></table><br>The deepest level is 5, so the depth is 5."
+  },
+  {
+    "id": 3,
+    "skill": "Data Structures \u2014 BST depth",
+    "prompt": "Find the depth (number of levels) of the binary search tree for:<br>RHYTHM",
+    "choices": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>R</td></tr><tr><td>2</td><td>H Y</td></tr><tr><td>3</td><td>H T</td></tr><tr><td>4</td><td>M</td></tr></table><br>The deepest level is 4, so the depth is 4."
+  },
+  {
+    "id": 4,
+    "skill": "Data Structures \u2014 BST depth",
+    "prompt": "Find the depth (number of levels) of the binary search tree for:<br>LIGHTNING",
+    "choices": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": "5",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>L</td></tr><tr><td>2</td><td>I T</td></tr><tr><td>3</td><td>G I N</td></tr><tr><td>4</td><td>H N</td></tr><tr><td>5</td><td>G</td></tr></table><br>The deepest level is 5, so the depth is 5."
+  },
+  {
+    "id": 5,
+    "skill": "Data Structures \u2014 BST depth",
+    "prompt": "Find the depth (number of levels) of the binary search tree for:<br>WIZARD",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>W</td></tr><tr><td>2</td><td>I Z</td></tr><tr><td>3</td><td>A R</td></tr><tr><td>4</td><td>D</td></tr></table><br>The deepest level is 4, so the depth is 4."
+  },
+  {
+    "id": 6,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many leaf nodes (no children) are in the binary search tree for:<br>BUTTERFLY",
+    "choices": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>B</td></tr><tr><td>2</td><td>U</td></tr><tr><td>3</td><td>T Y</td></tr><tr><td>4</td><td>E T</td></tr><tr><td>5</td><td>R</td></tr><tr><td>6</td><td>F</td></tr><tr><td>7</td><td>L</td></tr></table><br>Those nodes are: L T Y. There are 3."
+  },
+  {
+    "id": 7,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many leaf nodes (no children) are in the binary search tree for:<br>BASKETBALL",
+    "choices": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>B</td></tr><tr><td>2</td><td>A S</td></tr><tr><td>3</td><td>A K T</td></tr><tr><td>4</td><td>E L</td></tr><tr><td>5</td><td>B L</td></tr></table><br>Those nodes are: A B L T. There are 4."
+  },
+  {
+    "id": 8,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many leaf nodes (no children) are in the binary search tree for:<br>ISLAND",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>I</td></tr><tr><td>2</td><td>A S</td></tr><tr><td>3</td><td>D L</td></tr><tr><td>4</td><td>N</td></tr></table><br>Those nodes are: D N. There are 2."
+  },
+  {
+    "id": 9,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have only one child are in the binary search tree for:<br>RIVERBANK",
+    "choices": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>R</td></tr><tr><td>2</td><td>I V</td></tr><tr><td>3</td><td>E N R</td></tr><tr><td>4</td><td>B K</td></tr><tr><td>5</td><td>A</td></tr></table><br>Those nodes are: B E N V. There are 4."
+  },
+  {
+    "id": 10,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have only one child are in the binary search tree for:<br>VOYAGE",
+    "choices": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": "3",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>V</td></tr><tr><td>2</td><td>O Y</td></tr><tr><td>3</td><td>A</td></tr><tr><td>4</td><td>G</td></tr><tr><td>5</td><td>E</td></tr></table><br>Those nodes are: A G O. There are 3."
+  },
+  {
+    "id": 11,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have only one child are in the binary search tree for:<br>STRAWBERRY",
+    "choices": [
+      "5",
+      "7",
+      "2",
+      "6"
+    ],
+    "answer": "5",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>S</td></tr><tr><td>2</td><td>R T</td></tr><tr><td>3</td><td>A R W</td></tr><tr><td>4</td><td>B R Y</td></tr><tr><td>5</td><td>E</td></tr></table><br>Those nodes are: A B R T W. There are 5."
+  },
+  {
+    "id": 12,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have only one child are in the binary search tree for:<br>RAINBOW",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>R</td></tr><tr><td>2</td><td>A W</td></tr><tr><td>3</td><td>I</td></tr><tr><td>4</td><td>B N</td></tr><tr><td>5</td><td>O</td></tr></table><br>Those nodes are: A N. There are 2."
+  },
+  {
+    "id": 13,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have two children are in the binary search tree for:<br>GLACIER",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>G</td></tr><tr><td>2</td><td>A L</td></tr><tr><td>3</td><td>C I R</td></tr><tr><td>4</td><td>E</td></tr></table><br>Those nodes are: G L. There are 2."
+  },
+  {
+    "id": 14,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have two children are in the binary search tree for:<br>EQUESTRIAN",
+    "choices": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": "3",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>E</td></tr><tr><td>2</td><td>A Q</td></tr><tr><td>3</td><td>E U</td></tr><tr><td>4</td><td>I S</td></tr><tr><td>5</td><td>N R T</td></tr></table><br>Those nodes are: E Q S. There are 3."
+  },
+  {
+    "id": 15,
+    "skill": "Data Structures \u2014 BST node counts",
+    "prompt": "How many nodes that have two children are in the binary search tree for:<br>OCTOPUS",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>O</td></tr><tr><td>2</td><td>C T</td></tr><tr><td>3</td><td>O U</td></tr><tr><td>4</td><td>P</td></tr><tr><td>5</td><td>S</td></tr></table><br>Those nodes are: O T. There are 2."
+  },
+  {
+    "id": 16,
+    "skill": "Data Structures \u2014 BST levels",
+    "prompt": "What nodes (listed left to right) are at a depth of 3 in the binary search tree for:<br>SPACESHUTTLE",
+    "choices": [
+      "A U",
+      "A T",
+      "A S T",
+      "P S"
+    ],
+    "answer": "A U",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>S</td></tr><tr><td>2</td><td>P S</td></tr><tr><td>3</td><td>A U</td></tr><tr><td>4</td><td>C T</td></tr><tr><td>5</td><td>E T</td></tr><tr><td>6</td><td>H</td></tr><tr><td>7</td><td>E L</td></tr></table><br>At depth 3: A U."
+  },
+  {
+    "id": 17,
+    "skill": "Data Structures \u2014 BST levels",
+    "prompt": "What nodes (listed left to right) are at a depth of 3 in the binary search tree for:<br>VOLCANO",
+    "choices": [
+      "L O",
+      "L",
+      "O",
+      "C N"
+    ],
+    "answer": "L O",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>V</td></tr><tr><td>2</td><td>O</td></tr><tr><td>3</td><td>L O</td></tr><tr><td>4</td><td>C N</td></tr><tr><td>5</td><td>A</td></tr></table><br>At depth 3: L O."
+  },
+  {
+    "id": 18,
+    "skill": "Data Structures \u2014 BST levels",
+    "prompt": "What nodes (listed left to right) are at a depth of 3 in the binary search tree for:<br>NOTEBOOK",
+    "choices": [
+      "B K T",
+      "B K O T",
+      "E O",
+      "O"
+    ],
+    "answer": "B K T",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>N</td></tr><tr><td>2</td><td>E O</td></tr><tr><td>3</td><td>B K T</td></tr><tr><td>4</td><td>O</td></tr><tr><td>5</td><td>O</td></tr></table><br>At depth 3: B K T."
+  },
+  {
+    "id": 19,
+    "skill": "Data Structures \u2014 BST levels",
+    "prompt": "What nodes (listed left to right) are at a depth of 3 in the binary search tree for:<br>MOONLIGHT",
+    "choices": [
+      "I N O",
+      "I N T",
+      "I O T",
+      "L O"
+    ],
+    "answer": "I N O",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>M</td></tr><tr><td>2</td><td>L O</td></tr><tr><td>3</td><td>I N O</td></tr><tr><td>4</td><td>G T</td></tr><tr><td>5</td><td>H</td></tr></table><br>At depth 3: I N O."
+  },
+  {
+    "id": 20,
+    "skill": "Data Structures \u2014 BST traversals",
+    "prompt": "What is the inorder traversal of the binary search tree for:<br>VOYAGE",
+    "choices": [
+      "AEGOVY",
+      "VOAGEY",
+      "EGAOYV",
+      "YVOGEA"
+    ],
+    "answer": "AEGOVY",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>V</td></tr><tr><td>2</td><td>O Y</td></tr><tr><td>3</td><td>A</td></tr><tr><td>4</td><td>G</td></tr><tr><td>5</td><td>E</td></tr></table><br>The inorder traversal is AEGOVY."
+  },
+  {
+    "id": 21,
+    "skill": "Data Structures \u2014 BST traversals",
+    "prompt": "What is the preorder traversal of the binary search tree for:<br>SUNSHINE",
+    "choices": [
+      "SNHEINUS",
+      "SNHEINSU",
+      "EHINNSSU",
+      "EIHNNSUS"
+    ],
+    "answer": "SNHEINUS",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>S</td></tr><tr><td>2</td><td>N U</td></tr><tr><td>3</td><td>H N S</td></tr><tr><td>4</td><td>E I</td></tr></table><br>The preorder traversal is SNHEINUS."
+  },
+  {
+    "id": 22,
+    "skill": "Data Structures \u2014 BST traversals",
+    "prompt": "What is the postorder traversal of the binary search tree for:<br>UMBRELLA",
+    "choices": [
+      "ALLEBRMU",
+      "ABELLMRU",
+      "UMBAELLR",
+      "UMRBELLA"
+    ],
+    "answer": "ALLEBRMU",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>U</td></tr><tr><td>2</td><td>M</td></tr><tr><td>3</td><td>B R</td></tr><tr><td>4</td><td>A E</td></tr><tr><td>5</td><td>L</td></tr><tr><td>6</td><td>L</td></tr></table><br>The postorder traversal is ALLEBRMU."
+  },
+  {
+    "id": 23,
+    "skill": "Data Structures \u2014 BST structure",
+    "prompt": "In the binary search tree for:<br>VOLCANO<br>a node containing O sits at depth 3. What letter is in its parent node?",
+    "choices": [
+      "O",
+      "C",
+      "L",
+      "V"
+    ],
+    "answer": "O",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>V</td></tr><tr><td>2</td><td>O</td></tr><tr><td>3</td><td>L O</td></tr><tr><td>4</td><td>C N</td></tr><tr><td>5</td><td>A</td></tr></table><br>The O at depth 3 was inserted under O."
+  },
+  {
+    "id": 24,
+    "skill": "Data Structures \u2014 BST structure",
+    "prompt": "In the binary search tree for:<br>PIRATE<br>a node containing T sits at depth 3. What letter is in its parent node?",
+    "choices": [
+      "R",
+      "E",
+      "T",
+      "I"
+    ],
+    "answer": "R",
+    "explanation": "Inserting the letters one at a time (smaller goes left, greater-or-equal goes right) gives, level by level:<table class=\"trace\"><tr><th>depth</th><th>nodes left to right</th></tr><tr><td>1</td><td>P</td></tr><tr><td>2</td><td>I R</td></tr><tr><td>3</td><td>A T</td></tr><tr><td>4</td><td>E</td></tr></table><br>The T at depth 3 was inserted under R."
+  },
+  {
+    "id": 25,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"B\")\nPUSH(\"E\")\nPUSH(\"A\")\nPUSH(\"R\")\nx = POP()\nPUSH(\"M\")\nPUSH(\"U\")\nPUSH(\"L\")\nx = POP()\nPUSH(\"L\")\nx = POP()</pre>",
+    "choices": [
+      "R",
+      "U",
+      "L",
+      "A"
+    ],
+    "answer": "R",
+    "explanation": "The queue evolves as: B BE BEA BEAR EAR EARM EARMU EARMUL ARMUL ARMULL RMULL<br>The next item popped is R."
+  },
+  {
+    "id": 26,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"B\")\nPUSH(\"R\")\nx = POP()\nPUSH(\"L\")\nPUSH(\"B\")\nx = POP()\nPUSH(\"E\")\nPUSH(\"E\")\nPUSH(\"U\")\nPUSH(\"Y\")\nx = POP()\nx = POP()\nPUSH(\"R\")</pre>",
+    "choices": [
+      "E",
+      "R",
+      "B",
+      "U"
+    ],
+    "answer": "E",
+    "explanation": "The queue evolves as: B BR R RL RLB LB LBE LBEE LBEEU LBEEUY BEEUY EEUY EEUYR<br>The next item popped is E."
+  },
+  {
+    "id": 27,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"L\")\nPUSH(\"E\")\nPUSH(\"N\")\nx = POP()\nPUSH(\"J\")\nPUSH(\"U\")\nPUSH(\"G\")\nx = POP()\nx = POP()\nx = POP()</pre>",
+    "choices": [
+      "U",
+      "E",
+      "G",
+      "J"
+    ],
+    "answer": "U",
+    "explanation": "The queue evolves as: L LE LEN EN ENJ ENJU ENJUG NJUG JUG UG<br>The next item popped is U."
+  },
+  {
+    "id": 28,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"V\")\nPUSH(\"G\")\nx = POP()\nPUSH(\"E\")\nx = POP()\nPUSH(\"A\")\nPUSH(\"Y\")\nPUSH(\"O\")\nx = POP()</pre>",
+    "choices": [
+      "A",
+      "Y",
+      "O",
+      "E"
+    ],
+    "answer": "A",
+    "explanation": "The queue evolves as: V VG G GE E EA EAY EAYO AYO<br>The next item popped is A."
+  },
+  {
+    "id": 29,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"I\")\nPUSH(\"L\")\nPUSH(\"T\")\nPUSH(\"H\")\nPUSH(\"G\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nx = POP()\nPUSH(\"G\")\nPUSH(\"N\")\nx = POP()\nx = POP()\nPUSH(\"I\")\nx = POP()</pre>",
+    "choices": [
+      "T",
+      "G",
+      "I",
+      "L"
+    ],
+    "answer": "T",
+    "explanation": "The stack evolves as: I IL ILT ILTH ILTHG ILTH ILTHN ILTH ILT ILTG ILTGN ILTG ILT ILTI ILT<br>The next item popped is T."
+  },
+  {
+    "id": 30,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"T\")\nPUSH(\"U\")\nx = POP()\nPUSH(\"R\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nPUSH(\"D\")\nPUSH(\"E\")\nPUSH(\"H\")\nx = POP()</pre>",
+    "choices": [
+      "E",
+      "D",
+      "T",
+      "H"
+    ],
+    "answer": "E",
+    "explanation": "The stack evolves as: T TU T TR T TN T TD TDE TDEH TDE<br>The next item popped is E."
+  },
+  {
+    "id": 31,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what item will be popped next?<br><pre class=\"program\">PUSH(\"E\")\nPUSH(\"L\")\nx = POP()\nPUSH(\"P\")\nPUSH(\"N\")\nPUSH(\"E\")\nx = POP()\nx = POP()\nPUSH(\"I\")\nx = POP()\nx = POP()\nPUSH(\"P\")\nPUSH(\"P\")\nPUSH(\"A\")</pre>",
+    "choices": [
+      "A",
+      "I",
+      "E",
+      "P"
+    ],
+    "answer": "A",
+    "explanation": "The stack evolves as: E EL E EP EPN EPNE EPN EP EPI EP E EP EPP EPPA<br>The next item popped is A."
+  },
+  {
+    "id": 32,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what items are left from the rear to the front of the queue?<br><pre class=\"program\">PUSH(\"P\")\nPUSH(\"E\")\nPUSH(\"I\")\nx = POP()\nPUSH(\"P\")\nx = POP()\nx = POP()\nPUSH(\"P\")\nx = POP()\nPUSH(\"A\")\nPUSH(\"L\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nx = POP()\nPUSH(\"E\")</pre>",
+    "choices": [
+      "E N",
+      "N E",
+      "E P",
+      "P E"
+    ],
+    "answer": "E N",
+    "explanation": "The queue evolves as: P PE PEI EI EIP IP P PP P PA PAL AL ALN LN N NE<br>Left from the rear to the front of the queue: E N."
+  },
+  {
+    "id": 33,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what items are left from the rear to the front of the queue?<br><pre class=\"program\">PUSH(\"N\")\nPUSH(\"H\")\nPUSH(\"U\")\nPUSH(\"T\")\nx = POP()\nx = POP()\nx = POP()\nPUSH(\"E\")\nx = POP()\nPUSH(\"R\")\nPUSH(\"D\")</pre>",
+    "choices": [
+      "D R E",
+      "E R D",
+      "D R N",
+      "N R D"
+    ],
+    "answer": "D R E",
+    "explanation": "The queue evolves as: N NH NHU NHUT HUT UT T TE E ER ERD<br>Left from the rear to the front of the queue: D R E."
+  },
+  {
+    "id": 34,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what items are left from the rear to the front of the queue?<br><pre class=\"program\">PUSH(\"G\")\nPUSH(\"I\")\nPUSH(\"N\")\nPUSH(\"N\")\nx = POP()\nPUSH(\"E\")\nx = POP()\nx = POP()\nPUSH(\"U\")\nPUSH(\"P\")\nx = POP()</pre>",
+    "choices": [
+      "P U E",
+      "E U P",
+      "U I G",
+      "G I U"
+    ],
+    "answer": "P U E",
+    "explanation": "The queue evolves as: G GI GIN GINN INN INNE NNE NE NEU NEUP EUP<br>Left from the rear to the front of the queue: P U E."
+  },
+  {
+    "id": 35,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what items are left from the rear to the front of the queue?<br><pre class=\"program\">PUSH(\"P\")\nPUSH(\"T\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nPUSH(\"A\")\nPUSH(\"I\")\nPUSH(\"A\")\nx = POP()\nPUSH(\"C\")\nx = POP()</pre>",
+    "choices": [
+      "C A I",
+      "I A C",
+      "I A P",
+      "P A I"
+    ],
+    "answer": "C A I",
+    "explanation": "The queue evolves as: P PT T TN N NA NAI NAIA AIA AIAC IAC<br>Left from the rear to the front of the queue: C A I."
+  },
+  {
+    "id": 36,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what items are left from the top to the bottom of the stack?<br><pre class=\"program\">PUSH(\"G\")\nPUSH(\"T\")\nx = POP()\nPUSH(\"T\")\nPUSH(\"L\")\nx = POP()\nPUSH(\"H\")\nPUSH(\"S\")\nPUSH(\"R\")\nPUSH(\"I\")\nx = POP()\nx = POP()\nPUSH(\"A\")</pre>",
+    "choices": [
+      "A S H T G",
+      "G T H S A",
+      "A I R S H",
+      "H S R I A"
+    ],
+    "answer": "A S H T G",
+    "explanation": "The stack evolves as: G GT G GT GTL GT GTH GTHS GTHSR GTHSRI GTHSR GTHS GTHSA<br>Left from the top to the bottom of the stack: A S H T G."
+  },
+  {
+    "id": 37,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what items are left from the top to the bottom of the stack?<br><pre class=\"program\">PUSH(\"A\")\nPUSH(\"W\")\nx = POP()\nPUSH(\"B\")\nPUSH(\"O\")\nPUSH(\"R\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nPUSH(\"I\")\nx = POP()</pre>",
+    "choices": [
+      "O B A",
+      "A B O",
+      "I N R",
+      "R N I"
+    ],
+    "answer": "O B A",
+    "explanation": "The stack evolves as: A AW A AB ABO ABOR ABO ABON ABO ABOI ABO<br>Left from the top to the bottom of the stack: O B A."
+  },
+  {
+    "id": 38,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what items are left from the top to the bottom of the stack?<br><pre class=\"program\">PUSH(\"B\")\nPUSH(\"W\")\nx = POP()\nPUSH(\"A\")\nPUSH(\"O\")\nx = POP()\nx = POP()\nPUSH(\"R\")\nx = POP()\nPUSH(\"N\")\nPUSH(\"I\")</pre>",
+    "choices": [
+      "I N B",
+      "B N I",
+      "I N R",
+      "R N I"
+    ],
+    "answer": "I N B",
+    "explanation": "The stack evolves as: B BW B BA BAO BA B BR B BN BNI<br>Left from the top to the bottom of the stack: I N B."
+  },
+  {
+    "id": 39,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what is the value of x after the last POP?<br><pre class=\"program\">PUSH(\"N\")\nPUSH(\"I\")\nPUSH(\"H\")\nx = POP()\nPUSH(\"G\")\nPUSH(\"K\")\nPUSH(\"T\")\nx = POP()</pre>",
+    "choices": [
+      "I",
+      "T",
+      "N",
+      "H"
+    ],
+    "answer": "I",
+    "explanation": "The queue evolves as: N NI NIH IH IHG IHGK IHGKT HGKT<br>The popped items are N I, so the last x is I."
+  },
+  {
+    "id": 40,
+    "skill": "Data Structures \u2014 queue",
+    "prompt": "Given an initially empty queue and the following commands, what is the value of x after the last POP?<br><pre class=\"program\">PUSH(\"A\")\nPUSH(\"F\")\nPUSH(\"L\")\nx = POP()\nPUSH(\"K\")\nPUSH(\"W\")\nx = POP()\nPUSH(\"E\")\nPUSH(\"S\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nPUSH(\"O\")\nx = POP()</pre>",
+    "choices": [
+      "W",
+      "O",
+      "A",
+      "E"
+    ],
+    "answer": "W",
+    "explanation": "The queue evolves as: A AF AFL FL FLK FLKW LKW LKWE LKWES KWES KWESN WESN WESNO ESNO<br>The popped items are A F L K W, so the last x is W."
+  },
+  {
+    "id": 41,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what is the value of x after the last POP?<br><pre class=\"program\">PUSH(\"E\")\nPUSH(\"O\")\nx = POP()\nPUSH(\"N\")\nx = POP()\nPUSH(\"M\")\nx = POP()\nPUSH(\"T\")\nx = POP()\nPUSH(\"R\")\nx = POP()\nPUSH(\"L\")\nx = POP()\nPUSH(\"A\")\nPUSH(\"E\")\nPUSH(\"W\")</pre>",
+    "choices": [
+      "L",
+      "R",
+      "O",
+      "E"
+    ],
+    "answer": "L",
+    "explanation": "The stack evolves as: E EO E EN E EM E ET E ER E EL E EA EAE EAEW<br>The popped items are O N M T R L, so the last x is L."
+  },
+  {
+    "id": 42,
+    "skill": "Data Structures \u2014 stack",
+    "prompt": "Given an initially empty stack and the following commands, what is the value of x after the last POP?<br><pre class=\"program\">PUSH(\"A\")\nPUSH(\"B\")\nx = POP()\nPUSH(\"P\")\nx = POP()\nPUSH(\"A\")\nx = POP()\nPUSH(\"K\")\nx = POP()\nPUSH(\"C\")\nPUSH(\"C\")\nx = POP()\nPUSH(\"K\")</pre>",
+    "choices": [
+      "C",
+      "K",
+      "B",
+      "A"
+    ],
+    "answer": "C",
+    "explanation": "The stack evolves as: A AB A AP A AA A AK A AC ACC AC ACK<br>The popped items are B P A K C, so the last x is C."
+  },
+  {
+    "id": 43,
+    "skill": "Data Structures \u2014 stack and queue",
+    "prompt": "If the following operations are done on both a stack and a queue (each starting empty), what is the top of the stack and the front of the queue at the end?<br><pre class=\"program\">PUSH(\"R\")\nPUSH(\"E\")\nx = POP()\nPUSH(\"I\")\nPUSH(\"C\")\nx = POP()\nx = POP()\nPUSH(\"G\")\nPUSH(\"A\")\nPUSH(\"L\")\nx = POP()</pre>",
+    "choices": [
+      "stack top = \"A\", queue front = \"G\"",
+      "stack top = \"L\", queue front = \"R\"",
+      "stack top = \"R\", queue front = \"L\"",
+      "stack top = \"A\", queue front = \"L\""
+    ],
+    "answer": "stack top = \"A\", queue front = \"G\"",
+    "explanation": "The stack (LIFO) evolves as: R RE R RI RIC RI R RG RGA RGAL RGA<br>The queue (FIFO) evolves as: R RE E EI EIC IC C CG CGA CGAL GAL<br>So the stack top = \"A\", queue front = \"G\"."
+  },
+  {
+    "id": 44,
+    "skill": "Data Structures \u2014 stack and queue",
+    "prompt": "If the following operations are done on both a stack and a queue (each starting empty), what is the top of the stack and the front of the queue at the end?<br><pre class=\"program\">PUSH(\"J\")\nPUSH(\"O\")\nx = POP()\nPUSH(\"U\")\nx = POP()\nPUSH(\"R\")\nPUSH(\"E\")\nPUSH(\"N\")\nPUSH(\"Y\")</pre>",
+    "choices": [
+      "stack top = \"Y\", queue front = \"U\"",
+      "stack top = \"Y\", queue front = \"J\"",
+      "stack top = \"J\", queue front = \"Y\"",
+      "stack top = \"Y\", queue front = \"Y\""
+    ],
+    "answer": "stack top = \"Y\", queue front = \"U\"",
+    "explanation": "The stack (LIFO) evolves as: J JO J JU J JR JRE JREN JRENY<br>The queue (FIFO) evolves as: J JO O OU U UR URE UREN URENY<br>So the stack top = \"Y\", queue front = \"U\"."
+  },
+  {
+    "id": 45,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "A binary tree has preorder traversal KGJVBAC and inorder traversal GJKABVC. What letter is at the root?",
+    "choices": [
+      "K",
+      "B",
+      "J",
+      "C"
+    ],
+    "answer": "K",
+    "explanation": "The root is visited first in preorder, so the root is K. (In the inorder traversal it splits the tree into left subtree GJ and right subtree ABVC.)"
+  },
+  {
+    "id": 46,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "A binary tree has preorder traversal YFPUATD and inorder traversal FYPDTAU. What letter is at the root?",
+    "choices": [
+      "Y",
+      "F",
+      "A",
+      "D"
+    ],
+    "answer": "Y",
+    "explanation": "The root is visited first in preorder, so the root is Y. (In the inorder traversal it splits the tree into left subtree F and right subtree PDTAU.)"
+  },
+  {
+    "id": 47,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "A binary tree has preorder traversal UGRXLNY and inorder traversal RLXNGUY. What is its postorder traversal?",
+    "choices": [
+      "LNXRGYU",
+      "UGRXLNY",
+      "RLXNGUY",
+      "UYGRXNL"
+    ],
+    "answer": "LNXRGYU",
+    "explanation": "Rebuilding the tree from the two traversals (root U, then splitting the inorder sequence) and visiting left, right, root gives LNXRGYU."
+  },
+  {
+    "id": 48,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "A binary tree has preorder traversal LPBGTZE and inorder traversal GTBPLEZ. What is its postorder traversal?",
+    "choices": [
+      "TGBPEZL",
+      "LPBGTZE",
+      "GTBPLEZ",
+      "LZEPBGT"
+    ],
+    "answer": "TGBPEZL",
+    "explanation": "Rebuilding the tree from the two traversals (root L, then splitting the inorder sequence) and visiting left, right, root gives TGBPEZL."
+  },
+  {
+    "id": 49,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "Letters are inserted into a binary search tree in the order STHBY. What is the inorder traversal?",
+    "choices": [
+      "BHSTY",
+      "SHBTY",
+      "BHYTS",
+      "YTSHB"
+    ],
+    "answer": "BHSTY",
+    "explanation": "An inorder traversal of a binary search tree visits the letters in alphabetical order: BHSTY."
+  },
+  {
+    "id": 50,
+    "skill": "Data Structures \u2014 tree traversals",
+    "prompt": "Letters are inserted into a binary search tree in the order LEVATNX. What is the inorder traversal?",
+    "choices": [
+      "AELNTVX",
+      "LEAVTNX",
+      "AENTXVL",
+      "XVTNLEA"
+    ],
+    "answer": "AELNTVX",
+    "explanation": "An inorder traversal of a binary search tree visits the letters in alphabetical order: AELNTVX."
+  }
+]

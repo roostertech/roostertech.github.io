@@ -71,17 +71,13 @@
     <label>Contest
       <select id="contest">
         <option value="1">Contest #1</option>
-        <option value="2" disabled>Contest #2 — coming soon</option>
-        <option value="3" disabled>Contest #3 — coming soon</option>
-        <option value="4" disabled>Contest #4 — coming soon</option>
+        <option value="2">Contest #2</option>
+        <option value="3">Contest #3</option>
+        <option value="4">Contest #4</option>
       </select>
     </label>
     <label>Topic
-      <select id="topic">
-        <option value="number-systems">Computer Number Systems (50)</option>
-        <option value="recursive-functions">Recursive Functions (50)</option>
-        <option value="branching">What Does This Program Do? Branching (50)</option>
-      </select>
+      <select id="topic"></select>
     </label>
     <label>Questions this round
       <select id="length">
@@ -98,7 +94,7 @@
   <main class="card" id="card"></main>
 
   <footer>
-    Practice questions modeled on past ACSL Junior Contest #1 papers. Subscripts show the base,
+    Practice questions modeled on past ACSL Junior papers. Subscripts show the base,
     e.g. 2F<sub>16</sub> is hexadecimal. Keys 1–4 pick an answer, Enter checks / continues.
   </footer>
 </div>
@@ -112,6 +108,26 @@ const scoreText = document.getElementById('scoreText');
 const barFill = document.getElementById('barFill');
 const lengthSel = document.getElementById('length');
 const topicSel = document.getElementById('topic');
+const contestSel = document.getElementById('contest');
+const CONTESTS = {
+  '1': [['number-systems','Computer Number Systems'],
+        ['recursive-functions','Recursive Functions'],
+        ['branching','What Does This Program Do? Branching']],
+  '2': [['prefix-infix-postfix','Prefix / Infix / Postfix Notation'],
+        ['bit-string-flicking','Bit-String Flicking'],
+        ['wdtpd-looping','What Does This Program Do? Looping']],
+  '3': [['boolean-algebra','Boolean Algebra'],
+        ['data-structures','Data Structures'],
+        ['wdtpd-arrays','What Does This Program Do? Arrays']],
+  '4': [['graph-theory','Graph Theory'],
+        ['digital-electronics','Digital Electronics'],
+        ['wdtpd-strings','What Does This Program Do? Strings']],
+};
+function fillTopics(){
+  topicSel.innerHTML = CONTESTS[contestSel.value]
+    .map(([slug,name])=>`<option value="${slug}">${name} (50)</option>`).join('');
+}
+fillTopics();
 
 let deck = [], idx = 0, picked = null, checked = false;
 let score = 0, answered = 0, missed = [];
@@ -237,6 +253,7 @@ document.addEventListener('keydown',e=>{
 });
 lengthSel.addEventListener('change',start);
 topicSel.addEventListener('change',start);
+contestSel.addEventListener('change',()=>{ fillTopics(); start(); });
 start();
 </script>
 </body>

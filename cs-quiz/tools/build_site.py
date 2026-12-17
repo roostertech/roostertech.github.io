@@ -5,7 +5,10 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 topics = {}
-for slug in ["number-systems", "recursive-functions", "branching"]:
+for slug in ["number-systems", "recursive-functions", "branching",
+             "prefix-infix-postfix", "bit-string-flicking", "wdtpd-looping",
+             "boolean-algebra", "data-structures", "wdtpd-arrays",
+             "graph-theory", "digital-electronics", "wdtpd-strings"]:
     questions = json.loads((root / "data" / f"{slug}.json").read_text())
     assert len(questions) == 50, slug
     for q in questions:

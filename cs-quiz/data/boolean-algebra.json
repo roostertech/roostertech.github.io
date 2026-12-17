@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>B + C + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(B + C)</span> + <span style=\"text-decoration:overline\">A</span>)</span>",
+    "choices": [
+      "B + C",
+      "BC",
+      "B",
+      "<span style=\"text-decoration:overline\">(B + C)</span>"
+    ],
+    "answer": "B + C",
+    "explanation": "B + C + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(B + C)</span> + <span style=\"text-decoration:overline\">A</span>)</span> = B + C + (B + C)A<br>B + C + (B + C)A = B + C<br>So the expression simplifies to B + C."
+  },
+  {
+    "id": 2,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>(B + C)<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(B + C)</span><span style=\"text-decoration:overline\">A</span>)</span>",
+    "choices": [
+      "B + C",
+      "C",
+      "BC",
+      "<span style=\"text-decoration:overline\">B</span> + C"
+    ],
+    "answer": "B + C",
+    "explanation": "(B + C)<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(B + C)</span><span style=\"text-decoration:overline\">A</span>)</span> = (B + C)(B + C + A)<br>(B + C)(B + C + A) = B + C<br>So the expression simplifies to B + C."
+  },
+  {
+    "id": 3,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>A<span style=\"text-decoration:overline\">(B(B + <span style=\"text-decoration:overline\">(C(C + B))</span>))</span>",
+    "choices": [
+      "A<span style=\"text-decoration:overline\">B</span>",
+      "A",
+      "<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>",
+      "A<span style=\"text-decoration:overline\"><span style=\"text-decoration:overline\">B</span></span>"
+    ],
+    "answer": "A<span style=\"text-decoration:overline\">B</span>",
+    "explanation": "A<span style=\"text-decoration:overline\">(B(B + <span style=\"text-decoration:overline\">(C(C + B))</span>))</span> = A<span style=\"text-decoration:overline\">(BB + B<span style=\"text-decoration:overline\">(C(C + B))</span>)</span><br>A<span style=\"text-decoration:overline\">(BB + B<span style=\"text-decoration:overline\">(C(C + B))</span>)</span> = A<span style=\"text-decoration:overline\">(BB + B<span style=\"text-decoration:overline\">C</span>)</span><br>A<span style=\"text-decoration:overline\">(BB + B<span style=\"text-decoration:overline\">C</span>)</span> = A<span style=\"text-decoration:overline\">(B(B + <span style=\"text-decoration:overline\">C</span>))</span><br>A<span style=\"text-decoration:overline\">(B(B + <span style=\"text-decoration:overline\">C</span>))</span> = A<span style=\"text-decoration:overline\">B</span><br>So the expression simplifies to A<span style=\"text-decoration:overline\">B</span>."
+  },
+  {
+    "id": 4,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">A</span> + B + B(B + A)<span style=\"text-decoration:overline\">A</span>",
+    "choices": [
+      "<span style=\"text-decoration:overline\">A</span> + B",
+      "<span style=\"text-decoration:overline\">A</span>",
+      "<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">B</span>",
+      "A + B"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">A</span> + B",
+    "explanation": "<span style=\"text-decoration:overline\">A</span> + B + B(B + A)<span style=\"text-decoration:overline\">A</span> = <span style=\"text-decoration:overline\">A</span> + B + B<span style=\"text-decoration:overline\">A</span><br><span style=\"text-decoration:overline\">A</span> + B + B<span style=\"text-decoration:overline\">A</span> = <span style=\"text-decoration:overline\">A</span> + B<br>So the expression simplifies to <span style=\"text-decoration:overline\">A</span> + B."
+  },
+  {
+    "id": 5,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>(<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span>(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">B</span>))</span> + B)C",
+    "choices": [
+      "(A + B)C",
+      "<span style=\"text-decoration:overline\">((A + B)C)</span>",
+      "C",
+      "AC"
+    ],
+    "answer": "(A + B)C",
+    "explanation": "(<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span>(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">B</span>))</span> + B)C = (<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(AB)</span>)</span> + B)C<br>(<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(AB)</span>)</span> + B)C = (A + AB + B)C<br>(A + AB + B)C = (A + B)C<br>So the expression simplifies to (A + B)C."
+  },
+  {
+    "id": 6,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>B(B + <span style=\"text-decoration:overline\">C</span>)C(C + <span style=\"text-decoration:overline\">A</span>)",
+    "choices": [
+      "BC",
+      "B<span style=\"text-decoration:overline\">C</span>",
+      "<span style=\"text-decoration:overline\">(BC)</span>",
+      "<span style=\"text-decoration:overline\">B</span>C"
+    ],
+    "answer": "BC",
+    "explanation": "B(B + <span style=\"text-decoration:overline\">C</span>)C(C + <span style=\"text-decoration:overline\">A</span>) = B(B + <span style=\"text-decoration:overline\">C</span>)C<br>B(B + <span style=\"text-decoration:overline\">C</span>)C = BC<br>So the expression simplifies to BC."
+  },
+  {
+    "id": 7,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(A(A + <span style=\"text-decoration:overline\">C</span>) + B)</span> + <span style=\"text-decoration:overline\">C</span>)</span>",
+    "choices": [
+      "(A + B)C",
+      "(<span style=\"text-decoration:overline\">A</span> + B)C",
+      "AC",
+      "<span style=\"text-decoration:overline\">((A + B)C)</span>"
+    ],
+    "answer": "(A + B)C",
+    "explanation": "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(A(A + <span style=\"text-decoration:overline\">C</span>) + B)</span> + <span style=\"text-decoration:overline\">C</span>)</span> = <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(A + B)</span> + <span style=\"text-decoration:overline\">C</span>)</span><br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(A + B)</span> + <span style=\"text-decoration:overline\">C</span>)</span> = (A + B)C<br>So the expression simplifies to (A + B)C."
+  },
+  {
+    "id": 8,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>B(B + <span style=\"text-decoration:overline\">A</span>) + C(C + B)",
+    "choices": [
+      "B + C",
+      "B + <span style=\"text-decoration:overline\">C</span>",
+      "<span style=\"text-decoration:overline\">B</span> + C",
+      "<span style=\"text-decoration:overline\">(B + C)</span>"
+    ],
+    "answer": "B + C",
+    "explanation": "B(B + <span style=\"text-decoration:overline\">A</span>) + C(C + B) = BB + B<span style=\"text-decoration:overline\">A</span> + C(C + B)<br>BB + B<span style=\"text-decoration:overline\">A</span> + C(C + B) = B(B + <span style=\"text-decoration:overline\">A</span>) + C(C + B)<br>B(B + <span style=\"text-decoration:overline\">A</span>) + C(C + B) = B + C(C + B)<br>B + C(C + B) = B + C<br>So the expression simplifies to B + C."
+  },
+  {
+    "id": 9,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">(C + CB)</span>)</span>",
+    "choices": [
+      "<span style=\"text-decoration:overline\">A</span> + BC",
+      "<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">B</span>C",
+      "<span style=\"text-decoration:overline\">A</span> + B + C",
+      "A + BC"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">A</span> + BC",
+    "explanation": "<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">(C + CB)</span>)</span> = <span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">C</span>)</span><br><span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">C</span>)</span> = <span style=\"text-decoration:overline\">A</span> + BC<br>So the expression simplifies to <span style=\"text-decoration:overline\">A</span> + BC."
+  },
+  {
+    "id": 10,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>A<span style=\"text-decoration:overline\">(B + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">C</span>)</span>)</span>",
+    "choices": [
+      "A<span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>",
+      "A + <span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">B</span>"
+    ],
+    "answer": "A<span style=\"text-decoration:overline\">B</span>",
+    "explanation": "A<span style=\"text-decoration:overline\">(B + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">C</span>)</span>)</span> = A<span style=\"text-decoration:overline\">(B + BC)</span><br>A<span style=\"text-decoration:overline\">(B + BC)</span> = A<span style=\"text-decoration:overline\">B</span><br>So the expression simplifies to A<span style=\"text-decoration:overline\">B</span>."
+  },
+  {
+    "id": 11,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>BC(C + <span style=\"text-decoration:overline\">(C(C + <span style=\"text-decoration:overline\">A</span>))</span>)",
+    "choices": [
+      "BC",
+      "<span style=\"text-decoration:overline\">B</span>C",
+      "B",
+      "B + C"
+    ],
+    "answer": "BC",
+    "explanation": "BC(C + <span style=\"text-decoration:overline\">(C(C + <span style=\"text-decoration:overline\">A</span>))</span>) = BC(C + <span style=\"text-decoration:overline\">C</span>)<br>BC(C + <span style=\"text-decoration:overline\">C</span>) = BC<br>So the expression simplifies to BC."
+  },
+  {
+    "id": 12,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">A</span>C)</span>B",
+    "choices": [
+      "AB",
+      "A",
+      "<span style=\"text-decoration:overline\">(AB)</span>",
+      "<span style=\"text-decoration:overline\">A</span>B"
+    ],
+    "answer": "AB",
+    "explanation": "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">A</span>C)</span>B = <span style=\"text-decoration:overline\"><span style=\"text-decoration:overline\">A</span></span>B<br><span style=\"text-decoration:overline\"><span style=\"text-decoration:overline\">A</span></span>B = AB<br>So the expression simplifies to AB."
+  },
+  {
+    "id": 13,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>A(A + B)(A + <span style=\"text-decoration:overline\">B</span>) + B",
+    "choices": [
+      "A + B",
+      "B",
+      "A + <span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">(A + B)</span>"
+    ],
+    "answer": "A + B",
+    "explanation": "A(A + B)(A + <span style=\"text-decoration:overline\">B</span>) + B = A(A + <span style=\"text-decoration:overline\">B</span>) + B<br>A(A + <span style=\"text-decoration:overline\">B</span>) + B = A + B<br>So the expression simplifies to A + B."
+  },
+  {
+    "id": 14,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>B + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">(C + B)</span>)</span>",
+    "choices": [
+      "B + C",
+      "B + <span style=\"text-decoration:overline\">C</span>",
+      "<span style=\"text-decoration:overline\">B</span> + C",
+      "<span style=\"text-decoration:overline\">(B + C)</span>"
+    ],
+    "answer": "B + C",
+    "explanation": "B + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">(C + B)</span>)</span> = B + C(C + B)<br>B + C(C + B) = B + C<br>So the expression simplifies to B + C."
+  },
+  {
+    "id": 15,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br>CA + C(B + BA)",
+    "choices": [
+      "(A + B)C",
+      "<span style=\"text-decoration:overline\">((A + B)C)</span>",
+      "AC",
+      "(A + B)<span style=\"text-decoration:overline\">C</span>"
+    ],
+    "answer": "(A + B)C",
+    "explanation": "CA + C(B + BA) = CA + CB<br>CA + CB = (A + B)C<br>So the expression simplifies to (A + B)C."
+  },
+  {
+    "id": 16,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(B(B + C)C)</span>)</span>",
+    "choices": [
+      "A + BC",
+      "A",
+      "<span style=\"text-decoration:overline\">(A + BC)</span>",
+      "A + B<span style=\"text-decoration:overline\">C</span>"
+    ],
+    "answer": "A + BC",
+    "explanation": "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(B(B + C)C)</span>)</span> = <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(BC)</span>)</span><br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">(BC)</span>)</span> = A + BC<br>So the expression simplifies to A + BC."
+  },
+  {
+    "id": 17,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">A</span> + B + BA(A + <span style=\"text-decoration:overline\">B</span>)",
+    "choices": [
+      "<span style=\"text-decoration:overline\">A</span> + B",
+      "A + B",
+      "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span> + B)</span>",
+      "<span style=\"text-decoration:overline\"><span style=\"text-decoration:overline\">A</span></span> + B"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">A</span> + B",
+    "explanation": "<span style=\"text-decoration:overline\">A</span> + B + BA(A + <span style=\"text-decoration:overline\">B</span>) = <span style=\"text-decoration:overline\">A</span> + B + BA<br><span style=\"text-decoration:overline\">A</span> + B + BA = <span style=\"text-decoration:overline\">A</span> + B<br>So the expression simplifies to <span style=\"text-decoration:overline\">A</span> + B."
+  },
+  {
+    "id": 18,
+    "skill": "Boolean Algebra \u2014 simplify",
+    "prompt": "Simplify the following Boolean expression:<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(A + B)</span>)</span> + BC",
+    "choices": [
+      "A + BC",
+      "<span style=\"text-decoration:overline\">(A + BC)</span>",
+      "BC",
+      "A + B + C"
+    ],
+    "answer": "A + BC",
+    "explanation": "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(A + B)</span>)</span> + BC = A(A + B) + BC<br>A(A + B) + BC = A + BC<br>So the expression simplifies to A + BC."
+  },
+  {
+    "id": 19,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered triples (A, B, C) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span>(C + <span style=\"text-decoration:overline\">B</span>)",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "3",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>C</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,0,0), (0,0,1), (0,1,1): 3 of the 8 assignments."
+  },
+  {
+    "id": 20,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br>A<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span>)</span>",
+    "choices": [
+      "1",
+      "4",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (1,1): 1 of the 4 assignments."
+  },
+  {
+    "id": 21,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">(A + B)</span>",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,0): 1 of the 4 assignments."
+  },
+  {
+    "id": 22,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span>B(<span style=\"text-decoration:overline\">A</span> + B)",
+    "choices": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,1): 1 of the 4 assignments."
+  },
+  {
+    "id": 23,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">(BA)</span>(<span style=\"text-decoration:overline\">A</span> + A)",
+    "choices": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": "3",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,0), (0,1), (1,0): 3 of the 4 assignments."
+  },
+  {
+    "id": 24,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">(BA)</span>A",
+    "choices": [
+      "1",
+      "4",
+      "3",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (1,0): 1 of the 4 assignments."
+  },
+  {
+    "id": 25,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">B</span> + A",
+    "choices": [
+      "3",
+      "0",
+      "4",
+      "1"
+    ],
+    "answer": "3",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (0,0), (1,0), (1,1): 3 of the 4 assignments."
+  },
+  {
+    "id": 26,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered triples (A, B, C) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">((B + C)A)</span>",
+    "choices": [
+      "5",
+      "6",
+      "3",
+      "2"
+    ],
+    "answer": "5",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>C</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,0,0), (0,0,1), (0,1,0), (0,1,1), (1,0,0): 5 of the 8 assignments."
+  },
+  {
+    "id": 27,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered triples (A, B, C) make the following Boolean expression TRUE?<br>A<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">C</span>B)</span>",
+    "choices": [
+      "3",
+      "6",
+      "5",
+      "2"
+    ],
+    "answer": "3",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>C</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (1,0,0), (1,0,1), (1,1,1): 3 of the 8 assignments."
+  },
+  {
+    "id": 28,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered triples (A, B, C) make the following Boolean expression TRUE?<br>A + B + A<span style=\"text-decoration:overline\">C</span>",
+    "choices": [
+      "6",
+      "5",
+      "8",
+      "4"
+    ],
+    "answer": "6",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>C</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (0,1,0), (0,1,1), (1,0,0), (1,0,1), (1,1,0), (1,1,1): 6 of the 8 assignments."
+  },
+  {
+    "id": 29,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br>A + B<span style=\"text-decoration:overline\">B</span>",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "0"
+    ],
+    "answer": "2",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (1,0), (1,1): 2 of the 4 assignments."
+  },
+  {
+    "id": 30,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br>(A + <span style=\"text-decoration:overline\">A</span>)<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>",
+    "choices": [
+      "1",
+      "4",
+      "0",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,0): 1 of the 4 assignments."
+  },
+  {
+    "id": 31,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered pairs (A, B) make the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span>B",
+    "choices": [
+      "1",
+      "2",
+      "4",
+      "0"
+    ],
+    "answer": "1",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>The expression is TRUE for (0,1): 1 of the 4 assignments."
+  },
+  {
+    "id": 32,
+    "skill": "Boolean Algebra \u2014 count TRUE assignments",
+    "prompt": "How many ordered triples (A, B, C) make the following Boolean expression TRUE?<br>(CA + B + <span style=\"text-decoration:overline\">B</span>)C",
+    "choices": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>C</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table><br>The expression is TRUE for (0,0,1), (0,1,1), (1,0,1), (1,1,1): 4 of the 8 assignments."
+  },
+  {
+    "id": 33,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span>A + AB",
+    "choices": [
+      "(1, 1)",
+      "(0, 1)",
+      "(0, 0)",
+      "(1, 0)"
+    ],
+    "answer": "(1, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>Only (1, 1) makes it TRUE."
+  },
+  {
+    "id": 34,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span>B",
+    "choices": [
+      "(0, 1)",
+      "(0, 0)",
+      "(1, 0)",
+      "(1, 1)"
+    ],
+    "answer": "(0, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>Only (0, 1) makes it TRUE."
+  },
+  {
+    "id": 35,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression FALSE?<br><span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(AB)</span>",
+    "choices": [
+      "(1, 1)",
+      "(1, 0)",
+      "(0, 0)",
+      "(0, 1)"
+    ],
+    "answer": "(1, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>Only (1, 1) makes it FALSE."
+  },
+  {
+    "id": 36,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression FALSE?<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span>B(A + B))</span>",
+    "choices": [
+      "(0, 1)",
+      "(0, 0)",
+      "(1, 1)",
+      "(1, 0)"
+    ],
+    "answer": "(0, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>Only (0, 1) makes it FALSE."
+  },
+  {
+    "id": 37,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression FALSE?<br><span style=\"text-decoration:overline\">B</span> + A + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + B)</span>",
+    "choices": [
+      "(0, 1)",
+      "(0, 0)",
+      "(1, 1)",
+      "(1, 0)"
+    ],
+    "answer": "(0, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table><br>Only (0, 1) makes it FALSE."
+  },
+  {
+    "id": 38,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression TRUE?<br>(<span style=\"text-decoration:overline\">B</span>B + <span style=\"text-decoration:overline\">A</span>)<span style=\"text-decoration:overline\">B</span>",
+    "choices": [
+      "(0, 0)",
+      "(0, 1)",
+      "(1, 0)",
+      "(1, 1)"
+    ],
+    "answer": "(0, 0)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>Only (0, 0) makes it TRUE."
+  },
+  {
+    "id": 39,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>",
+    "choices": [
+      "(0, 0)",
+      "(1, 0)",
+      "(0, 1)",
+      "(1, 1)"
+    ],
+    "answer": "(0, 0)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>Only (0, 0) makes it TRUE."
+  },
+  {
+    "id": 40,
+    "skill": "Boolean Algebra \u2014 which assignment",
+    "prompt": "Which ordered pair (A, B) makes the following Boolean expression TRUE?<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + A)</span> + B<span style=\"text-decoration:overline\">A</span>",
+    "choices": [
+      "(0, 1)",
+      "(1, 0)",
+      "(0, 0)",
+      "(1, 1)"
+    ],
+    "answer": "(0, 1)",
+    "explanation": "<table class=\"trace\"><tr><th>A</th><th>B</th><th>value</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table><br>Only (0, 1) makes it TRUE."
+  },
+  {
+    "id": 41,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 0, B = 1, C = 1, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "<span style=\"text-decoration:overline\">A</span>B + <span style=\"text-decoration:overline\">C</span>C",
+      "C<span style=\"text-decoration:overline\">B</span> + A<span style=\"text-decoration:overline\">B</span>",
+      "CA<span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">(A + <span style=\"text-decoration:overline\">B</span>)</span>A<span style=\"text-decoration:overline\">C</span>"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">A</span>B + <span style=\"text-decoration:overline\">C</span>C",
+    "explanation": "Substitute A = 0, B = 1, C = 1:<br><span style=\"text-decoration:overline\">A</span>B + <span style=\"text-decoration:overline\">C</span>C = 1<br>C<span style=\"text-decoration:overline\">B</span> + A<span style=\"text-decoration:overline\">B</span> = 0<br>CA<span style=\"text-decoration:overline\">B</span> = 0<br><span style=\"text-decoration:overline\">(A + <span style=\"text-decoration:overline\">B</span>)</span>A<span style=\"text-decoration:overline\">C</span> = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 42,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 1, B = 1, C = 1, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "CA + AB",
+      "<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(BC)</span>",
+      "<span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(B + <span style=\"text-decoration:overline\">C</span>)</span>",
+      "<span style=\"text-decoration:overline\">(C + B + A)</span>"
+    ],
+    "answer": "CA + AB",
+    "explanation": "Substitute A = 1, B = 1, C = 1:<br>CA + AB = 1<br><span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(BC)</span> = 0<br><span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">(B + <span style=\"text-decoration:overline\">C</span>)</span> = 0<br><span style=\"text-decoration:overline\">(C + B + A)</span> = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 43,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 1, B = 0, C = 1, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "AC + A<span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + C + <span style=\"text-decoration:overline\">A</span>)</span>",
+      "<span style=\"text-decoration:overline\">(A + B)</span><span style=\"text-decoration:overline\">B</span>C",
+      "(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">B</span>)(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">A</span>)"
+    ],
+    "answer": "AC + A<span style=\"text-decoration:overline\">B</span>",
+    "explanation": "Substitute A = 1, B = 0, C = 1:<br>AC + A<span style=\"text-decoration:overline\">B</span> = 1<br><span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span> + C + <span style=\"text-decoration:overline\">A</span>)</span> = 0<br><span style=\"text-decoration:overline\">(A + B)</span><span style=\"text-decoration:overline\">B</span>C = 0<br>(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">B</span>)(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">A</span>) = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 44,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 0, B = 0, C = 0, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "(<span style=\"text-decoration:overline\">A</span> + B)(C + <span style=\"text-decoration:overline\">B</span>)",
+      "<span style=\"text-decoration:overline\">C</span><span style=\"text-decoration:overline\">B</span>AB",
+      "(<span style=\"text-decoration:overline\">A</span> + B)(B + C)",
+      "C + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>)</span>"
+    ],
+    "answer": "(<span style=\"text-decoration:overline\">A</span> + B)(C + <span style=\"text-decoration:overline\">B</span>)",
+    "explanation": "Substitute A = 0, B = 0, C = 0:<br>(<span style=\"text-decoration:overline\">A</span> + B)(C + <span style=\"text-decoration:overline\">B</span>) = 1<br><span style=\"text-decoration:overline\">C</span><span style=\"text-decoration:overline\">B</span>AB = 0<br>(<span style=\"text-decoration:overline\">A</span> + B)(B + C) = 0<br>C + <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">A</span><span style=\"text-decoration:overline\">B</span>)</span> = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 45,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 1, B = 0, C = 0, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "A<span style=\"text-decoration:overline\">B</span> + C + <span style=\"text-decoration:overline\">C</span>",
+      "<span style=\"text-decoration:overline\">(AB)</span>(B + C)",
+      "(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">B</span>)CA",
+      "CB<span style=\"text-decoration:overline\">(A + <span style=\"text-decoration:overline\">C</span>)</span>"
+    ],
+    "answer": "A<span style=\"text-decoration:overline\">B</span> + C + <span style=\"text-decoration:overline\">C</span>",
+    "explanation": "Substitute A = 1, B = 0, C = 0:<br>A<span style=\"text-decoration:overline\">B</span> + C + <span style=\"text-decoration:overline\">C</span> = 1<br><span style=\"text-decoration:overline\">(AB)</span>(B + C) = 0<br>(<span style=\"text-decoration:overline\">C</span> + <span style=\"text-decoration:overline\">B</span>)CA = 0<br>CB<span style=\"text-decoration:overline\">(A + <span style=\"text-decoration:overline\">C</span>)</span> = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 46,
+    "skill": "Boolean Algebra \u2014 evaluate",
+    "prompt": "If A = 0, B = 1, C = 0, which of the following Boolean expressions is TRUE?",
+    "choices": [
+      "<span style=\"text-decoration:overline\">(C + <span style=\"text-decoration:overline\">A</span>)</span> + <span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span>",
+      "<span style=\"text-decoration:overline\">C</span>A + BC",
+      "<span style=\"text-decoration:overline\">B</span>A + C",
+      "<span style=\"text-decoration:overline\">(BA)</span><span style=\"text-decoration:overline\">A</span>C"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">(C + <span style=\"text-decoration:overline\">A</span>)</span> + <span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span>",
+    "explanation": "Substitute A = 0, B = 1, C = 0:<br><span style=\"text-decoration:overline\">(C + <span style=\"text-decoration:overline\">A</span>)</span> + <span style=\"text-decoration:overline\">B</span> + <span style=\"text-decoration:overline\">A</span> = 1<br><span style=\"text-decoration:overline\">C</span>A + BC = 0<br><span style=\"text-decoration:overline\">B</span>A + C = 0<br><span style=\"text-decoration:overline\">(BA)</span><span style=\"text-decoration:overline\">A</span>C = 0<br>Only one of them is TRUE."
+  },
+  {
+    "id": 47,
+    "skill": "Boolean Algebra \u2014 equivalent expressions",
+    "prompt": "Which of the following Boolean expressions is equivalent to A + B(B + C)C?",
+    "choices": [
+      "A + BC(C + B)",
+      "ABC",
+      "A",
+      "<span style=\"text-decoration:overline\">A</span> + BC"
+    ],
+    "answer": "A + BC(C + B)",
+    "explanation": "Both expressions simplify to A + BC; checking all 8 assignments of A, B, C gives identical values, while each other choice differs on at least one assignment."
+  },
+  {
+    "id": 48,
+    "skill": "Boolean Algebra \u2014 equivalent expressions",
+    "prompt": "Which of the following Boolean expressions is equivalent to <span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">(AB)</span><span style=\"text-decoration:overline\">C</span>)</span>?",
+    "choices": [
+      "AB + C",
+      "B + C",
+      "A + B + C",
+      "A + C"
+    ],
+    "answer": "AB + C",
+    "explanation": "Both expressions simplify to AB + C; checking all 8 assignments of A, B, C gives identical values, while each other choice differs on at least one assignment."
+  },
+  {
+    "id": 49,
+    "skill": "Boolean Algebra \u2014 equivalent expressions",
+    "prompt": "Which of the following Boolean expressions is equivalent to A + <span style=\"text-decoration:overline\">B</span> + (A + <span style=\"text-decoration:overline\">B</span>)<span style=\"text-decoration:overline\">B</span>?",
+    "choices": [
+      "A + AB + <span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">(A + <span style=\"text-decoration:overline\">B</span>)</span>",
+      "<span style=\"text-decoration:overline\">A</span> + <span style=\"text-decoration:overline\">B</span>",
+      "<span style=\"text-decoration:overline\">B</span>"
+    ],
+    "answer": "A + AB + <span style=\"text-decoration:overline\">B</span>",
+    "explanation": "Both expressions simplify to A + <span style=\"text-decoration:overline\">B</span>; checking all 4 assignments of A, B gives identical values, while each other choice differs on at least one assignment."
+  },
+  {
+    "id": 50,
+    "skill": "Boolean Algebra \u2014 equivalent expressions",
+    "prompt": "Which of the following Boolean expressions is equivalent to B + C(C + <span style=\"text-decoration:overline\">C</span>)?",
+    "choices": [
+      "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span><span style=\"text-decoration:overline\">(C(C + B))</span>)</span>",
+      "<span style=\"text-decoration:overline\">B</span> + C",
+      "<span style=\"text-decoration:overline\">(B + C)</span>",
+      "B + <span style=\"text-decoration:overline\">C</span>"
+    ],
+    "answer": "<span style=\"text-decoration:overline\">(<span style=\"text-decoration:overline\">B</span><span style=\"text-decoration:overline\">(C(C + B))</span>)</span>",
+    "explanation": "Both expressions simplify to B + C; checking all 4 assignments of B, C gives identical values, while each other choice differs on at least one assignment."
+  }
+]

@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PENGUINSHARTFORD\"\nans1 = s[11:]\nans2 = s[8:13]\nans3 = s[:8]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "HARTFTFORDPENGUINS",
+      "TFORDHARTFPENGUINS",
+      "HARTFOTFORDPENGUINS",
+      "HARTFFORDPENGUINS"
+    ],
+    "answer": "HARTFTFORDPENGUINS",
+    "explanation": "ans1 = s[11:] = \"TFORD\", ans2 = s[8:13] = \"HARTF\", ans3 = s[:8] = \"PENGUINS\". Joining ans2 + ans1 + ans3 gives \"HARTFTFORDPENGUINS\"."
+  },
+  {
+    "id": 2,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"THUNDERSTORMCAPITAL\"\nans1 = s[14:]\nans2 = s[12:18]\nans3 = s[:12]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "CAPITAPITALTHUNDERSTORM",
+      "PITALCAPITATHUNDERSTORM",
+      "CAPITALPITALTHUNDERSTORM",
+      "CAPITAITALTHUNDERSTORM"
+    ],
+    "answer": "CAPITAPITALTHUNDERSTORM",
+    "explanation": "ans1 = s[14:] = \"PITAL\", ans2 = s[12:18] = \"CAPITA\", ans3 = s[:12] = \"THUNDERSTORM\". Joining ans2 + ans1 + ans3 gives \"CAPITAPITALTHUNDERSTORM\"."
+  },
+  {
+    "id": 3,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"BIRTHDAYCHOCOLATE\"\nans1 = s[10:]\nans2 = s[8:14]\nans3 = s[:8]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "CHOCOLOCOLATEBIRTHDAY",
+      "OCOLATECHOCOLBIRTHDAY",
+      "CHOCOLAOCOLATEBIRTHDAY",
+      "CHOCOLCOLATEBIRTHDAY"
+    ],
+    "answer": "CHOCOLOCOLATEBIRTHDAY",
+    "explanation": "ans1 = s[10:] = \"OCOLATE\", ans2 = s[8:14] = \"CHOCOL\", ans3 = s[:8] = \"BIRTHDAY\". Joining ans2 + ans1 + ans3 gives \"CHOCOLOCOLATEBIRTHDAY\"."
+  },
+  {
+    "id": 4,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"VACATIONOCTOPUS\"\nans1 = s[9:]\nans2 = s[8:15]\nans3 = s[:8]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "OCTOPUSCTOPUSVACATION",
+      "CTOPUSOCTOPUSVACATION",
+      "OCTOPUSTOPUSVACATION",
+      "OCTOPUSCTOPUSVACATIO"
+    ],
+    "answer": "OCTOPUSCTOPUSVACATION",
+    "explanation": "ans1 = s[9:] = \"CTOPUS\", ans2 = s[8:15] = \"OCTOPUS\", ans3 = s[:8] = \"VACATION\". Joining ans2 + ans1 + ans3 gives \"OCTOPUSCTOPUSVACATION\"."
+  },
+  {
+    "id": 5,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"INSURANCEBASKETBALL\"\nans1 = s[11:]\nans2 = s[9:16]\nans3 = s[:9]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "BASKETBSKETBALLINSURANCE",
+      "SKETBALLBASKETBINSURANCE",
+      "BASKETBASKETBALLINSURANCE",
+      "BASKETBKETBALLINSURANCE"
+    ],
+    "answer": "BASKETBSKETBALLINSURANCE",
+    "explanation": "ans1 = s[11:] = \"SKETBALL\", ans2 = s[9:16] = \"BASKETB\", ans3 = s[:9] = \"INSURANCE\". Joining ans2 + ans1 + ans3 gives \"BASKETBSKETBALLINSURANCE\"."
+  },
+  {
+    "id": 6,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PINEAPPLERAINBOWS\"\nans1 = s[11:]\nans2 = s[9:14]\nans3 = s[:9]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "RAINBINBOWSPINEAPPLE",
+      "INBOWSRAINBPINEAPPLE",
+      "RAINBOINBOWSPINEAPPLE",
+      "RAINBNBOWSPINEAPPLE"
+    ],
+    "answer": "RAINBINBOWSPINEAPPLE",
+    "explanation": "ans1 = s[11:] = \"INBOWS\", ans2 = s[9:14] = \"RAINB\", ans3 = s[:9] = \"PINEAPPLE\". Joining ans2 + ans1 + ans3 gives \"RAINBINBOWSPINEAPPLE\"."
+  },
+  {
+    "id": 7,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"BIRTHDAYEMERALD\"\nans1 = s[10:]\nans2 = s[8:12]\nans3 = s[:8]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "EMERERALDBIRTHDAY",
+      "ERALDEMERBIRTHDAY",
+      "EMERAERALDBIRTHDAY",
+      "EMERRALDBIRTHDAY"
+    ],
+    "answer": "EMERERALDBIRTHDAY",
+    "explanation": "ans1 = s[10:] = \"ERALD\", ans2 = s[8:12] = \"EMER\", ans3 = s[:8] = \"BIRTHDAY\". Joining ans2 + ans1 + ans3 gives \"EMERERALDBIRTHDAY\"."
+  },
+  {
+    "id": 8,
+    "skill": "Strings \u2014 slicing",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"BASKETBALLMYSTERY\"\nans1 = s[13:]\nans2 = s[10:14]\nans3 = s[:10]\noutput ans2 + ans1 + ans3</pre>",
+    "choices": [
+      "MYSTTERYBASKETBALL",
+      "TERYMYSTBASKETBALL",
+      "MYSTETERYBASKETBALL",
+      "MYSTERYBASKETBALL"
+    ],
+    "answer": "MYSTTERYBASKETBALL",
+    "explanation": "ans1 = s[13:] = \"TERY\", ans2 = s[10:14] = \"MYST\", ans3 = s[:10] = \"BASKETBALL\". Joining ans2 + ans1 + ans3 gives \"MYSTTERYBASKETBALL\"."
+  },
+  {
+    "id": 9,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"HURRICANESELEPHANT\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"G\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"T\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "CAEEEAUT",
+      "UTCAEEEA",
+      "CAEEEAU",
+      "UCAEEEAT"
+    ],
+    "answer": "CAEEEAUT",
+    "explanation": "The loop collects letters up to \"G\" into b = \"CAEEEA\" and letters from \"T\" on into c = \"UT\", so the output is b + c = \"CAEEEAUT\"."
+  },
+  {
+    "id": 10,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"QUARTZSAPPHIRE\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"F\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"S\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "AAEUTZS",
+      "UTZSAAE",
+      "AAEUTZ",
+      "UATZSAE"
+    ],
+    "answer": "AAEUTZS",
+    "explanation": "The loop collects letters up to \"F\" into b = \"AAE\" and letters from \"S\" on into c = \"UTZS\", so the output is b + c = \"AAEUTZS\"."
+  },
+  {
+    "id": 11,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PROGRAMMINGHURRICANES\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"J\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"P\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "GAIGHICAEPRRURRS",
+      "PRRURRSGAIGHICAE",
+      "GAIGHICAERRURRS",
+      "PRGRAIGHURRICAES"
+    ],
+    "answer": "GAIGHICAEPRRURRS",
+    "explanation": "The loop collects letters up to \"J\" into b = \"GAIGHICAE\" and letters from \"P\" on into c = \"PRRURRS\", so the output is b + c = \"GAIGHICAEPRRURRS\"."
+  },
+  {
+    "id": 12,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"HARTFORDTOPAZGEM\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"F\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"R\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "AFDAERTRTZ",
+      "RTRTZAFDAE",
+      "ADAERTRTZ",
+      "AFDAETTZ"
+    ],
+    "answer": "AFDAERTRTZ",
+    "explanation": "The loop collects letters up to \"F\" into b = \"AFDAE\" and letters from \"R\" on into c = \"RTRTZ\", so the output is b + c = \"AFDAERTRTZ\"."
+  },
+  {
+    "id": 13,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"OLDMANINTHEMOUNTAINHOLIDAYS\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"G\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"S\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "DAEADATUTYS",
+      "TUTYSDAEADA",
+      "DAEADATUTY",
+      "DATEUTADAYS"
+    ],
+    "answer": "DAEADATUTYS",
+    "explanation": "The loop collects letters up to \"G\" into b = \"DAEADA\" and letters from \"S\" on into c = \"TUTYS\", so the output is b + c = \"DAEADATUTYS\"."
+  },
+  {
+    "id": 14,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"BUTTERFLYELEPHANT\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"J\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"T\" then\n        c = c + s[x]\n    end if\nnext x\noutput b + c</pre>",
+    "choices": [
+      "BEFEEHAUTTYT",
+      "UTTYTBEFEEHA",
+      "BEFEEHAUY",
+      "BUTTEFYEEHAT"
+    ],
+    "answer": "BEFEEHAUTTYT",
+    "explanation": "The loop collects letters up to \"J\" into b = \"BEFEEHA\" and letters from \"T\" on into c = \"UTTYT\", so the output is b + c = \"BEFEEHAUTTYT\"."
+  },
+  {
+    "id": 15,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What is the final length of the output?<br><pre class=\"program\">s = \"COMPUTERSCIENCEBUTTERFLY\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &gt;= \"D\" && s[x] &lt;= \"P\" then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "11",
+      "10",
+      "13",
+      "15"
+    ],
+    "answer": "11",
+    "explanation": "Only letters from \"D\" to \"P\" are kept, in order: \"OMPEIENEEFL\". Its length is 11."
+  },
+  {
+    "id": 16,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What is the final length of the output?<br><pre class=\"program\">s = \"DOLPHINSEMERALD\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &gt;= \"G\" && s[x] &lt;= \"S\" then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "10",
+      "9",
+      "5",
+      "15"
+    ],
+    "answer": "10",
+    "explanation": "Only letters from \"G\" to \"S\" are kept, in order: \"OLPHINSMRL\". Its length is 10."
+  },
+  {
+    "id": 17,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What is the final length of the output?<br><pre class=\"program\">s = \"QUARTZLIGHTHOUSE\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &gt;= \"E\" && s[x] &lt;= \"N\" then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "6",
+      "5",
+      "10",
+      "7"
+    ],
+    "answer": "6",
+    "explanation": "Only letters from \"E\" to \"N\" are kept, in order: \"LIGHHE\". Its length is 6."
+  },
+  {
+    "id": 18,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "How many unique letters are in the output?<br><pre class=\"program\">s = \"OCTOPUSADVENTURE\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &gt;= \"G\" && s[x] &lt;= \"S\" then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "5",
+      "4",
+      "7",
+      "9"
+    ],
+    "answer": "5",
+    "explanation": "Only letters from \"G\" to \"S\" are kept, in order: \"OOPSNR\". It has 5 unique letters."
+  },
+  {
+    "id": 19,
+    "skill": "Strings \u2014 filtering letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PROGRAMMINGBUTTERFLY\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &gt;= \"E\" && s[x] &lt;= \"N\" then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "GMMINGEFL",
+      "GMMIGFL",
+      "PRORABUTTRY",
+      "GAMMINGBEFL"
+    ],
+    "answer": "GMMINGEFL",
+    "explanation": "Only letters from \"E\" to \"N\" are kept, in order: \"GMMINGEFL\"."
+  },
+  {
+    "id": 20,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"477621420017\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 4 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = ans + str(v)\nnext x\noutput ans</pre>",
+    "choices": [
+      "233342240023",
+      "320042243332",
+      "833342840023",
+      "233343242233"
+    ],
+    "answer": "233342240023",
+    "explanation": "Each digit below 4 is doubled; each digit 4 or more is halved with integer division. The results are appended to ans, giving \"233342240023\"."
+  },
+  {
+    "id": 21,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"73874918337789\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 5 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = ans + str(v)\nnext x\noutput ans</pre>",
+    "choices": [
+      "36438424663344",
+      "44336642483463",
+      "35436434553344",
+      "36432424663344"
+    ],
+    "answer": "36438424663344",
+    "explanation": "Each digit below 5 is doubled; each digit 5 or more is halved with integer division. The results are appended to ans, giving \"36438424663344\"."
+  },
+  {
+    "id": 22,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"51869407489160\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 6 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = ans + str(v)\nnext x\noutput ans</pre>",
+    "choices": [
+      "102434803844230",
+      "032448308434210",
+      "10241248038442120",
+      "73434623644332"
+    ],
+    "answer": "102434803844230",
+    "explanation": "Each digit below 6 is doubled; each digit 6 or more is halved with integer division. The results are appended to ans, giving \"102434803844230\"."
+  },
+  {
+    "id": 23,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"2627825447057\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 5 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = ans + str(v)\nnext x\noutput ans</pre>",
+    "choices": [
+      "4343442883023",
+      "3203882443434",
+      "434344108830103",
+      "4343442663223"
+    ],
+    "answer": "4343442883023",
+    "explanation": "Each digit below 5 is doubled; each digit 5 or more is halved with integer division. The results are appended to ans, giving \"4343442883023\"."
+  },
+  {
+    "id": 24,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"2357870144606\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 4 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = str(v) + ans\nnext x\noutput ans</pre>",
+    "choices": [
+      "3032220343264",
+      "4623430222303",
+      "3038820343264",
+      "3232232343254"
+    ],
+    "answer": "3032220343264",
+    "explanation": "Each digit below 4 is doubled; each digit 4 or more is halved with integer division. The results are prepended (so the order reverses) to ans, giving \"3032220343264\"."
+  },
+  {
+    "id": 25,
+    "skill": "Strings \u2014 digit transformation",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"098145552356\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    v = val(s[x])\n    if v &lt; 6 then\n        v = v * 2\n    else\n        v = int(v / 2)\n    end if\n    ans = ans + str(v)\nnext x\noutput ans</pre>",
+    "choices": [
+      "0442810101046103",
+      "3106410101082440",
+      "04428101010461012",
+      "244367774573"
+    ],
+    "answer": "0442810101046103",
+    "explanation": "Each digit below 6 is doubled; each digit 6 or more is halved with integer division. The results are appended to ans, giving \"0442810101046103\"."
+  },
+  {
+    "id": 26,
+    "skill": "Strings \u2014 mirror comparison",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"sapphire\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    y = len(s) - x - 1\n    if s[x] &gt; s[y] then\n        ans = ans + s[x]\n    else\n        ans = ans + s[y]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "srpp",
+      "eaih",
+      "srpppprs",
+      "sapp"
+    ],
+    "answer": "srpp",
+    "explanation": "The loop pairs the first half with the reversed second half: (s,e), (a,r), (p,i), (p,h). Taking the larger letter of each pair gives \"srpp\"."
+  },
+  {
+    "id": 27,
+    "skill": "Strings \u2014 mirror comparison",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"birthday\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    y = len(s) - x - 1\n    if s[x] &lt; s[y] then\n        ans = ans + s[x]\n    else\n        ans = ans + s[y]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "badh",
+      "yirt",
+      "badhhdab",
+      "birt"
+    ],
+    "answer": "badh",
+    "explanation": "The loop pairs the first half with the reversed second half: (b,y), (i,a), (r,d), (t,h). Taking the smaller letter of each pair gives \"badh\"."
+  },
+  {
+    "id": 28,
+    "skill": "Strings \u2014 mirror comparison",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"elephant\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    y = len(s) - x - 1\n    if s[x] &lt; s[y] then\n        ans = ans + s[x]\n    else\n        ans = ans + s[y]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "elah",
+      "tnep",
+      "elahhale",
+      "elep"
+    ],
+    "answer": "elah",
+    "explanation": "The loop pairs the first half with the reversed second half: (e,t), (l,n), (e,a), (p,h). Taking the smaller letter of each pair gives \"elah\"."
+  },
+  {
+    "id": 29,
+    "skill": "Strings \u2014 mirror comparison",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"birthday\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    y = len(s) - x - 1\n    if s[x] &gt; s[y] then\n        ans = ans + s[x]\n    else\n        ans = ans + s[y]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "yirt",
+      "badh",
+      "yirttriy",
+      "birt"
+    ],
+    "answer": "yirt",
+    "explanation": "The loop pairs the first half with the reversed second half: (b,y), (i,a), (r,d), (t,h). Taking the larger letter of each pair gives \"yirt\"."
+  },
+  {
+    "id": 30,
+    "skill": "Strings \u2014 mirror comparison",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"dolphins\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    y = len(s) - x - 1\n    if s[x] &gt; s[y] then\n        ans = ans + s[x]\n    else\n        ans = ans + s[y]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "solp",
+      "dnih",
+      "solpplos",
+      "dolp"
+    ],
+    "answer": "solp",
+    "explanation": "The loop pairs the first half with the reversed second half: (d,s), (o,n), (l,i), (p,h). Taking the larger letter of each pair gives \"solp\"."
+  },
+  {
+    "id": 31,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"HOLIDAYSOCTOPUS\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "HLIDAYCTPU",
+      "HOLIDAYSCTPU",
+      "ACDHILOPSTUY",
+      "UPTCYADILH"
+    ],
+    "answer": "HLIDAYCTPU",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"HLIDAYCTPU\"."
+  },
+  {
+    "id": 32,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"CAPITALQUARTZ\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "CPILQURZ",
+      "CAPITLQURZ",
+      "ACILPQRTUZ",
+      "ZRUQLIPC"
+    ],
+    "answer": "CPILQURZ",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"CPILQURZ\"."
+  },
+  {
+    "id": 33,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"DOLPHINSMYSTERY\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "DOLPHINMTER",
+      "DOLPHINSMYTER",
+      "DEHILMNOPRSTY",
+      "RETMNIHPLOD"
+    ],
+    "answer": "DOLPHINMTER",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"DOLPHINMTER\"."
+  },
+  {
+    "id": 34,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"CAPITALRAINBOWS\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "CPTLRNBOWS",
+      "CAPITLRNBOWS",
+      "ABCILNOPRSTW",
+      "SWOBNRLTPC"
+    ],
+    "answer": "CPTLRNBOWS",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"CPTLRNBOWS\"."
+  },
+  {
+    "id": 35,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PENGUINSEMERALD\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "PGUISMRALD",
+      "PENGUISMRALD",
+      "ADEGILMNPRSU",
+      "DLARMSIUGP"
+    ],
+    "answer": "PGUISMRALD",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"PGUISMRALD\"."
+  },
+  {
+    "id": 36,
+    "skill": "Strings \u2014 unique letters",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"DOLPHINSSTRAWBERRY\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    b = 0\n    for y = 0 to len(s) - 1\n        if s[x] == s[y] && x != y then\n            b = b + 1\n        end if\n    next y\n    if b == 0 then\n        c = c + s[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "DOLPHINTAWBEY",
+      "DOLPHINSTRAWBEY",
+      "ABDEHILNOPRSTWY",
+      "YEBWATNIHPLOD"
+    ],
+    "answer": "DOLPHINTAWBEY",
+    "explanation": "The inner loop counts how many other positions hold the same letter. Only letters occurring exactly once are kept: \"DOLPHINTAWBEY\"."
+  },
+  {
+    "id": 37,
+    "skill": "Strings \u2014 multi-stage filtering",
+    "prompt": "What is the final length of the output?<br><pre class=\"program\">s = \"CHOCOLATECAPITAL\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt; \"N\" then\n        b = b + s[x]\n    end if\nnext x\nfor x = 0 to len(b) - 1\n    if b[x] != \"U\" && b[x] != \"I\" then\n        c = c + b[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "10",
+      "11",
+      "6",
+      "5"
+    ],
+    "answer": "10",
+    "explanation": "First b collects letters before \"N\": b = \"CHCLAECAIAL\". Then U and I are removed from b, leaving c = \"CHCLAECAAL\". Its length is 10."
+  },
+  {
+    "id": 38,
+    "skill": "Strings \u2014 multi-stage filtering",
+    "prompt": "What is the final length of the output?<br><pre class=\"program\">s = \"QUARTZALGORITHM\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt; \"P\" then\n        b = b + s[x]\n    end if\nnext x\nfor x = 0 to len(b) - 1\n    if b[x] != \"A\" && b[x] != \"I\" then\n        c = c + b[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "5",
+      "8",
+      "4",
+      "7"
+    ],
+    "answer": "5",
+    "explanation": "First b collects letters before \"P\": b = \"AALGOIHM\". Then A and I are removed from b, leaving c = \"LGOHM\". Its length is 5."
+  },
+  {
+    "id": 39,
+    "skill": "Strings \u2014 multi-stage filtering",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"QUARTZTOPAZGEM\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt; \"P\" then\n        b = b + s[x]\n    end if\nnext x\nfor x = 0 to len(b) - 1\n    if b[x] != \"U\" && b[x] != \"I\" then\n        c = c + b[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "AOAGEM",
+      "GM",
+      "QRTZTPZ",
+      "AOPAGEM"
+    ],
+    "answer": "AOAGEM",
+    "explanation": "First b collects letters before \"P\": b = \"AOAGEM\". Then U and I are removed from b, leaving c = \"AOAGEM\"."
+  },
+  {
+    "id": 40,
+    "skill": "Strings \u2014 multi-stage filtering",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"HURRICANESPENGUINS\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt; \"P\" then\n        b = b + s[x]\n    end if\nnext x\nfor x = 0 to len(b) - 1\n    if b[x] != \"E\" && b[x] != \"I\" then\n        c = c + b[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "HCANNGN",
+      "HICANEENGIN",
+      "HCNNGN",
+      "URRSPUS"
+    ],
+    "answer": "HCANNGN",
+    "explanation": "First b collects letters before \"P\": b = \"HICANEENGIN\". Then E and I are removed from b, leaving c = \"HCANNGN\"."
+  },
+  {
+    "id": 41,
+    "skill": "Strings \u2014 multi-stage filtering",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"PENGUINSOLDMANINTHEMOUNTAIN\"\nb = \"\"\nc = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt; \"N\" then\n        b = b + s[x]\n    end if\nnext x\nfor x = 0 to len(b) - 1\n    if b[x] != \"E\" && b[x] != \"O\" then\n        c = c + b[x]\n    end if\nnext x\noutput c</pre>",
+    "choices": [
+      "GILDMAIHMAI",
+      "EGILDMAIHEMAI",
+      "GLDMHM",
+      "PNUNSNNTUNTN"
+    ],
+    "answer": "GILDMAIHMAI",
+    "explanation": "First b collects letters before \"N\": b = \"EGILDMAIHEMAI\". Then E and O are removed from b, leaving c = \"GILDMAIHMAI\"."
+  },
+  {
+    "id": 42,
+    "skill": "Strings \u2014 interleaving",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"JOURNEYFIREWORKS\"\nb = \"\"\nc = \"\"\nf = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"J\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"R\" then\n        c = c + s[x]\n    end if\nnext x\nif len(b) &lt;= len(c) then\n    for x = 0 to len(b) - 1\n        f = f + b[x] + c[x]\n    next x\nelse\n    for x = 0 to len(c) - 1\n        f = f + b[x] + c[x]\n    next x\nend if\noutput f</pre>",
+    "choices": [
+      "JUERFYIREW",
+      "UJREYFRIWE",
+      "JEFIEURYRW",
+      "JUERFYIREWRS"
+    ],
+    "answer": "JUERFYIREW",
+    "explanation": "b collects letters up to \"J\": b = \"JEFIE\". c collects letters from \"R\" on: c = \"URYRWRS\". Interleaving them up to the shorter length gives f = \"JUERFYIREW\"."
+  },
+  {
+    "id": 43,
+    "skill": "Strings \u2014 interleaving",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"LIGHTHOUSENOTEBOOK\"\nb = \"\"\nc = \"\"\nf = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"J\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"R\" then\n        c = c + s[x]\n    end if\nnext x\nif len(b) &lt;= len(c) then\n    for x = 0 to len(b) - 1\n        f = f + b[x] + c[x]\n    next x\nelse\n    for x = 0 to len(c) - 1\n        f = f + b[x] + c[x]\n    next x\nend if\noutput f</pre>",
+    "choices": [
+      "ITGUHSHT",
+      "TIUGSHTH",
+      "IGHHTUST",
+      "ITGUHSHTEEB"
+    ],
+    "answer": "ITGUHSHT",
+    "explanation": "b collects letters up to \"J\": b = \"IGHHEEB\". c collects letters from \"R\" on: c = \"TUST\". Interleaving them up to the shorter length gives f = \"ITGUHSHT\"."
+  },
+  {
+    "id": 44,
+    "skill": "Strings \u2014 interleaving",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"FIREWORKSBIRTHDAY\"\nb = \"\"\nc = \"\"\nf = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"J\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"R\" then\n        c = c + s[x]\n    end if\nnext x\nif len(b) &lt;= len(c) then\n    for x = 0 to len(b) - 1\n        f = f + b[x] + c[x]\n    next x\nelse\n    for x = 0 to len(c) - 1\n        f = f + b[x] + c[x]\n    next x\nend if\noutput f</pre>",
+    "choices": [
+      "FRIWERBSIRHTDY",
+      "RFWIRESBRITHYD",
+      "FIEBIHDRWRSRTY",
+      "FRIWERBSIRHTDYA"
+    ],
+    "answer": "FRIWERBSIRHTDY",
+    "explanation": "b collects letters up to \"J\": b = \"FIEBIHDA\". c collects letters from \"R\" on: c = \"RWRSRTY\". Interleaving them up to the shorter length gives f = \"FRIWERBSIRHTDY\"."
+  },
+  {
+    "id": 45,
+    "skill": "Strings \u2014 interleaving",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"VACATIONPINEAPPLE\"\nb = \"\"\nc = \"\"\nf = \"\"\nfor x = 0 to len(s) - 1\n    if s[x] &lt;= \"G\" then\n        b = b + s[x]\n    end if\n    if s[x] &gt;= \"Q\" then\n        c = c + s[x]\n    end if\nnext x\nif len(b) &lt;= len(c) then\n    for x = 0 to len(b) - 1\n        f = f + b[x] + c[x]\n    next x\nelse\n    for x = 0 to len(c) - 1\n        f = f + b[x] + c[x]\n    next x\nend if\noutput f</pre>",
+    "choices": [
+      "AVCT",
+      "VATC",
+      "ACVT",
+      "AVCTAEAE"
+    ],
+    "answer": "AVCT",
+    "explanation": "b collects letters up to \"G\": b = \"ACAEAE\". c collects letters from \"Q\" on: c = \"VT\". Interleaving them up to the shorter length gives f = \"AVCT\"."
+  },
+  {
+    "id": 46,
+    "skill": "Strings \u2014 building strings",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"STRAWBERRYWATERMELON\"\nans = \"\"\nfor x = 0 to len(s) / 2 - 1\n    ans = ans + s[x] + s[len(s) - x - 1]\nnext x\noutput ans</pre>",
+    "choices": [
+      "SNTORLAEWMBREERTRAYW",
+      "NSOTLREAMWRBEETRARWY",
+      "STRAWBERRYNOLEMRETAW",
+      "NOLEMRETAWYRREBWARTS"
+    ],
+    "answer": "SNTORLAEWMBREERTRAYW",
+    "explanation": "Letters are taken alternately from the front and the back of s: \"SNTORLAEWMBREERTRAYW\"."
+  },
+  {
+    "id": 47,
+    "skill": "Strings \u2014 building strings",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"HOLIDAYSCOMPUTERSCIENCE\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    if x % 2 == 0 then\n        ans = ans + s[x]\n    end if\nnext x\noutput ans</pre>",
+    "choices": [
+      "HLDYCMUESINE",
+      "OIASOPTRCEC",
+      "ENISEUMCYDLH",
+      "HOLIDAYSCOM"
+    ],
+    "answer": "HLDYCMUESINE",
+    "explanation": "Only even positions (0, 2, 4, \u2026) are kept: \"HLDYCMUESINE\"."
+  },
+  {
+    "id": 48,
+    "skill": "Strings \u2014 building strings",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"CAPITALTOPAZGEM\"\nans = \"\"\nfor x = 0 to len(s) - 1\n    ans = s[x] + ans\nnext x\noutput ans</pre>",
+    "choices": [
+      "MEGZAPOTLATIPAC",
+      "CAPITALTOPAZGEM",
+      "MEGZAPOTLATIPA",
+      "EGZAPOTLATIPAC"
+    ],
+    "answer": "MEGZAPOTLATIPAC",
+    "explanation": "Each letter is placed in front of ans, so ans ends up the reverse of s: \"MEGZAPOTLATIPAC\"."
+  },
+  {
+    "id": 49,
+    "skill": "Strings \u2014 counting patterns",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"OLDMANINTHEMOUNTAINHARTFORD\"\ncount = 0\nfor x = 0 to len(s) - 2\n    if s[x:x+2] == \"IN\" then\n        count = count + 1\n    end if\nnext x\noutput count</pre>",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "The loop checks every adjacent pair. \"IN\" starts at positions 6, 17, so count = 2."
+  },
+  {
+    "id": 50,
+    "skill": "Strings \u2014 counting patterns",
+    "prompt": "What will be the output for the following program?<br><pre class=\"program\">s = \"QUARTZOLDMANINTHEMOUNTAIN\"\ncount = 0\nfor x = 0 to len(s) - 2\n    if s[x:x+2] == \"IN\" then\n        count = count + 1\n    end if\nnext x\noutput count</pre>",
+    "choices": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "The loop checks every adjacent pair. \"IN\" starts at positions 12, 23, so count = 2."
+  }
+]

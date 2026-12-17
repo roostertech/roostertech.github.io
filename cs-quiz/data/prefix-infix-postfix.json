@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>++-17^52^13</code>",
+    "choices": [
+      "20",
+      "22",
+      "32",
+      "2"
+    ],
+    "answer": "20",
+    "explanation": "= + + - 1 7 ^ 5 2 ^ 1 3<br>= + + -6 ^ 5 2 ^ 1 3<br>= + + -6 25 ^ 1 3<br>= + 19 ^ 1 3<br>= + 19 1<br>= 20"
+  },
+  {
+    "id": 2,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>+2-^435</code>",
+    "choices": [
+      "61",
+      "78",
+      "-57",
+      "62"
+    ],
+    "answer": "61",
+    "explanation": "= + 2 - ^ 4 3 5<br>= + 2 - 64 5<br>= + 2 59<br>= 61"
+  },
+  {
+    "id": 3,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>/6+21</code>",
+    "choices": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "= / 6 + 2 1<br>= / 6 3<br>= 2"
+  },
+  {
+    "id": 4,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>+--9-625-^52+5-91</code>",
+    "choices": [
+      "12",
+      "8",
+      "20",
+      "22"
+    ],
+    "answer": "12",
+    "explanation": "= + - - 9 - 6 2 5 - ^ 5 2 + 5 - 9 1<br>= + - - 9 4 5 - ^ 5 2 + 5 - 9 1<br>= + - 5 5 - ^ 5 2 + 5 - 9 1<br>= + 0 - ^ 5 2 + 5 - 9 1<br>= + 0 - 25 + 5 - 9 1<br>= + 0 - 25 + 5 8<br>= + 0 - 25 13<br>= + 0 12<br>= 12"
+  },
+  {
+    "id": 5,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>*-+*72/218/*/66^321</code>",
+    "choices": [
+      "72",
+      "64",
+      "-56",
+      "-72"
+    ],
+    "answer": "72",
+    "explanation": "= * - + * 7 2 / 2 1 8 / * / 6 6 ^ 3 2 1<br>= * - + 14 / 2 1 8 / * / 6 6 ^ 3 2 1<br>= * - + 14 2 8 / * / 6 6 ^ 3 2 1<br>= * - 16 8 / * / 6 6 ^ 3 2 1<br>= * 8 / * / 6 6 ^ 3 2 1<br>= * 8 / * 1 ^ 3 2 1<br>= * 8 / * 1 9 1<br>= * 8 / 9 1<br>= * 8 9<br>= 72"
+  },
+  {
+    "id": 6,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>/^+5324</code>",
+    "choices": [
+      "16",
+      "1",
+      "17",
+      "15"
+    ],
+    "answer": "16",
+    "explanation": "= / ^ + 5 3 2 4<br>= / ^ 8 2 4<br>= / 64 4<br>= 16"
+  },
+  {
+    "id": 7,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>*2-2^22</code>",
+    "choices": [
+      "-4",
+      "0",
+      "4",
+      "-3"
+    ],
+    "answer": "-4",
+    "explanation": "= * 2 - 2 ^ 2 2<br>= * 2 - 2 4<br>= * 2 -2<br>= -4"
+  },
+  {
+    "id": 8,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>-7-2/11</code>",
+    "choices": [
+      "6",
+      "4",
+      "8",
+      "-6"
+    ],
+    "answer": "6",
+    "explanation": "= - 7 - 2 / 1 1<br>= - 7 - 2 1<br>= - 7 1<br>= 6"
+  },
+  {
+    "id": 9,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>+^529</code>",
+    "choices": [
+      "34",
+      "35",
+      "33",
+      "36"
+    ],
+    "answer": "34",
+    "explanation": "= + ^ 5 2 9<br>= + 25 9<br>= 34"
+  },
+  {
+    "id": 10,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>-^32^22</code>",
+    "choices": [
+      "5",
+      "4",
+      "-5",
+      "49"
+    ],
+    "answer": "5",
+    "explanation": "= - ^ 3 2 ^ 2 2<br>= - 9 ^ 2 2<br>= - 9 4<br>= 5"
+  },
+  {
+    "id": 11,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>+*62+7-*28^23</code>",
+    "choices": [
+      "27",
+      "26",
+      "19",
+      "11"
+    ],
+    "answer": "27",
+    "explanation": "= + * 6 2 + 7 - * 2 8 ^ 2 3<br>= + 12 + 7 - * 2 8 ^ 2 3<br>= + 12 + 7 - 16 ^ 2 3<br>= + 12 + 7 - 16 8<br>= + 12 + 7 8<br>= + 12 15<br>= 27"
+  },
+  {
+    "id": 12,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate prefix",
+    "prompt": "Evaluate the following prefix expression if all numbers are single digits:<br><code>+*^+1422+1*^22*19</code>",
+    "choices": [
+      "87",
+      "95",
+      "71",
+      "88"
+    ],
+    "answer": "87",
+    "explanation": "= + * ^ + 1 4 2 2 + 1 * ^ 2 2 * 1 9<br>= + * ^ 5 2 2 + 1 * ^ 2 2 * 1 9<br>= + * 25 2 + 1 * ^ 2 2 * 1 9<br>= + 50 + 1 * ^ 2 2 * 1 9<br>= + 50 + 1 * 4 * 1 9<br>= + 50 + 1 * 4 9<br>= + 50 + 1 36<br>= + 50 37<br>= 87"
+  },
+  {
+    "id": 13,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>996*46-/+</code>",
+    "choices": [
+      "-18",
+      "36",
+      "-17",
+      "-19"
+    ],
+    "answer": "-18",
+    "explanation": "= 9 9 6 * 4 6 - / +<br>= 9 54 4 6 - / +<br>= 9 54 -2 / +<br>= 9 -27 +<br>= -18"
+  },
+  {
+    "id": 14,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>696*11*++</code>",
+    "choices": [
+      "61",
+      "69",
+      "62",
+      "60"
+    ],
+    "answer": "61",
+    "explanation": "= 6 9 6 * 1 1 * + +<br>= 6 54 1 1 * + +<br>= 6 54 1 + +<br>= 6 55 +<br>= 61"
+  },
+  {
+    "id": 15,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>197+4-*</code>",
+    "choices": [
+      "12",
+      "-12",
+      "13",
+      "11"
+    ],
+    "answer": "12",
+    "explanation": "= 1 9 7 + 4 - *<br>= 1 16 4 - *<br>= 1 12 *<br>= 12"
+  },
+  {
+    "id": 16,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>623^2+-347-2^+-</code>",
+    "choices": [
+      "-16",
+      "-17",
+      "-12",
+      "-8"
+    ],
+    "answer": "-16",
+    "explanation": "= 6 2 3 ^ 2 + - 3 4 7 - 2 ^ + -<br>= 6 8 2 + - 3 4 7 - 2 ^ + -<br>= 6 10 - 3 4 7 - 2 ^ + -<br>= -4 3 4 7 - 2 ^ + -<br>= -4 3 -3 2 ^ + -<br>= -4 3 9 + -<br>= -4 12 -<br>= -16"
+  },
+  {
+    "id": 17,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>79*3+457-44/---</code>",
+    "choices": [
+      "59",
+      "61",
+      "63",
+      "65"
+    ],
+    "answer": "59",
+    "explanation": "= 7 9 * 3 + 4 5 7 - 4 4 / - - -<br>= 63 3 + 4 5 7 - 4 4 / - - -<br>= 66 4 5 7 - 4 4 / - - -<br>= 66 4 -2 4 4 / - - -<br>= 66 4 -2 1 - - -<br>= 66 4 -3 - -<br>= 66 7 -<br>= 59"
+  },
+  {
+    "id": 18,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>61-37+-259-**</code>",
+    "choices": [
+      "40",
+      "-5",
+      "-40",
+      "-72"
+    ],
+    "answer": "40",
+    "explanation": "= 6 1 - 3 7 + - 2 5 9 - * *<br>= 5 3 7 + - 2 5 9 - * *<br>= 5 10 - 2 5 9 - * *<br>= -5 2 5 9 - * *<br>= -5 2 -4 * *<br>= -5 -8 *<br>= 40"
+  },
+  {
+    "id": 19,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>1736+**51*2-1//</code>",
+    "choices": [
+      "21",
+      "9",
+      "-21",
+      "22"
+    ],
+    "answer": "21",
+    "explanation": "= 1 7 3 6 + * * 5 1 * 2 - 1 / /<br>= 1 7 9 * * 5 1 * 2 - 1 / /<br>= 1 63 * 5 1 * 2 - 1 / /<br>= 63 5 1 * 2 - 1 / /<br>= 63 5 2 - 1 / /<br>= 63 3 1 / /<br>= 63 3 /<br>= 21"
+  },
+  {
+    "id": 20,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>181/+13^1/-</code>",
+    "choices": [
+      "8",
+      "6",
+      "-8",
+      "9"
+    ],
+    "answer": "8",
+    "explanation": "= 1 8 1 / + 1 3 ^ 1 / -<br>= 1 8 + 1 3 ^ 1 / -<br>= 9 1 3 ^ 1 / -<br>= 9 1 1 / -<br>= 9 1 -<br>= 8"
+  },
+  {
+    "id": 21,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>96-5+6-</code>",
+    "choices": [
+      "2",
+      "-2",
+      "-4",
+      "-8"
+    ],
+    "answer": "2",
+    "explanation": "= 9 6 - 5 + 6 -<br>= 3 5 + 6 -<br>= 8 6 -<br>= 2"
+  },
+  {
+    "id": 22,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>85+</code>",
+    "choices": [
+      "13",
+      "14",
+      "12",
+      "15"
+    ],
+    "answer": "13",
+    "explanation": "= 8 5 +<br>= 13"
+  },
+  {
+    "id": 23,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>592-55*--</code>",
+    "choices": [
+      "23",
+      "37",
+      "-5",
+      "-13"
+    ],
+    "answer": "23",
+    "explanation": "= 5 9 2 - 5 5 * - -<br>= 5 7 5 5 * - -<br>= 5 7 25 - -<br>= 5 -18 -<br>= 23"
+  },
+  {
+    "id": 24,
+    "skill": "Prefix/Infix/Postfix \u2014 evaluate postfix",
+    "prompt": "Evaluate the following postfix expression if all numbers are single digits:<br><code>561*99/-/</code>",
+    "choices": [
+      "1",
+      "-1",
+      "-15",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "= 5 6 1 * 9 9 / - /<br>= 5 6 9 9 / - /<br>= 5 6 1 - /<br>= 5 5 /<br>= 1"
+  },
+  {
+    "id": 25,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>9 * 8 + (6 - 6) - 5 ^ 3</code>",
+    "choices": [
+      "-+*98-66^53",
+      "-^53+*98-66",
+      "+*98--66^53",
+      "^-+*98-6653"
+    ],
+    "answer": "-+*98-66^53",
+    "explanation": "Group by precedence: (((9 * 8) + (6 - 6)) - (5 ^ 3))<br>Convert the inner pieces: (9 * 8) \u2192 *98; (6 - 6) \u2192 -66; (5 ^ 3) \u2192 ^53; ((9 * 8) + (6 - 6)) \u2192 +*98-66<br>Putting it together: -+*98-66^53"
+  },
+  {
+    "id": 26,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>(A - C) / B * (2 / D)</code>",
+    "choices": [
+      "*/-ACB/2D",
+      "*/2D/-ACB",
+      "/-AC*B/2D",
+      "/*/-ACB2D"
+    ],
+    "answer": "*/-ACB/2D",
+    "explanation": "Group by precedence: (((A - C) / B) * (2 / D))<br>Convert the inner pieces: (A - C) \u2192 -AC; (2 / D) \u2192 /2D; ((A - C) / B) \u2192 /-ACB<br>Putting it together: */-ACB/2D"
+  },
+  {
+    "id": 27,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>2 * D / (A / D)</code>",
+    "choices": [
+      "/*2D/AD",
+      "//AD*2D",
+      "*2/D/AD",
+      "//*2DAD"
+    ],
+    "answer": "/*2D/AD",
+    "explanation": "Group by precedence: ((2 * D) / (A / D))<br>Convert the inner pieces: (2 * D) \u2192 *2D; (A / D) \u2192 /AD<br>Putting it together: /*2D/AD"
+  },
+  {
+    "id": 28,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>3 ^ 3 - (B + A * 3)</code>",
+    "choices": [
+      "-^33+B*A3",
+      "-+B*A3^33",
+      "^3-3+B*A3",
+      "+-^33B*A3"
+    ],
+    "answer": "-^33+B*A3",
+    "explanation": "Group by precedence: ((3 ^ 3) - (B + (A * 3)))<br>Convert the inner pieces: (3 ^ 3) \u2192 ^33; (A * 3) \u2192 *A3; (B + (A * 3)) \u2192 +B*A3<br>Putting it together: -^33+B*A3"
+  },
+  {
+    "id": 29,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>C + C - 3 / B</code>",
+    "choices": [
+      "-+CC/3B",
+      "-/3B+CC",
+      "+C-C/3B",
+      "/-+CC3B"
+    ],
+    "answer": "-+CC/3B",
+    "explanation": "Group by precedence: ((C + C) - (3 / B))<br>Convert the inner pieces: (C + C) \u2192 +CC; (3 / B) \u2192 /3B<br>Putting it together: -+CC/3B"
+  },
+  {
+    "id": 30,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>B / (D - 2 + (B + 2))</code>",
+    "choices": [
+      "/B+-D2+B2",
+      "/+-D2+B2B",
+      "+/B-D2+B2",
+      "/B++B2-D2"
+    ],
+    "answer": "/B+-D2+B2",
+    "explanation": "Group by precedence: (B / ((D - 2) + (B + 2)))<br>Convert the inner pieces: (D - 2) \u2192 -D2; (B + 2) \u2192 +B2; ((D - 2) + (B + 2)) \u2192 +-D2+B2<br>Putting it together: /B+-D2+B2"
+  },
+  {
+    "id": 31,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>(B + A) ^ 2</code>",
+    "choices": [
+      "^+BA2",
+      "^2+BA",
+      "+B^A2",
+      "^+AB2"
+    ],
+    "answer": "^+BA2",
+    "explanation": "Group by precedence: ((B + A) ^ 2)<br>Convert the inner pieces: (B + A) \u2192 +BA<br>Putting it together: ^+BA2"
+  },
+  {
+    "id": 32,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>D * ((B - C) / A)</code>",
+    "choices": [
+      "*D/-BCA",
+      "*/-BCAD",
+      "/*D-BCA",
+      "*D/A-BC"
+    ],
+    "answer": "*D/-BCA",
+    "explanation": "Group by precedence: (D * ((B - C) / A))<br>Convert the inner pieces: (B - C) \u2192 -BC; ((B - C) / A) \u2192 /-BCA<br>Putting it together: *D/-BCA"
+  },
+  {
+    "id": 33,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to prefix",
+    "prompt": "Convert the following infix expression to prefix:<br><code>(8 - 3) * 8 + 1</code>",
+    "choices": [
+      "+*-8381",
+      "+1*-838",
+      "*-83+81",
+      "+*8-831"
+    ],
+    "answer": "+*-8381",
+    "explanation": "Group by precedence: (((8 - 3) * 8) + 1)<br>Convert the inner pieces: (8 - 3) \u2192 -83; ((8 - 3) * 8) \u2192 *-838<br>Putting it together: +*-8381"
+  },
+  {
+    "id": 34,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>7 * 5 ^ 2 / 7</code>",
+    "choices": [
+      "752^*7/",
+      "7752^*/",
+      "752^7/*",
+      "52^7*7/"
+    ],
+    "answer": "752^*7/",
+    "explanation": "Group by precedence: ((7 * (5 ^ 2)) / 7)<br>Convert the inner pieces: (5 ^ 2) \u2192 52^; (7 * (5 ^ 2)) \u2192 752^*<br>Putting it together: 752^*7/"
+  },
+  {
+    "id": 35,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>6 - (9 + 8) + 9</code>",
+    "choices": [
+      "698+-9+",
+      "9698+-+",
+      "698+9+-",
+      "98+6-9+"
+    ],
+    "answer": "698+-9+",
+    "explanation": "Group by precedence: ((6 - (9 + 8)) + 9)<br>Convert the inner pieces: (9 + 8) \u2192 98+; (6 - (9 + 8)) \u2192 698+-<br>Putting it together: 698+-9+"
+  },
+  {
+    "id": 36,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>3 * (6 + 9) - 1</code>",
+    "choices": [
+      "369+*1-",
+      "1369+*-",
+      "369+1-*",
+      "69+3*1-"
+    ],
+    "answer": "369+*1-",
+    "explanation": "Group by precedence: ((3 * (6 + 9)) - 1)<br>Convert the inner pieces: (6 + 9) \u2192 69+; (3 * (6 + 9)) \u2192 369+*<br>Putting it together: 369+*1-"
+  },
+  {
+    "id": 37,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>A + (B + 3)</code>",
+    "choices": [
+      "AB3++",
+      "B3+A+",
+      "AB+3+",
+      "A3B++"
+    ],
+    "answer": "AB3++",
+    "explanation": "Group by precedence: (A + (B + 3))<br>Convert the inner pieces: (B + 3) \u2192 B3+<br>Putting it together: AB3++"
+  },
+  {
+    "id": 38,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>5 - (3 ^ 2 + (3 - 2))</code>",
+    "choices": [
+      "532^32-+-",
+      "32^32-+5-",
+      "532^-32-+",
+      "532-32^+-"
+    ],
+    "answer": "532^32-+-",
+    "explanation": "Group by precedence: (5 - ((3 ^ 2) + (3 - 2)))<br>Convert the inner pieces: (3 ^ 2) \u2192 32^; (3 - 2) \u2192 32-; ((3 ^ 2) + (3 - 2)) \u2192 32^32-+<br>Putting it together: 532^32-+-"
+  },
+  {
+    "id": 39,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>B + (B + 2) / (A * D)</code>",
+    "choices": [
+      "BB2+AD*/+",
+      "B2+AD*/B+",
+      "BB2++AD*/",
+      "BAD*B2+/+"
+    ],
+    "answer": "BB2+AD*/+",
+    "explanation": "Group by precedence: (B + ((B + 2) / (A * D)))<br>Convert the inner pieces: (B + 2) \u2192 B2+; (A * D) \u2192 AD*; ((B + 2) / (A * D)) \u2192 B2+AD*/<br>Putting it together: BB2+AD*/+"
+  },
+  {
+    "id": 40,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>D ^ 3 + (B * 3 - (B + D))</code>",
+    "choices": [
+      "D3^B3*BD+-+",
+      "B3*BD+-D3^+",
+      "D3B3*BD+-+^",
+      "D3^B3*+BD+-"
+    ],
+    "answer": "D3^B3*BD+-+",
+    "explanation": "Group by precedence: ((D ^ 3) + ((B * 3) - (B + D)))<br>Convert the inner pieces: (D ^ 3) \u2192 D3^; (B * 3) \u2192 B3*; (B + D) \u2192 BD+; ((B * 3) - (B + D)) \u2192 B3*BD+-<br>Putting it together: D3^B3*BD+-+"
+  },
+  {
+    "id": 41,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>B * C + C * 3 + A ^ 2</code>",
+    "choices": [
+      "BC*C3*+A2^+",
+      "A2^BC*C3*++",
+      "BC*C3*A2^++",
+      "BC*C3*+A+2^"
+    ],
+    "answer": "BC*C3*+A2^+",
+    "explanation": "Group by precedence: (((B * C) + (C * 3)) + (A ^ 2))<br>Convert the inner pieces: (B * C) \u2192 BC*; (C * 3) \u2192 C3*; (A ^ 2) \u2192 A2^; ((B * C) + (C * 3)) \u2192 BC*C3*+<br>Putting it together: BC*C3*+A2^+"
+  },
+  {
+    "id": 42,
+    "skill": "Prefix/Infix/Postfix \u2014 infix to postfix",
+    "prompt": "Convert the following infix expression to postfix:<br><code>B ^ 3 / C</code>",
+    "choices": [
+      "B3^C/",
+      "CB3^/",
+      "B3C/^",
+      "3B^C/"
+    ],
+    "answer": "B3^C/",
+    "explanation": "Group by precedence: ((B ^ 3) / C)<br>Convert the inner pieces: (B ^ 3) \u2192 B3^<br>Putting it together: B3^C/"
+  },
+  {
+    "id": 43,
+    "skill": "Prefix/Infix/Postfix \u2014 prefix to infix",
+    "prompt": "Convert the following prefix expression to infix (fully parenthesized):<br><code>-/*B2*3CB</code>",
+    "choices": [
+      "(((B * 2) / (3 * C)) - B)",
+      "(B - ((B * 2) / (3 * C)))",
+      "((B * 2) / ((3 * C) - B))",
+      "(((3 * C) / (B * 2)) - B)"
+    ],
+    "answer": "(((B * 2) / (3 * C)) - B)",
+    "explanation": "Convert the inner pieces: *B2 \u2192 (B * 2); *3C \u2192 (3 * C); /*B2*3C \u2192 ((B * 2) / (3 * C))<br>Putting it together: (((B * 2) / (3 * C)) - B)"
+  },
+  {
+    "id": 44,
+    "skill": "Prefix/Infix/Postfix \u2014 prefix to infix",
+    "prompt": "Convert the following prefix expression to infix (fully parenthesized):<br><code>*+BB+CA</code>",
+    "choices": [
+      "((B + B) * (C + A))",
+      "((C + A) * (B + B))",
+      "(B + (B * (C + A)))",
+      "(((B + B) * C) + A)"
+    ],
+    "answer": "((B + B) * (C + A))",
+    "explanation": "Convert the inner pieces: +BB \u2192 (B + B); +CA \u2192 (C + A)<br>Putting it together: ((B + B) * (C + A))"
+  },
+  {
+    "id": 45,
+    "skill": "Prefix/Infix/Postfix \u2014 prefix to infix",
+    "prompt": "Convert the following prefix expression to infix (fully parenthesized):<br><code>*+CA^B2</code>",
+    "choices": [
+      "((C + A) * (B ^ 2))",
+      "((B ^ 2) * (C + A))",
+      "(C + (A * (B ^ 2)))",
+      "(((C + A) * B) ^ 2)"
+    ],
+    "answer": "((C + A) * (B ^ 2))",
+    "explanation": "Convert the inner pieces: +CA \u2192 (C + A); ^B2 \u2192 (B ^ 2)<br>Putting it together: ((C + A) * (B ^ 2))"
+  },
+  {
+    "id": 46,
+    "skill": "Prefix/Infix/Postfix \u2014 prefix to infix",
+    "prompt": "Convert the following prefix expression to infix (fully parenthesized):<br><code>*-BD-2D</code>",
+    "choices": [
+      "((B - D) * (2 - D))",
+      "((2 - D) * (B - D))",
+      "(B - (D * (2 - D)))",
+      "(((B - D) * 2) - D)"
+    ],
+    "answer": "((B - D) * (2 - D))",
+    "explanation": "Convert the inner pieces: -BD \u2192 (B - D); -2D \u2192 (2 - D)<br>Putting it together: ((B - D) * (2 - D))"
+  },
+  {
+    "id": 47,
+    "skill": "Prefix/Infix/Postfix \u2014 postfix to infix",
+    "prompt": "Convert the following postfix expression to infix (fully parenthesized):<br><code>DC*2*</code>",
+    "choices": [
+      "((D * C) * 2)",
+      "(2 * (D * C))",
+      "(D * (C * 2))",
+      "((C * D) * 2)"
+    ],
+    "answer": "((D * C) * 2)",
+    "explanation": "Convert the inner pieces: DC* \u2192 (D * C)<br>Putting it together: ((D * C) * 2)"
+  },
+  {
+    "id": 48,
+    "skill": "Prefix/Infix/Postfix \u2014 postfix to infix",
+    "prompt": "Convert the following postfix expression to infix (fully parenthesized):<br><code>ABA-2/*</code>",
+    "choices": [
+      "(A * ((B - A) / 2))",
+      "(((B - A) / 2) * A)",
+      "((A * (B - A)) / 2)",
+      "(A * (2 / (B - A)))"
+    ],
+    "answer": "(A * ((B - A) / 2))",
+    "explanation": "Convert the inner pieces: BA- \u2192 (B - A); BA-2/ \u2192 ((B - A) / 2)<br>Putting it together: (A * ((B - A) / 2))"
+  },
+  {
+    "id": 49,
+    "skill": "Prefix/Infix/Postfix \u2014 postfix to infix",
+    "prompt": "Convert the following postfix expression to infix (fully parenthesized):<br><code>AD+22^+</code>",
+    "choices": [
+      "((A + D) + (2 ^ 2))",
+      "((2 ^ 2) + (A + D))",
+      "(A + (D + (2 ^ 2)))",
+      "(((A + D) + 2) ^ 2)"
+    ],
+    "answer": "((A + D) + (2 ^ 2))",
+    "explanation": "Convert the inner pieces: AD+ \u2192 (A + D); 22^ \u2192 (2 ^ 2)<br>Putting it together: ((A + D) + (2 ^ 2))"
+  },
+  {
+    "id": 50,
+    "skill": "Prefix/Infix/Postfix \u2014 postfix to infix",
+    "prompt": "Convert the following postfix expression to infix (fully parenthesized):<br><code>D3^C-</code>",
+    "choices": [
+      "((D ^ 3) - C)",
+      "(C - (D ^ 3))",
+      "(D ^ (3 - C))",
+      "((3 ^ D) - C)"
+    ],
+    "answer": "((D ^ 3) - C)",
+    "explanation": "Convert the inner pieces: D3^ \u2192 (D ^ 3)<br>Putting it together: ((D ^ 3) - C)"
+  }
+]

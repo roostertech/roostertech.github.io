@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>011011 XOR 011110 OR 100001</code>",
+    "choices": [
+      "100101",
+      "100100",
+      "000001",
+      "111111"
+    ],
+    "answer": "100101",
+    "explanation": "= 011011 XOR 011110 OR 100001<br>= 000101 OR 100001<br>= 100101"
+  },
+  {
+    "id": 2,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 110101 XOR 000101</code>",
+    "choices": [
+      "001111",
+      "000000",
+      "110000",
+      "101111"
+    ],
+    "answer": "001111",
+    "explanation": "= NOT 110101 XOR 000101<br>= 001010 XOR 000101<br>= 001111"
+  },
+  {
+    "id": 3,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 01101 AND 11010</code>",
+    "choices": [
+      "10010",
+      "11010",
+      "01000",
+      "00010"
+    ],
+    "answer": "10010",
+    "explanation": "= NOT 01101 AND 11010<br>= 10010 AND 11010<br>= 10010"
+  },
+  {
+    "id": 4,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>10010 OR 10110 OR 11010</code>",
+    "choices": [
+      "11110",
+      "11010",
+      "01100",
+      "10010"
+    ],
+    "answer": "11110",
+    "explanation": "= 10010 OR 10110 OR 11010<br>= 10110 OR 11010<br>= 11110"
+  },
+  {
+    "id": 5,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>100011 XOR 110110</code>",
+    "choices": [
+      "010101",
+      "110111",
+      "100010",
+      "110101"
+    ],
+    "answer": "010101",
+    "explanation": "= 100011 XOR 110110<br>= 010101"
+  },
+  {
+    "id": 6,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>10101 AND NOT 01110 OR 10100</code>",
+    "choices": [
+      "10101",
+      "00101",
+      "10100",
+      "10000"
+    ],
+    "answer": "10101",
+    "explanation": "= 10101 AND NOT 01110 OR 10100<br>= 10101 AND 10001 OR 10100<br>= 10001 OR 10100<br>= 10101"
+  },
+  {
+    "id": 7,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>101101 AND NOT 001010 OR 000011</code>",
+    "choices": [
+      "100111",
+      "100110",
+      "111111",
+      "000001"
+    ],
+    "answer": "100111",
+    "explanation": "= 101101 AND NOT 001010 OR 000011<br>= 101101 AND 110101 OR 000011<br>= 100101 OR 000011<br>= 100111"
+  },
+  {
+    "id": 8,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>00111 OR 01110</code>",
+    "choices": [
+      "01111",
+      "01001",
+      "00110",
+      "11111"
+    ],
+    "answer": "01111",
+    "explanation": "= 00111 OR 01110<br>= 01111"
+  },
+  {
+    "id": 9,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 00011 AND 11001</code>",
+    "choices": [
+      "11000",
+      "11101",
+      "00001",
+      "00101"
+    ],
+    "answer": "11000",
+    "explanation": "= NOT 00011 AND 11001<br>= 11100 AND 11001<br>= 11000"
+  },
+  {
+    "id": 10,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>111000 AND NOT 010010</code>",
+    "choices": [
+      "101000",
+      "111101",
+      "010000",
+      "010101"
+    ],
+    "answer": "101000",
+    "explanation": "= 111000 AND NOT 010010<br>= 111000 AND 101101<br>= 101000"
+  },
+  {
+    "id": 11,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 10100 AND 01101</code>",
+    "choices": [
+      "01001",
+      "01111",
+      "00100",
+      "00110"
+    ],
+    "answer": "01001",
+    "explanation": "= NOT 10100 AND 01101<br>= 01011 AND 01101<br>= 01001"
+  },
+  {
+    "id": 12,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 101101 AND 110000</code>",
+    "choices": [
+      "010000",
+      "110010",
+      "100000",
+      "100010"
+    ],
+    "answer": "010000",
+    "explanation": "= NOT 101101 AND 110000<br>= 010010 AND 110000<br>= 010000"
+  },
+  {
+    "id": 13,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 100011 OR 010111</code>",
+    "choices": [
+      "011111",
+      "001011",
+      "110111",
+      "010100"
+    ],
+    "answer": "011111",
+    "explanation": "= NOT 100011 OR 010111<br>= 011100 OR 010111<br>= 011111"
+  },
+  {
+    "id": 14,
+    "skill": "Bit-String Flicking \u2014 AND / OR / XOR / NOT",
+    "prompt": "Evaluate:<br><code>NOT 01100 XOR 00111</code>",
+    "choices": [
+      "10100",
+      "10111",
+      "00011",
+      "01011"
+    ],
+    "answer": "10100",
+    "explanation": "= NOT 01100 XOR 00111<br>= 10011 XOR 00111<br>= 10100"
+  },
+  {
+    "id": 15,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>NOT 00111 OR 10011 XOR 10101</code>",
+    "choices": [
+      "11110",
+      "11111",
+      "00111",
+      "11001"
+    ],
+    "answer": "11110",
+    "explanation": "= NOT 00111 OR 10011 XOR 10101<br>= 11000 OR 10011 XOR 10101<br>= 11000 OR 00110<br>= 11110"
+  },
+  {
+    "id": 16,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>10010 OR 01011 AND NOT 10101</code>",
+    "choices": [
+      "11010",
+      "11000",
+      "11011",
+      "00010"
+    ],
+    "answer": "11010",
+    "explanation": "= 10010 OR 01011 AND NOT 10101<br>= 10010 OR 01011 AND 01010<br>= 10010 OR 01010<br>= 11010"
+  },
+  {
+    "id": 17,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>01001 XOR (NOT 00011 OR 01010 AND 00110)</code>",
+    "choices": [
+      "10111",
+      "11111",
+      "10101",
+      "01001"
+    ],
+    "answer": "10111",
+    "explanation": "= 01001 XOR (NOT 00011 OR 01010 AND 00110)<br>= 01001 XOR (11100 OR 01010 AND 00110)<br>= 01001 XOR (11100 OR 00010)<br>= 01001 XOR 11110<br>= 10111"
+  },
+  {
+    "id": 18,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>01100 OR 01110 XOR 11010</code>",
+    "choices": [
+      "11100",
+      "11000",
+      "11110",
+      "00100"
+    ],
+    "answer": "11100",
+    "explanation": "= 01100 OR 01110 XOR 11010<br>= 01100 OR 10100<br>= 11100"
+  },
+  {
+    "id": 19,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>010111 XOR (NOT 110101 OR 110011 AND 001011)</code>",
+    "choices": [
+      "011100",
+      "011110",
+      "011111",
+      "010101"
+    ],
+    "answer": "011100",
+    "explanation": "= 010111 XOR (NOT 110101 OR 110011 AND 001011)<br>= 010111 XOR (001010 OR 110011 AND 001011)<br>= 010111 XOR (001010 OR 000011)<br>= 010111 XOR 001011<br>= 011100"
+  },
+  {
+    "id": 20,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>NOT 11001 XOR NOT 10110 AND 01100</code>",
+    "choices": [
+      "01110",
+      "01011",
+      "00010",
+      "00000"
+    ],
+    "answer": "01110",
+    "explanation": "= NOT 11001 XOR NOT 10110 AND 01100<br>= 00110 XOR NOT 10110 AND 01100<br>= 00110 XOR 01001 AND 01100<br>= 00110 XOR 01000<br>= 01110"
+  },
+  {
+    "id": 21,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>00111 OR 00110 AND 11000</code>",
+    "choices": [
+      "00111",
+      "11111",
+      "00000",
+      "10111"
+    ],
+    "answer": "00111",
+    "explanation": "= 00111 OR 00110 AND 11000<br>= 00111 OR 00000<br>= 00111"
+  },
+  {
+    "id": 22,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>00110 XOR (NOT 01001 OR 01100 AND 10001)</code>",
+    "choices": [
+      "10000",
+      "10110",
+      "11001",
+      "00110"
+    ],
+    "answer": "10000",
+    "explanation": "= 00110 XOR (NOT 01001 OR 01100 AND 10001)<br>= 00110 XOR (10110 OR 01100 AND 10001)<br>= 00110 XOR (10110 OR 00000)<br>= 00110 XOR 10110<br>= 10000"
+  },
+  {
+    "id": 23,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>001111 OR 100110 AND 111010</code>",
+    "choices": [
+      "101111",
+      "101101",
+      "111111",
+      "011111"
+    ],
+    "answer": "101111",
+    "explanation": "= 001111 OR 100110 AND 111010<br>= 001111 OR 100010<br>= 101111"
+  },
+  {
+    "id": 24,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>11010 OR 00011 AND 10101</code>",
+    "choices": [
+      "11011",
+      "11111",
+      "11110",
+      "00000"
+    ],
+    "answer": "11011",
+    "explanation": "= 11010 OR 00011 AND 10101<br>= 11010 OR 00001<br>= 11011"
+  },
+  {
+    "id": 25,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>NOT 000110 OR 110000 AND (NOT 110011 XOR 010010)</code>",
+    "choices": [
+      "111001",
+      "101001",
+      "111111",
+      "010000"
+    ],
+    "answer": "111001",
+    "explanation": "= NOT 000110 OR 110000 AND (NOT 110011 XOR 010010)<br>= 111001 OR 110000 AND (NOT 110011 XOR 010010)<br>= 111001 OR 110000 AND (001100 XOR 010010)<br>= 111001 OR 110000 AND 011110<br>= 111001 OR 010000<br>= 111001"
+  },
+  {
+    "id": 26,
+    "skill": "Bit-String Flicking \u2014 precedence",
+    "prompt": "Evaluate:<br><code>10100 OR 01110 AND (NOT 11001 XOR NOT 10110)</code>",
+    "choices": [
+      "11110",
+      "11010",
+      "11111",
+      "10100"
+    ],
+    "answer": "11110",
+    "explanation": "= 10100 OR 01110 AND (NOT 11001 XOR NOT 10110)<br>= 10100 OR 01110 AND (00110 XOR NOT 10110)<br>= 10100 OR 01110 AND (00110 XOR 01001)<br>= 10100 OR 01110 AND 01111<br>= 10100 OR 01110<br>= 11110"
+  },
+  {
+    "id": 27,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RCIRC-3 01010) AND (RCIRC-3 00111) AND (LCIRC-2 10010)</code>",
+    "choices": [
+      "01000",
+      "01010",
+      "00000",
+      "00010"
+    ],
+    "answer": "01000",
+    "explanation": "= (RCIRC-3 01010) AND (RCIRC-3 00111) AND (LCIRC-2 10010)<br>= 01001 AND (RCIRC-3 00111) AND (LCIRC-2 10010)<br>= 01001 AND 11100 AND (LCIRC-2 10010)<br>= 01000 AND (LCIRC-2 10010)<br>= 01000 AND 01010<br>= 01000"
+  },
+  {
+    "id": 28,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(LCIRC-2 10101) AND (LSHIFT-3 10110) AND (LSHIFT-3 00110)</code>",
+    "choices": [
+      "10000",
+      "00000",
+      "11000",
+      "10100"
+    ],
+    "answer": "10000",
+    "explanation": "= (LCIRC-2 10101) AND (LSHIFT-3 10110) AND (LSHIFT-3 00110)<br>= 10110 AND (LSHIFT-3 10110) AND (LSHIFT-3 00110)<br>= 10110 AND 10000 AND (LSHIFT-3 00110)<br>= 10000 AND (LSHIFT-3 00110)<br>= 10000 AND 10000<br>= 10000"
+  },
+  {
+    "id": 29,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RSHIFT-1 001101) OR (RCIRC-4 100100)</code>",
+    "choices": [
+      "010110",
+      "010100",
+      "110110",
+      "000110"
+    ],
+    "answer": "010110",
+    "explanation": "= (RSHIFT-1 001101) OR (RCIRC-4 100100)<br>= 000110 OR (RCIRC-4 100100)<br>= 000110 OR 010010<br>= 010110"
+  },
+  {
+    "id": 30,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(LSHIFT-1 01010) OR (LCIRC-2 01001) OR (LSHIFT-2 01110)</code>",
+    "choices": [
+      "11101",
+      "01101",
+      "11001",
+      "11100"
+    ],
+    "answer": "11101",
+    "explanation": "= (LSHIFT-1 01010) OR (LCIRC-2 01001) OR (LSHIFT-2 01110)<br>= 10100 OR (LCIRC-2 01001) OR (LSHIFT-2 01110)<br>= 10100 OR 00101 OR (LSHIFT-2 01110)<br>= 10101 OR (LSHIFT-2 01110)<br>= 10101 OR 11000<br>= 11101"
+  },
+  {
+    "id": 31,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(LCIRC-3 111100) OR (LCIRC-1 001010) OR (RSHIFT-1 101110)</code>",
+    "choices": [
+      "110111",
+      "010111",
+      "111111",
+      "011111"
+    ],
+    "answer": "110111",
+    "explanation": "= (LCIRC-3 111100) OR (LCIRC-1 001010) OR (RSHIFT-1 101110)<br>= 100111 OR (LCIRC-1 001010) OR (RSHIFT-1 101110)<br>= 100111 OR 010100 OR (RSHIFT-1 101110)<br>= 110111 OR (RSHIFT-1 101110)<br>= 110111 OR 010111<br>= 110111"
+  },
+  {
+    "id": 32,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RCIRC-3 010001) XOR (LSHIFT-1 011110)</code>",
+    "choices": [
+      "110110",
+      "111110",
+      "111010",
+      "111001"
+    ],
+    "answer": "110110",
+    "explanation": "= (RCIRC-3 010001) XOR (LSHIFT-1 011110)<br>= 001010 XOR (LSHIFT-1 011110)<br>= 001010 XOR 111100<br>= 110110"
+  },
+  {
+    "id": 33,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RCIRC-1 01011) OR (RCIRC-2 00101)</code>",
+    "choices": [
+      "11101",
+      "11100",
+      "11111",
+      "01101"
+    ],
+    "answer": "11101",
+    "explanation": "= (RCIRC-1 01011) OR (RCIRC-2 00101)<br>= 10101 OR (RCIRC-2 00101)<br>= 10101 OR 01001<br>= 11101"
+  },
+  {
+    "id": 34,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>((RSHIFT-2 110011) OR (LCIRC-1 001011)) AND (RSHIFT-1 111000)</code>",
+    "choices": [
+      "011100",
+      "011110",
+      "011000",
+      "010100"
+    ],
+    "answer": "011100",
+    "explanation": "= ((RSHIFT-2 110011) OR (LCIRC-1 001011)) AND (RSHIFT-1 111000)<br>= (001100 OR (LCIRC-1 001011)) AND (RSHIFT-1 111000)<br>= (001100 OR 010110) AND (RSHIFT-1 111000)<br>= 011110 AND (RSHIFT-1 111000)<br>= 011110 AND 011100<br>= 011100"
+  },
+  {
+    "id": 35,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RSHIFT-1 00111) XOR (LSHIFT-1 01100)</code>",
+    "choices": [
+      "11011",
+      "01011",
+      "11000",
+      "00011"
+    ],
+    "answer": "11011",
+    "explanation": "= (RSHIFT-1 00111) XOR (LSHIFT-1 01100)<br>= 00011 XOR (LSHIFT-1 01100)<br>= 00011 XOR 11000<br>= 11011"
+  },
+  {
+    "id": 36,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(LCIRC-2 10010) XOR (RCIRC-3 01011) XOR (LCIRC-3 00101)</code>",
+    "choices": [
+      "01110",
+      "01111",
+      "00110",
+      "01100"
+    ],
+    "answer": "01110",
+    "explanation": "= (LCIRC-2 10010) XOR (RCIRC-3 01011) XOR (LCIRC-3 00101)<br>= 01010 XOR (RCIRC-3 01011) XOR (LCIRC-3 00101)<br>= 01010 XOR 01101 XOR (LCIRC-3 00101)<br>= 00111 XOR (LCIRC-3 00101)<br>= 00111 XOR 01001<br>= 01110"
+  },
+  {
+    "id": 37,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>((RCIRC-3 01010) XOR (RSHIFT-1 11000)) AND (RSHIFT-2 10001)</code>",
+    "choices": [
+      "00100",
+      "00101",
+      "00000",
+      "00001"
+    ],
+    "answer": "00100",
+    "explanation": "= ((RCIRC-3 01010) XOR (RSHIFT-1 11000)) AND (RSHIFT-2 10001)<br>= (01001 XOR (RSHIFT-1 11000)) AND (RSHIFT-2 10001)<br>= (01001 XOR 01100) AND (RSHIFT-2 10001)<br>= 00101 AND (RSHIFT-2 10001)<br>= 00101 AND 00100<br>= 00100"
+  },
+  {
+    "id": 38,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RCIRC-2 01001) XOR (LSHIFT-3 00110)</code>",
+    "choices": [
+      "11010",
+      "10010",
+      "01010",
+      "11011"
+    ],
+    "answer": "11010",
+    "explanation": "= (RCIRC-2 01001) XOR (LSHIFT-3 00110)<br>= 01010 XOR (LSHIFT-3 00110)<br>= 01010 XOR 10000<br>= 11010"
+  },
+  {
+    "id": 39,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>((LCIRC-4 110011) XOR (RSHIFT-1 001011)) AND (RSHIFT-3 011000)</code>",
+    "choices": [
+      "000001",
+      "000000",
+      "000010",
+      "111011"
+    ],
+    "answer": "000001",
+    "explanation": "= ((LCIRC-4 110011) XOR (RSHIFT-1 001011)) AND (RSHIFT-3 011000)<br>= (111100 XOR (RSHIFT-1 001011)) AND (RSHIFT-3 011000)<br>= (111100 XOR 000101) AND (RSHIFT-3 011000)<br>= 111001 AND (RSHIFT-3 011000)<br>= 111001 AND 000011<br>= 000001"
+  },
+  {
+    "id": 40,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>(RSHIFT-4 101000) AND (RSHIFT-3 011110)</code>",
+    "choices": [
+      "000010",
+      "000011",
+      "000000",
+      "000001"
+    ],
+    "answer": "000010",
+    "explanation": "= (RSHIFT-4 101000) AND (RSHIFT-3 011110)<br>= 000010 AND (RSHIFT-3 011110)<br>= 000010 AND 000011<br>= 000010"
+  },
+  {
+    "id": 41,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>((RCIRC-3 011000) OR (RSHIFT-2 001100)) AND (LCIRC-1 110010)</code>",
+    "choices": [
+      "000001",
+      "000000",
+      "100001",
+      "000010"
+    ],
+    "answer": "000001",
+    "explanation": "= ((RCIRC-3 011000) OR (RSHIFT-2 001100)) AND (LCIRC-1 110010)<br>= (000011 OR (RSHIFT-2 001100)) AND (LCIRC-1 110010)<br>= (000011 OR 000011) AND (LCIRC-1 110010)<br>= 000011 AND (LCIRC-1 110010)<br>= 000011 AND 100101<br>= 000001"
+  },
+  {
+    "id": 42,
+    "skill": "Bit-String Flicking \u2014 shifts and circulates",
+    "prompt": "Evaluate:<br><code>((RCIRC-1 10010) XOR (LSHIFT-2 01101)) AND (RCIRC-3 10011)</code>",
+    "choices": [
+      "01100",
+      "01110",
+      "11100",
+      "00000"
+    ],
+    "answer": "01100",
+    "explanation": "= ((RCIRC-1 10010) XOR (LSHIFT-2 01101)) AND (RCIRC-3 10011)<br>= (01001 XOR (LSHIFT-2 01101)) AND (RCIRC-3 10011)<br>= (01001 XOR 10100) AND (RCIRC-3 10011)<br>= 11101 AND (RCIRC-3 10011)<br>= 11101 AND 01110<br>= 01100"
+  },
+  {
+    "id": 43,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>NOT (RSHIFT-3 (00011 OR 10101))</code>",
+    "choices": [
+      "11101",
+      "11111",
+      "11110",
+      "00111"
+    ],
+    "answer": "11101",
+    "explanation": "= NOT (RSHIFT-3 (00011 OR 10101))<br>= NOT (RSHIFT-3 10111)<br>= NOT 00010<br>= 11101"
+  },
+  {
+    "id": 44,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>NOT (RCIRC-1 (10110 AND 01100))</code>",
+    "choices": [
+      "11101",
+      "10111",
+      "01111",
+      "10000"
+    ],
+    "answer": "11101",
+    "explanation": "= NOT (RCIRC-1 (10110 AND 01100))<br>= NOT (RCIRC-1 00100)<br>= NOT 00010<br>= 11101"
+  },
+  {
+    "id": 45,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>NOT (LCIRC-4 (111000 AND 100111))</code>",
+    "choices": [
+      "110111",
+      "111111",
+      "111101",
+      "101111"
+    ],
+    "answer": "110111",
+    "explanation": "= NOT (LCIRC-4 (111000 AND 100111))<br>= NOT (LCIRC-4 100000)<br>= NOT 001000<br>= 110111"
+  },
+  {
+    "id": 46,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>NOT (LCIRC-3 (NOT 00101 XOR 01011))</code>",
+    "choices": [
+      "10011",
+      "10111",
+      "11001",
+      "00111"
+    ],
+    "answer": "10011",
+    "explanation": "= NOT (LCIRC-3 (NOT 00101 XOR 01011))<br>= NOT (LCIRC-3 (11010 XOR 01011))<br>= NOT (LCIRC-3 10001)<br>= NOT 01100<br>= 10011"
+  },
+  {
+    "id": 47,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>NOT (LSHIFT-1 (000101 OR 010110)) OR NOT 001010</code>",
+    "choices": [
+      "110101",
+      "110111",
+      "111101",
+      "100100"
+    ],
+    "answer": "110101",
+    "explanation": "= NOT (LSHIFT-1 (000101 OR 010110)) OR NOT 001010<br>= NOT (LSHIFT-1 010111) OR NOT 001010<br>= NOT 101110 OR NOT 001010<br>= 010001 OR NOT 001010<br>= 010001 OR 110101<br>= 110101"
+  },
+  {
+    "id": 48,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>(LSHIFT-2 (NOT 10110 XOR 01011)) OR 01001</code>",
+    "choices": [
+      "01001",
+      "00001",
+      "01000",
+      "11001"
+    ],
+    "answer": "01001",
+    "explanation": "= (LSHIFT-2 (NOT 10110 XOR 01011)) OR 01001<br>= (LSHIFT-2 (01001 XOR 01011)) OR 01001<br>= (LSHIFT-2 00010) OR 01001<br>= 01000 OR 01001<br>= 01001"
+  },
+  {
+    "id": 49,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>(RCIRC-1 (10011 AND 00111)) AND 10001</code>",
+    "choices": [
+      "10001",
+      "00001",
+      "00000",
+      "11001"
+    ],
+    "answer": "10001",
+    "explanation": "= (RCIRC-1 (10011 AND 00111)) AND 10001<br>= (RCIRC-1 00011) AND 10001<br>= 10001 AND 10001<br>= 10001"
+  },
+  {
+    "id": 50,
+    "skill": "Bit-String Flicking \u2014 nested operations",
+    "prompt": "Evaluate:<br><code>(RCIRC-1 (NOT 11000 AND 01011))</code>",
+    "choices": [
+      "10001",
+      "00001",
+      "10111",
+      "00100"
+    ],
+    "answer": "10001",
+    "explanation": "= (RCIRC-1 (NOT 11000 AND 01011))<br>= (RCIRC-1 (00111 AND 01011))<br>= (RCIRC-1 00011)<br>= 10001"
+  }
+]
