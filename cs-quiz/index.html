@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Quiz — ACSL Junior Practice</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273549; --text:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --good:#4ade80; --bad:#f87171; --border:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header h1{font-size:1.5rem;margin:8px 0 2px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:14px;margin-bottom:16px}
+  .controls label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted);flex:1 1 160px}
+  select,button{font:inherit}
+  select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .bar{height:8px;background:var(--panel);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar>div{height:100%;background:var(--accent);width:0;transition:width .25s}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+  .skill{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .prompt{font-size:1.2rem;line-height:1.55;margin-bottom:18px;overflow-wrap:anywhere}
+  .prompt sub,.choice sub,.explain sub{font-size:.68em}
+  .choices{display:grid;gap:10px}
+  .choice{text-align:left;background:var(--panel2);color:var(--text);border:1.5px solid var(--border);
+    border-radius:12px;padding:13px 15px;cursor:pointer;font-size:1.05rem}
+  .choice:hover:not(:disabled){border-color:var(--accent)}
+  .choice .key{display:inline-block;width:1.5em;color:var(--muted)}
+  .choice.selected{border-color:var(--accent)}
+  .choice.correct{border-color:var(--good);background:rgba(74,222,128,.14)}
+  .choice.wrong{border-color:var(--bad);background:rgba(248,113,113,.14)}
+  .choice:disabled{cursor:default;opacity:.92}
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 16px;line-height:1.55;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:rgba(74,222,128,.12);border:1px solid var(--good)}
+  .feedback.bad{background:rgba(248,113,113,.10);border:1px solid var(--bad)}
+  .feedback .verdict{font-weight:700;margin-bottom:6px}
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .primary{background:var(--accent);color:#082f49;border:0;border-radius:11px;padding:12px 22px;font-weight:700;cursor:pointer}
+  .primary:disabled{opacity:.45;cursor:default}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:12px 18px;cursor:pointer}
+  .summary h2{margin-top:0}
+  .missed{border-top:1px solid var(--border);padding:14px 0;line-height:1.55}
+  .missed .your{color:var(--bad)} .missed .right{color:var(--good)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:22px;line-height:1.5}
+  @media (max-width:520px){.prompt{font-size:1.08rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>CS Quiz</h1>
+    <p>ACSL Junior Division practice — questions in random order, with worked solutions.</p>
+  </header>
+
+  <div class="controls">
+    <label>Contest
+      <select id="contest">
+        <option value="1">Contest #1</option>
+        <option value="2" disabled>Contest #2 — coming soon</option>
+        <option value="3" disabled>Contest #3 — coming soon</option>
+        <option value="4" disabled>Contest #4 — coming soon</option>
+      </select>
+    </label>
+    <label>Topic
+      <select id="topic">
+        <option value="number-systems">Computer Number Systems (50)</option>
+        <option value="recursive-functions" disabled>Recursive Functions — coming soon</option>
+        <option value="branching" disabled>What Does This Program Do? Branching — coming soon</option>
+      </select>
+    </label>
+    <label>Questions this round
+      <select id="length">
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50" selected>50 (all)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="meta"><span id="progressText"></span><span id="scoreText"></span></div>
+  <div class="bar"><div id="barFill"></div></div>
+
+  <main class="card" id="card"></main>
+
+  <footer>
+    Practice questions modeled on past ACSL Junior Contest #1 papers. Subscripts show the base,
+    e.g. 2F<sub>16</sub> is hexadecimal. Keys 1–4 pick an answer, Enter checks / continues.
+  </footer>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "skill": "Binary \u2192 decimal", "prompt": "Convert 101101<sub>2</sub> to decimal.", "choices": ["45", "53", "29", "46"], "answer": "45", "explanation": "Use place values in base 2: 101101<sub>2</sub> = 1\u00d72<sup>5</sup> + 1\u00d72<sup>3</sup> + 1\u00d72<sup>2</sup> + 1\u00d72<sup>0</sup> = 1\u00d732 + 1\u00d78 + 1\u00d74 + 1\u00d71 = 45."}, {"id": 2, "skill": "Binary \u2192 decimal", "prompt": "Convert 1101011<sub>2</sub> to decimal.", "choices": ["107", "115", "91", "108"], "answer": "107", "explanation": "Use place values in base 2: 1101011<sub>2</sub> = 1\u00d72<sup>6</sup> + 1\u00d72<sup>5</sup> + 1\u00d72<sup>3</sup> + 1\u00d72<sup>1</sup> + 1\u00d72<sup>0</sup> = 1\u00d764 + 1\u00d732 + 1\u00d78 + 1\u00d72 + 1\u00d71 = 107."}, {"id": 3, "skill": "Binary \u2192 decimal", "prompt": "Convert 10101110<sub>2</sub> to decimal.", "choices": ["174", "182", "158", "175"], "answer": "174", "explanation": "Use place values in base 2: 10101110<sub>2</sub> = 1\u00d72<sup>7</sup> + 1\u00d72<sup>5</sup> + 1\u00d72<sup>3</sup> + 1\u00d72<sup>2</sup> + 1\u00d72<sup>1</sup> = 1\u00d7128 + 1\u00d732 + 1\u00d78 + 1\u00d74 + 1\u00d72 = 174."}, {"id": 4, "skill": "Binary \u2192 decimal", "prompt": "Convert 11100101<sub>2</sub> to decimal.", "choices": ["229", "237", "213", "230"], "answer": "229", "explanation": "Use place values in base 2: 11100101<sub>2</sub> = 1\u00d72<sup>7</sup> + 1\u00d72<sup>6</sup> + 1\u00d72<sup>5</sup> + 1\u00d72<sup>2</sup> + 1\u00d72<sup>0</sup> = 1\u00d7128 + 1\u00d764 + 1\u00d732 + 1\u00d74 + 1\u00d71 = 229."}, {"id": 5, "skill": "Binary \u2192 decimal", "prompt": "Convert 100111011<sub>2</sub> to decimal.", "choices": ["315", "323", "299", "316"], "answer": "315", "explanation": "Use place values in base 2: 100111011<sub>2</sub> = 1\u00d72<sup>8</sup> + 1\u00d72<sup>5</sup> + 1\u00d72<sup>4</sup> + 1\u00d72<sup>3</sup> + 1\u00d72<sup>1</sup> + 1\u00d72<sup>0</sup> = 1\u00d7256 + 1\u00d732 + 1\u00d716 + 1\u00d78 + 1\u00d72 + 1\u00d71 = 315."}, {"id": 6, "skill": "Decimal \u2192 binary", "prompt": "Convert 45<sub>10</sub> to binary.", "choices": ["101101<sub>2</sub>", "110101<sub>2</sub>", "100101<sub>2</sub>", "101110<sub>2</sub>"], "answer": "101101<sub>2</sub>", "explanation": "Divide repeatedly by 2 and read the remainders from last to first: 45 \u00f7 2 = 22 remainder 1; 22 \u00f7 2 = 11 remainder 0; 11 \u00f7 2 = 5 remainder 1; 5 \u00f7 2 = 2 remainder 1; 2 \u00f7 2 = 1 remainder 0; 1 \u00f7 2 = 0 remainder 1. So 45<sub>10</sub> = 101101<sub>2</sub>."}, {"id": 7, "skill": "Decimal \u2192 binary", "prompt": "Convert 86<sub>10</sub> to binary.", "choices": ["1010110<sub>2</sub>", "1100110<sub>2</sub>", "1011110<sub>2</sub>", "1001110<sub>2</sub>"], "answer": "1010110<sub>2</sub>", "explanation": "Divide repeatedly by 2 and read the remainders from last to first: 86 \u00f7 2 = 43 remainder 0; 43 \u00f7 2 = 21 remainder 1; 21 \u00f7 2 = 10 remainder 1; 10 \u00f7 2 = 5 remainder 0; 5 \u00f7 2 = 2 remainder 1; 2 \u00f7 2 = 1 remainder 0; 1 \u00f7 2 = 0 remainder 1. So 86<sub>10</sub> = 1010110<sub>2</sub>."}, {"id": 8, "skill": "Decimal \u2192 binary", "prompt": "Convert 173<sub>10</sub> to binary.", "choices": ["10101101<sub>2</sub>", "11001101<sub>2</sub>", "10110101<sub>2</sub>", "10100101<sub>2</sub>"], "answer": "10101101<sub>2</sub>", "explanation": "Divide repeatedly by 2 and read the remainders from last to first: 173 \u00f7 2 = 86 remainder 1; 86 \u00f7 2 = 43 remainder 0; 43 \u00f7 2 = 21 remainder 1; 21 \u00f7 2 = 10 remainder 1; 10 \u00f7 2 = 5 remainder 0; 5 \u00f7 2 = 2 remainder 1; 2 \u00f7 2 = 1 remainder 0; 1 \u00f7 2 = 0 remainder 1. So 173<sub>10</sub> = 10101101<sub>2</sub>."}, {"id": 9, "skill": "Decimal \u2192 binary", "prompt": "Convert 219<sub>10</sub> to binary.", "choices": ["11011011<sub>2</sub>", "10111011<sub>2</sub>", "11100011<sub>2</sub>", "11010011<sub>2</sub>"], "answer": "11011011<sub>2</sub>", "explanation": "Divide repeatedly by 2 and read the remainders from last to first: 219 \u00f7 2 = 109 remainder 1; 109 \u00f7 2 = 54 remainder 1; 54 \u00f7 2 = 27 remainder 0; 27 \u00f7 2 = 13 remainder 1; 13 \u00f7 2 = 6 remainder 1; 6 \u00f7 2 = 3 remainder 0; 3 \u00f7 2 = 1 remainder 1; 1 \u00f7 2 = 0 remainder 1. So 219<sub>10</sub> = 11011011<sub>2</sub>."}, {"id": 10, "skill": "Decimal \u2192 binary", "prompt": "Convert 342<sub>10</sub> to binary.", "choices": ["101010110<sub>2</sub>", "110010110<sub>2</sub>", "101011110<sub>2</sub>", "101001110<sub>2</sub>"], "answer": "101010110<sub>2</sub>", "explanation": "Divide repeatedly by 2 and read the remainders from last to first: 342 \u00f7 2 = 171 remainder 0; 171 \u00f7 2 = 85 remainder 1; 85 \u00f7 2 = 42 remainder 1; 42 \u00f7 2 = 21 remainder 0; 21 \u00f7 2 = 10 remainder 1; 10 \u00f7 2 = 5 remainder 0; 5 \u00f7 2 = 2 remainder 1; 2 \u00f7 2 = 1 remainder 0; 1 \u00f7 2 = 0 remainder 1. So 342<sub>10</sub> = 101010110<sub>2</sub>."}, {"id": 11, "skill": "Octal \u2192 decimal", "prompt": "Convert 247<sub>8</sub> to decimal.", "choices": ["167", "175", "103", "188"], "answer": "167", "explanation": "Use place values in base 8: 247<sub>8</sub> = 2\u00d78<sup>2</sup> + 4\u00d78<sup>1</sup> + 7\u00d78<sup>0</sup> = 2\u00d764 + 4\u00d78 + 7\u00d71 = 167."}, {"id": 12, "skill": "Octal \u2192 decimal", "prompt": "Convert 531<sub>8</sub> to decimal.", "choices": ["345", "353", "281", "331"], "answer": "345", "explanation": "Use place values in base 8: 531<sub>8</sub> = 5\u00d78<sup>2</sup> + 3\u00d78<sup>1</sup> + 1\u00d78<sup>0</sup> = 5\u00d764 + 3\u00d78 + 1\u00d71 = 345."}, {"id": 13, "skill": "Octal \u2192 decimal", "prompt": "Convert 764<sub>8</sub> to decimal.", "choices": ["500", "508", "436", "486"], "answer": "500", "explanation": "Use place values in base 8: 764<sub>8</sub> = 7\u00d78<sup>2</sup> + 6\u00d78<sup>1</sup> + 4\u00d78<sup>0</sup> = 7\u00d764 + 6\u00d78 + 4\u00d71 = 500."}, {"id": 14, "skill": "Decimal \u2192 octal", "prompt": "Convert 189<sub>10</sub> to octal.", "choices": ["275<sub>8</sub>", "257<sub>8</sub>", "305<sub>8</sub>", "175<sub>8</sub>"], "answer": "275<sub>8</sub>", "explanation": "Divide repeatedly by 8 and read the remainders from last to first: 189 \u00f7 8 = 23 remainder 5; 23 \u00f7 8 = 2 remainder 7; 2 \u00f7 8 = 0 remainder 2. So 189<sub>10</sub> = 275<sub>8</sub>."}, {"id": 15, "skill": "Decimal \u2192 octal", "prompt": "Convert 356<sub>10</sub> to octal.", "choices": ["544<sub>8</sub>", "554<sub>8</sub>", "444<sub>8</sub>", "545<sub>8</sub>"], "answer": "544<sub>8</sub>", "explanation": "Divide repeatedly by 8 and read the remainders from last to first: 356 \u00f7 8 = 44 remainder 4; 44 \u00f7 8 = 5 remainder 4; 5 \u00f7 8 = 0 remainder 5. So 356<sub>10</sub> = 544<sub>8</sub>."}, {"id": 16, "skill": "Decimal \u2192 octal", "prompt": "Convert 729<sub>10</sub> to octal.", "choices": ["1331<sub>8</sub>", "1313<sub>8</sub>", "1341<sub>8</sub>", "1231<sub>8</sub>"], "answer": "1331<sub>8</sub>", "explanation": "Divide repeatedly by 8 and read the remainders from last to first: 729 \u00f7 8 = 91 remainder 1; 91 \u00f7 8 = 11 remainder 3; 11 \u00f7 8 = 1 remainder 3; 1 \u00f7 8 = 0 remainder 1. So 729<sub>10</sub> = 1331<sub>8</sub>."}, {"id": 17, "skill": "Hexadecimal \u2192 decimal", "prompt": "Convert 2F<sub>16</sub> to decimal.", "choices": ["47", "31", "48", "63"], "answer": "47", "explanation": "Use place values in base 16: 2F<sub>16</sub> = 2\u00d716<sup>1</sup> + 15\u00d716<sup>0</sup> = 2\u00d716 + 15\u00d71 = 47."}, {"id": 18, "skill": "Hexadecimal \u2192 decimal", "prompt": "Convert 9C<sub>16</sub> to decimal.", "choices": ["156", "140", "157", "201"], "answer": "156", "explanation": "Use place values in base 16: 9C<sub>16</sub> = 9\u00d716<sup>1</sup> + 12\u00d716<sup>0</sup> = 9\u00d716 + 12\u00d71 = 156."}, {"id": 19, "skill": "Hexadecimal \u2192 decimal", "prompt": "Convert 1A7<sub>16</sub> to decimal.", "choices": ["423", "407", "424", "378"], "answer": "423", "explanation": "Use place values in base 16: 1A7<sub>16</sub> = 1\u00d716<sup>2</sup> + 10\u00d716<sup>1</sup> + 7\u00d716<sup>0</sup> = 1\u00d7256 + 10\u00d716 + 7\u00d71 = 423."}, {"id": 20, "skill": "Decimal \u2192 hexadecimal", "prompt": "Convert 188<sub>10</sub> to hexadecimal.", "choices": ["BC<sub>16</sub>", "CB<sub>16</sub>", "CC<sub>16</sub>", "BB<sub>16</sub>"], "answer": "BC<sub>16</sub>", "explanation": "Divide repeatedly by 16 and read the remainders from last to first: 188 \u00f7 16 = 11 remainder C; 11 \u00f7 16 = 0 remainder B. So 188<sub>10</sub> = BC<sub>16</sub>."}, {"id": 21, "skill": "Decimal \u2192 hexadecimal", "prompt": "Convert 745<sub>10</sub> to hexadecimal.", "choices": ["2E9<sub>16</sub>", "29E<sub>16</sub>", "2F9<sub>16</sub>", "2E8<sub>16</sub>"], "answer": "2E9<sub>16</sub>", "explanation": "Divide repeatedly by 16 and read the remainders from last to first: 745 \u00f7 16 = 46 remainder 9; 46 \u00f7 16 = 2 remainder E; 2 \u00f7 16 = 0 remainder 2. So 745<sub>10</sub> = 2E9<sub>16</sub>."}, {"id": 22, "skill": "Decimal \u2192 hexadecimal", "prompt": "Convert 2026<sub>10</sub> to hexadecimal.", "choices": ["7EA<sub>16</sub>", "7AE<sub>16</sub>", "7FA<sub>16</sub>", "7E9<sub>16</sub>"], "answer": "7EA<sub>16</sub>", "explanation": "Divide repeatedly by 16 and read the remainders from last to first: 2026 \u00f7 16 = 126 remainder A; 126 \u00f7 16 = 7 remainder E; 7 \u00f7 16 = 0 remainder 7. So 2026<sub>10</sub> = 7EA<sub>16</sub>."}, {"id": 23, "skill": "Hexadecimal \u2192 octal", "prompt": "Convert 3F8A<sub>16</sub> to octal.", "choices": ["37612<sub>8</sub>", "36712<sub>8</sub>", "37712<sub>8</sub>", "37602<sub>8</sub>"], "answer": "37612<sub>8</sub>", "explanation": "Convert each base-16 digit to 4 bits: 3F8A<sub>16</sub> = 11111110001010<sub>2</sub>. Regroup the bits in 3s from the right: 011 111 110 001 010. Each group is one base-8 digit, giving 37612<sub>8</sub>."}, {"id": 24, "skill": "Hexadecimal \u2192 octal", "prompt": "Convert A7C4<sub>16</sub> to octal.", "choices": ["123704<sub>8</sub>", "132704<sub>8</sub>", "124004<sub>8</sub>", "123674<sub>8</sub>"], "answer": "123704<sub>8</sub>", "explanation": "Convert each base-16 digit to 4 bits: A7C4<sub>16</sub> = 1010011111000100<sub>2</sub>. Regroup the bits in 3s from the right: 001 010 011 111 000 100. Each group is one base-8 digit, giving 123704<sub>8</sub>."}, {"id": 25, "skill": "Hexadecimal \u2192 octal", "prompt": "Convert 19E6<sub>16</sub> to octal.", "choices": ["14746<sub>8</sub>", "17446<sub>8</sub>", "15046<sub>8</sub>", "14736<sub>8</sub>"], "answer": "14746<sub>8</sub>", "explanation": "Convert each base-16 digit to 4 bits: 19E6<sub>16</sub> = 1100111100110<sub>2</sub>. Regroup the bits in 3s from the right: 001 100 111 100 110. Each group is one base-8 digit, giving 14746<sub>8</sub>."}, {"id": 26, "skill": "Hexadecimal \u2192 octal", "prompt": "Convert D35B<sub>16</sub> to octal.", "choices": ["151533<sub>8</sub>", "115533<sub>8</sub>", "151633<sub>8</sub>", "151523<sub>8</sub>"], "answer": "151533<sub>8</sub>", "explanation": "Convert each base-16 digit to 4 bits: D35B<sub>16</sub> = 1101001101011011<sub>2</sub>. Regroup the bits in 3s from the right: 001 101 001 101 011 011. Each group is one base-8 digit, giving 151533<sub>8</sub>."}, {"id": 27, "skill": "Hexadecimal \u2192 octal", "prompt": "Convert 6C29<sub>16</sub> to octal.", "choices": ["66051<sub>8</sub>", "60651<sub>8</sub>", "66151<sub>8</sub>", "66041<sub>8</sub>"], "answer": "66051<sub>8</sub>", "explanation": "Convert each base-16 digit to 4 bits: 6C29<sub>16</sub> = 110110000101001<sub>2</sub>. Regroup the bits in 3s from the right: 110 110 000 101 001. Each group is one base-8 digit, giving 66051<sub>8</sub>."}, {"id": 28, "skill": "Octal \u2192 hexadecimal", "prompt": "Convert 2471<sub>8</sub> to hexadecimal.", "choices": ["539<sub>16</sub>", "593<sub>16</sub>", "549<sub>16</sub>", "439<sub>16</sub>"], "answer": "539<sub>16</sub>", "explanation": "Convert each base-8 digit to 3 bits: 2471<sub>8</sub> = 10100111001<sub>2</sub>. Regroup the bits in 4s from the right: 0101 0011 1001. Each group is one base-16 digit, giving 539<sub>16</sub>."}, {"id": 29, "skill": "Octal \u2192 hexadecimal", "prompt": "Convert 5364<sub>8</sub> to hexadecimal.", "choices": ["AF4<sub>16</sub>", "A4F<sub>16</sub>", "B04<sub>16</sub>", "9F4<sub>16</sub>"], "answer": "AF4<sub>16</sub>", "explanation": "Convert each base-8 digit to 3 bits: 5364<sub>8</sub> = 101011110100<sub>2</sub>. Regroup the bits in 4s from the right: 1010 1111 0100. Each group is one base-16 digit, giving AF4<sub>16</sub>."}, {"id": 30, "skill": "Octal \u2192 hexadecimal", "prompt": "Convert 7015<sub>8</sub> to hexadecimal.", "choices": ["E0D<sub>16</sub>", "ED0<sub>16</sub>", "E1D<sub>16</sub>", "D0D<sub>16</sub>"], "answer": "E0D<sub>16</sub>", "explanation": "Convert each base-8 digit to 3 bits: 7015<sub>8</sub> = 111000001101<sub>2</sub>. Regroup the bits in 4s from the right: 1110 0000 1101. Each group is one base-16 digit, giving E0D<sub>16</sub>."}, {"id": 31, "skill": "Octal \u2192 hexadecimal", "prompt": "Convert 6253<sub>8</sub> to hexadecimal.", "choices": ["CAB<sub>16</sub>", "CBA<sub>16</sub>", "CBB<sub>16</sub>", "BAB<sub>16</sub>"], "answer": "CAB<sub>16</sub>", "explanation": "Convert each base-8 digit to 3 bits: 6253<sub>8</sub> = 110010101011<sub>2</sub>. Regroup the bits in 4s from the right: 1100 1010 1011. Each group is one base-16 digit, giving CAB<sub>16</sub>."}, {"id": 32, "skill": "Binary \u2192 hexadecimal", "prompt": "Convert 1011110010<sub>2</sub> to hexadecimal.", "choices": ["2F2<sub>16</sub>", "22F<sub>16</sub>", "302<sub>16</sub>", "2F1<sub>16</sub>"], "answer": "2F2<sub>16</sub>", "explanation": "Group the bits in 4s from the right: 0010 1111 0010. Each group is one base-16 digit: 0010<sub>2</sub> = 2, 1111<sub>2</sub> = F, 0010<sub>2</sub> = 2. So 1011110010<sub>2</sub> = 2F2<sub>16</sub>."}, {"id": 33, "skill": "Binary \u2192 hexadecimal", "prompt": "Convert 110101101111<sub>2</sub> to hexadecimal.", "choices": ["D6F<sub>16</sub>", "DF6<sub>16</sub>", "D7F<sub>16</sub>", "D6E<sub>16</sub>"], "answer": "D6F<sub>16</sub>", "explanation": "Group the bits in 4s from the right: 1101 0110 1111. Each group is one base-16 digit: 1101<sub>2</sub> = D, 0110<sub>2</sub> = 6, 1111<sub>2</sub> = F. So 110101101111<sub>2</sub> = D6F<sub>16</sub>."}, {"id": 34, "skill": "Binary \u2192 octal", "prompt": "Convert 101110101<sub>2</sub> to octal.", "choices": ["565<sub>8</sub>", "556<sub>8</sub>", "575<sub>8</sub>", "564<sub>8</sub>"], "answer": "565<sub>8</sub>", "explanation": "Group the bits in 3s from the right: 101 110 101. Each group is one base-8 digit: 101<sub>2</sub> = 5, 110<sub>2</sub> = 6, 101<sub>2</sub> = 5. So 101110101<sub>2</sub> = 565<sub>8</sub>."}, {"id": 35, "skill": "Binary \u2192 octal", "prompt": "Convert 1100101110<sub>2</sub> to octal.", "choices": ["1456<sub>8</sub>", "1546<sub>8</sub>", "1466<sub>8</sub>", "1455<sub>8</sub>"], "answer": "1456<sub>8</sub>", "explanation": "Group the bits in 3s from the right: 001 100 101 110. Each group is one base-8 digit: 001<sub>2</sub> = 1, 100<sub>2</sub> = 4, 101<sub>2</sub> = 5, 110<sub>2</sub> = 6. So 1100101110<sub>2</sub> = 1456<sub>8</sub>."}, {"id": 36, "skill": "Binary \u2192 octal", "prompt": "Convert 1110001011<sub>2</sub> to octal.", "choices": ["1613<sub>8</sub>", "1163<sub>8</sub>", "1623<sub>8</sub>", "1612<sub>8</sub>"], "answer": "1613<sub>8</sub>", "explanation": "Group the bits in 3s from the right: 001 110 001 011. Each group is one base-8 digit: 001<sub>2</sub> = 1, 110<sub>2</sub> = 6, 001<sub>2</sub> = 1, 011<sub>2</sub> = 3. So 1110001011<sub>2</sub> = 1613<sub>8</sub>."}, {"id": 37, "skill": "Comparing mixed bases", "prompt": "Which of these numbers is the largest?<br>77<sub>8</sub>&nbsp;&nbsp;111101<sub>2</sub>&nbsp;&nbsp;44<sub>16</sub>&nbsp;&nbsp;102<sub>8</sub>", "choices": ["77<sub>8</sub>", "111101<sub>2</sub>", "44<sub>16</sub>", "102<sub>8</sub>"], "answer": "44<sub>16</sub>", "explanation": "Convert each to decimal: 77<sub>8</sub> = 63<sub>10</sub>; 111101<sub>2</sub> = 61<sub>10</sub>; 44<sub>16</sub> = 68<sub>10</sub>; 102<sub>8</sub> = 66<sub>10</sub>. The largest is 44<sub>16</sub>."}, {"id": 38, "skill": "Comparing mixed bases", "prompt": "Which of these numbers is the largest?<br>35<sub>16</sub>&nbsp;&nbsp;64<sub>8</sub>&nbsp;&nbsp;110111<sub>2</sub>&nbsp;&nbsp;57<sub>10</sub>", "choices": ["35<sub>16</sub>", "64<sub>8</sub>", "110111<sub>2</sub>", "57<sub>10</sub>"], "answer": "57<sub>10</sub>", "explanation": "Convert each to decimal: 35<sub>16</sub> = 53<sub>10</sub>; 64<sub>8</sub> = 52<sub>10</sub>; 110111<sub>2</sub> = 55<sub>10</sub>; 57<sub>10</sub> = 57<sub>10</sub>. The largest is 57<sub>10</sub>."}, {"id": 39, "skill": "Comparing mixed bases", "prompt": "Which of these numbers is the smallest?<br>2A<sub>16</sub>&nbsp;&nbsp;51<sub>8</sub>&nbsp;&nbsp;101011<sub>2</sub>&nbsp;&nbsp;44<sub>10</sub>", "choices": ["2A<sub>16</sub>", "51<sub>8</sub>", "101011<sub>2</sub>", "44<sub>10</sub>"], "answer": "51<sub>8</sub>", "explanation": "Convert each to decimal: 2A<sub>16</sub> = 42<sub>10</sub>; 51<sub>8</sub> = 41<sub>10</sub>; 101011<sub>2</sub> = 43<sub>10</sub>; 44<sub>10</sub> = 44<sub>10</sub>. The smallest is 51<sub>8</sub>."}, {"id": 40, "skill": "Comparing mixed bases", "prompt": "Which hexadecimal number has the most 1's in its binary representation?<br>2C4<sub>16</sub>&nbsp;&nbsp;A6<sub>16</sub>&nbsp;&nbsp;7D<sub>16</sub>&nbsp;&nbsp;AB<sub>16</sub>", "choices": ["2C4<sub>16</sub>", "A6<sub>16</sub>", "7D<sub>16</sub>", "AB<sub>16</sub>"], "answer": "7D<sub>16</sub>", "explanation": "2C4<sub>16</sub> = 1011000100<sub>2</sub> has 4 ones; A6<sub>16</sub> = 10100110<sub>2</sub> has 4 ones; 7D<sub>16</sub> = 1111101<sub>2</sub> has 6 ones; AB<sub>16</sub> = 10101011<sub>2</sub> has 5 ones. So 7D<sub>16</sub> has the most."}, {"id": 41, "skill": "Comparing mixed bases", "prompt": "Arrange these numbers from smallest to largest and write their letters in that order.<br>A) 52<sub>16</sub>&nbsp;&nbsp;B) 124<sub>8</sub>&nbsp;&nbsp;C) 85<sub>10</sub>&nbsp;&nbsp;D) 1010001<sub>2</sub>", "choices": ["DABC", "ADBC", "DBAC", "DACB"], "answer": "DABC", "explanation": "Convert each to decimal: A = 82<sub>10</sub>; B = 84<sub>10</sub>; C = 85<sub>10</sub>; D = 81<sub>10</sub>. In increasing order that is DABC."}, {"id": 42, "skill": "Mixed-base arithmetic", "prompt": "Evaluate and express the answer in hexadecimal:<br>3A<sub>16</sub> + 145<sub>8</sub> + 1011<sub>2</sub> \u2212 9<sub>16</sub> \u2212 27<sub>8</sub> \u2212 101<sub>2</sub>", "choices": ["85<sub>16</sub>", "58<sub>16</sub>", "95<sub>16</sub>", "84<sub>16</sub>"], "answer": "85<sub>16</sub>", "explanation": "Convert each term to decimal: 3A<sub>16</sub> = 58<sub>10</sub>; 145<sub>8</sub> = 101<sub>10</sub>; 1011<sub>2</sub> = 11<sub>10</sub>; 9<sub>16</sub> = 9<sub>10</sub>; 27<sub>8</sub> = 23<sub>10</sub>; 101<sub>2</sub> = 5<sub>10</sub>. Then 58 + 101 + 11 \u2212 9 \u2212 23 \u2212 5 = 133<sub>10</sub> = 85<sub>16</sub>."}, {"id": 43, "skill": "Mixed-base arithmetic", "prompt": "Add these hexadecimal numbers and express the sum in hexadecimal:<br>1023E<sub>16</sub> + 2C9B<sub>16</sub> + 8B5<sub>16</sub> + D4<sub>16</sub> + F<sub>16</sub>", "choices": ["13871<sub>16</sub>", "18371<sub>16</sub>", "13881<sub>16</sub>", "13870<sub>16</sub>"], "answer": "13871<sub>16</sub>", "explanation": "Convert each term to decimal: 1023E<sub>16</sub> = 66110<sub>10</sub>; 2C9B<sub>16</sub> = 11419<sub>10</sub>; 8B5<sub>16</sub> = 2229<sub>10</sub>; D4<sub>16</sub> = 212<sub>10</sub>; F<sub>16</sub> = 15<sub>10</sub>. Then 66110 + 11419 + 2229 + 212 + 15 = 79985<sub>10</sub> = 13871<sub>16</sub>."}, {"id": 44, "skill": "Mixed-base arithmetic", "prompt": "Evaluate and express the answer in decimal:<br>11010110<sub>2</sub> \u2212 101011<sub>2</sub>", "choices": ["171", "117", "181", "170"], "answer": "171", "explanation": "Convert each term to decimal: 11010110<sub>2</sub> = 214<sub>10</sub>; 101011<sub>2</sub> = 43<sub>10</sub>. Then 214 \u2212 43 = 171<sub>10</sub>."}, {"id": 45, "skill": "Mixed-base arithmetic", "prompt": "Evaluate and express the answer in octal:<br>527<sub>8</sub> + 1F<sub>16</sub> \u2212 101101<sub>2</sub>", "choices": ["511<sub>8</sub>", "521<sub>8</sub>", "510<sub>8</sub>", "512<sub>8</sub>"], "answer": "511<sub>8</sub>", "explanation": "Convert each term to decimal: 527<sub>8</sub> = 343<sub>10</sub>; 1F<sub>16</sub> = 31<sub>10</sub>; 101101<sub>2</sub> = 45<sub>10</sub>. Then 343 + 31 \u2212 45 = 329<sub>10</sub> = 511<sub>8</sub>."}, {"id": 46, "skill": "Mixed-base arithmetic", "prompt": "Evaluate and express the answer in binary:<br>B4<sub>16</sub> \u2212 136<sub>8</sub> + 1101<sub>2</sub>", "choices": ["1100011<sub>2</sub>", "1010011<sub>2</sub>", "1100101<sub>2</sub>", "1100010<sub>2</sub>"], "answer": "1100011<sub>2</sub>", "explanation": "Convert each term to decimal: B4<sub>16</sub> = 180<sub>10</sub>; 136<sub>8</sub> = 94<sub>10</sub>; 1101<sub>2</sub> = 13<sub>10</sub>. Then 180 \u2212 94 + 13 = 99<sub>10</sub> = 1100011<sub>2</sub>."}, {"id": 47, "skill": "Mixed-base arithmetic", "prompt": "Evaluate and express the answer in decimal:<br>745<sub>8</sub> \u2212 A9<sub>16</sub> \u2212 110010<sub>2</sub>", "choices": ["266", "276", "265", "267"], "answer": "266", "explanation": "Convert each term to decimal: 745<sub>8</sub> = 485<sub>10</sub>; A9<sub>16</sub> = 169<sub>10</sub>; 110010<sub>2</sub> = 50<sub>10</sub>. Then 485 \u2212 169 \u2212 50 = 266<sub>10</sub>."}, {"id": 48, "skill": "Solve for X", "prompt": "Solve for X<sub>16</sub>:<br>100110<sub>2</sub> + X<sub>16</sub> = 1101011010<sub>2</sub>", "choices": ["334<sub>16</sub>", "343<sub>16</sub>", "344<sub>16</sub>", "333<sub>16</sub>"], "answer": "334<sub>16</sub>", "explanation": "Convert to decimal: 100110<sub>2</sub> = 38<sub>10</sub> and 1101011010<sub>2</sub> = 858<sub>10</sub>. So X = 858 \u2212 38 = 820<sub>10</sub> = 334<sub>16</sub>."}, {"id": 49, "skill": "Solve for X", "prompt": "Solve for X<sub>8</sub>:<br>X<sub>8</sub> + 3C<sub>16</sub> = 101101011<sub>2</sub>", "choices": ["457<sub>8</sub>", "475<sub>8</sub>", "467<sub>8</sub>", "456<sub>8</sub>"], "answer": "457<sub>8</sub>", "explanation": "Convert to decimal: 3C<sub>16</sub> = 60<sub>10</sub> and 101101011<sub>2</sub> = 363<sub>10</sub>. So X = 363 \u2212 60 = 303<sub>10</sub> = 457<sub>8</sub>."}, {"id": 50, "skill": "Solve for X", "prompt": "Solve for X<sub>2</sub>:<br>274<sub>8</sub> + X<sub>2</sub> = 1F3<sub>16</sub>", "choices": ["100110111<sub>2</sub>", "101010111<sub>2</sub>", "100111001<sub>2</sub>", "100110110<sub>2</sub>"], "answer": "100110111<sub>2</sub>", "explanation": "Convert to decimal: 274<sub>8</sub> = 188<sub>10</sub> and 1F3<sub>16</sub> = 499<sub>10</sub>. So X = 499 \u2212 188 = 311<sub>10</sub> = 100110111<sub>2</sub>."}];
+
+const card = document.getElementById('card');
+const progressText = document.getElementById('progressText');
+const scoreText = document.getElementById('scoreText');
+const barFill = document.getElementById('barFill');
+const lengthSel = document.getElementById('length');
+
+let deck = [], idx = 0, picked = null, checked = false;
+let score = 0, answered = 0, missed = [];
+
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function start(){
+  const n = Math.min(parseInt(lengthSel.value,10), QUESTIONS.length);
+  deck = shuffle(QUESTIONS).slice(0,n).map(q => ({...q, shuffledChoices: shuffle(q.choices)}));
+  idx = 0; score = 0; answered = 0; missed = [];
+  render();
+}
+
+function render(){
+  picked = null; checked = false;
+  const q = deck[idx];
+  progressText.textContent = `Question ${idx+1} of ${deck.length}`;
+  scoreText.textContent = answered ? `Score ${score}/${answered}` : '';
+  barFill.style.width = `${(idx/deck.length)*100}%`;
+  card.innerHTML = `
+    <div class="skill">${q.skill}</div>
+    <div class="prompt">${q.prompt}</div>
+    <div class="choices">
+      ${q.shuffledChoices.map((c,i)=>`
+        <button class="choice" data-i="${i}"><span class="key">${i+1}.</span>${c}</button>`).join('')}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <button class="primary" id="checkBtn" disabled>Check answer</button>
+      <button class="ghost" id="restartBtn">Restart &amp; reshuffle</button>
+    </div>`;
+  card.querySelectorAll('.choice').forEach(btn=>{
+    btn.addEventListener('click',()=>pick(parseInt(btn.dataset.i,10)));
+  });
+  document.getElementById('checkBtn').addEventListener('click',check);
+  document.getElementById('restartBtn').addEventListener('click',start);
+}
+
+function pick(i){
+  if(checked) return;
+  picked = i;
+  card.querySelectorAll('.choice').forEach((b,j)=>b.classList.toggle('selected', j===i));
+  document.getElementById('checkBtn').disabled = false;
+}
+
+function check(){
+  if(picked === null || checked) return;
+  checked = true;
+  const q = deck[idx];
+  const chosen = q.shuffledChoices[picked];
+  const right = chosen === q.answer;
+  answered++;
+  if(right) score++; else missed.push({q, chosen});
+  card.querySelectorAll('.choice').forEach((b,j)=>{
+    b.disabled = true;
+    if(q.shuffledChoices[j] === q.answer) b.classList.add('correct');
+    else if(j === picked) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show ' + (right ? 'good' : 'bad');
+  fb.innerHTML = `<div class="verdict">${right ? 'Correct.' : 'Not quite — the answer is ' + q.answer + '.'}</div>
+                  <div class="explain">${q.explanation}</div>`;
+  scoreText.textContent = `Score ${score}/${answered}`;
+  const btn = document.getElementById('checkBtn');
+  btn.textContent = idx === deck.length-1 ? 'See results' : 'Next question';
+  btn.disabled = false;
+  btn.onclick = next;
+  btn.focus();
+}
+
+function next(){
+  idx++;
+  if(idx >= deck.length) return summary();
+  render();
+}
+
+function summary(){
+  progressText.textContent = 'Done';
+  barFill.style.width = '100%';
+  scoreText.textContent = `Score ${score}/${deck.length}`;
+  const pct = Math.round(100*score/deck.length);
+  card.innerHTML = `
+    <div class="summary">
+      <h2>${score} / ${deck.length} (${pct}%)</h2>
+      <p>${missed.length === 0 ? 'Perfect round — nothing missed.' :
+          'Review the ones you missed below, then reshuffle and go again.'}</p>
+      ${missed.map(({q,chosen})=>`
+        <div class="missed">
+          <div class="skill">${q.skill}</div>
+          <div>${q.prompt}</div>
+          <div>Your answer: <span class="your">${chosen}</span> ·
+               Correct: <span class="right">${q.answer}</span></div>
+          <div class="explain">${q.explanation}</div>
+        </div>`).join('')}
+      <div class="actions">
+        <button class="primary" id="againBtn">New round (reshuffled)</button>
+        ${missed.length ? '<button class="ghost" id="retryBtn">Retry missed only</button>' : ''}
+      </div>
+    </div>`;
+  document.getElementById('againBtn').addEventListener('click',start);
+  const retry = document.getElementById('retryBtn');
+  if(retry) retry.addEventListener('click',()=>{
+    deck = shuffle(missed.map(m=>m.q)).map(q=>({...q, shuffledChoices: shuffle(q.choices)}));
+    idx = 0; score = 0; answered = 0; missed = [];
+    render();
+  });
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key >= '1' && e.key <= '4' && !checked) pick(parseInt(e.key,10)-1);
+  else if(e.key === 'Enter'){
+    const btn = document.getElementById('checkBtn');
+    if(btn && !btn.disabled) btn.click();
+  }
+});
+lengthSel.addEventListener('change',start);
+start();
+</script>
+</body>
+</html>

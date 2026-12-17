@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Quiz — ACSL Junior Practice</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#273549; --text:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --good:#4ade80; --bad:#f87171; --border:#334155;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header h1{font-size:1.5rem;margin:8px 0 2px}
+  header p{color:var(--muted);margin:0 0 18px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;background:var(--panel);border:1px solid var(--border);
+    border-radius:14px;padding:14px;margin-bottom:16px}
+  .controls label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted);flex:1 1 160px}
+  select,button{font:inherit}
+  select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .bar{height:8px;background:var(--panel);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar>div{height:100%;background:var(--accent);width:0;transition:width .25s}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+  .skill{color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .prompt{font-size:1.2rem;line-height:1.55;margin-bottom:18px;overflow-wrap:anywhere}
+  .prompt sub,.choice sub,.explain sub{font-size:.68em}
+  .choices{display:grid;gap:10px}
+  .choice{text-align:left;background:var(--panel2);color:var(--text);border:1.5px solid var(--border);
+    border-radius:12px;padding:13px 15px;cursor:pointer;font-size:1.05rem}
+  .choice:hover:not(:disabled){border-color:var(--accent)}
+  .choice .key{display:inline-block;width:1.5em;color:var(--muted)}
+  .choice.selected{border-color:var(--accent)}
+  .choice.correct{border-color:var(--good);background:rgba(74,222,128,.14)}
+  .choice.wrong{border-color:var(--bad);background:rgba(248,113,113,.14)}
+  .choice:disabled{cursor:default;opacity:.92}
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 16px;line-height:1.55;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:rgba(74,222,128,.12);border:1px solid var(--good)}
+  .feedback.bad{background:rgba(248,113,113,.10);border:1px solid var(--bad)}
+  .feedback .verdict{font-weight:700;margin-bottom:6px}
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .primary{background:var(--accent);color:#082f49;border:0;border-radius:11px;padding:12px 22px;font-weight:700;cursor:pointer}
+  .primary:disabled{opacity:.45;cursor:default}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:12px 18px;cursor:pointer}
+  .summary h2{margin-top:0}
+  .missed{border-top:1px solid var(--border);padding:14px 0;line-height:1.55}
+  .missed .your{color:var(--bad)} .missed .right{color:var(--good)}
+  footer{color:var(--muted);font-size:.85rem;margin-top:22px;line-height:1.5}
+  @media (max-width:520px){.prompt{font-size:1.08rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>CS Quiz</h1>
+    <p>ACSL Junior Division practice — questions in random order, with worked solutions.</p>
+  </header>
+
+  <div class="controls">
+    <label>Contest
+      <select id="contest">
+        <option value="1">Contest #1</option>
+        <option value="2" disabled>Contest #2 — coming soon</option>
+        <option value="3" disabled>Contest #3 — coming soon</option>
+        <option value="4" disabled>Contest #4 — coming soon</option>
+      </select>
+    </label>
+    <label>Topic
+      <select id="topic">
+        <option value="number-systems">Computer Number Systems (50)</option>
+        <option value="recursive-functions" disabled>Recursive Functions — coming soon</option>
+        <option value="branching" disabled>What Does This Program Do? Branching — coming soon</option>
+      </select>
+    </label>
+    <label>Questions this round
+      <select id="length">
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50" selected>50 (all)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="meta"><span id="progressText"></span><span id="scoreText"></span></div>
+  <div class="bar"><div id="barFill"></div></div>
+
+  <main class="card" id="card"></main>
+
+  <footer>
+    Practice questions modeled on past ACSL Junior Contest #1 papers. Subscripts show the base,
+    e.g. 2F<sub>16</sub> is hexadecimal. Keys 1–4 pick an answer, Enter checks / continues.
+  </footer>
+</div>
+
+<script>
+const QUESTIONS = __QUESTIONS_JSON__;
+
+const card = document.getElementById('card');
+const progressText = document.getElementById('progressText');
+const scoreText = document.getElementById('scoreText');
+const barFill = document.getElementById('barFill');
+const lengthSel = document.getElementById('length');
+
+let deck = [], idx = 0, picked = null, checked = false;
+let score = 0, answered = 0, missed = [];
+
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function start(){
+  const n = Math.min(parseInt(lengthSel.value,10), QUESTIONS.length);
+  deck = shuffle(QUESTIONS).slice(0,n).map(q => ({...q, shuffledChoices: shuffle(q.choices)}));
+  idx = 0; score = 0; answered = 0; missed = [];
+  render();
+}
+
+function render(){
+  picked = null; checked = false;
+  const q = deck[idx];
+  progressText.textContent = `Question ${idx+1} of ${deck.length}`;
+  scoreText.textContent = answered ? `Score ${score}/${answered}` : '';
+  barFill.style.width = `${(idx/deck.length)*100}%`;
+  card.innerHTML = `
+    <div class="skill">${q.skill}</div>
+    <div class="prompt">${q.prompt}</div>
+    <div class="choices">
+      ${q.shuffledChoices.map((c,i)=>`
+        <button class="choice" data-i="${i}"><span class="key">${i+1}.</span>${c}</button>`).join('')}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <button class="primary" id="checkBtn" disabled>Check answer</button>
+      <button class="ghost" id="restartBtn">Restart &amp; reshuffle</button>
+    </div>`;
+  card.querySelectorAll('.choice').forEach(btn=>{
+    btn.addEventListener('click',()=>pick(parseInt(btn.dataset.i,10)));
+  });
+  document.getElementById('checkBtn').addEventListener('click',check);
+  document.getElementById('restartBtn').addEventListener('click',start);
+}
+
+function pick(i){
+  if(checked) return;
+  picked = i;
+  card.querySelectorAll('.choice').forEach((b,j)=>b.classList.toggle('selected', j===i));
+  document.getElementById('checkBtn').disabled = false;
+}
+
+function check(){
+  if(picked === null || checked) return;
+  checked = true;
+  const q = deck[idx];
+  const chosen = q.shuffledChoices[picked];
+  const right = chosen === q.answer;
+  answered++;
+  if(right) score++; else missed.push({q, chosen});
+  card.querySelectorAll('.choice').forEach((b,j)=>{
+    b.disabled = true;
+    if(q.shuffledChoices[j] === q.answer) b.classList.add('correct');
+    else if(j === picked) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show ' + (right ? 'good' : 'bad');
+  fb.innerHTML = `<div class="verdict">${right ? 'Correct.' : 'Not quite — the answer is ' + q.answer + '.'}</div>
+                  <div class="explain">${q.explanation}</div>`;
+  scoreText.textContent = `Score ${score}/${answered}`;
+  const btn = document.getElementById('checkBtn');
+  btn.textContent = idx === deck.length-1 ? 'See results' : 'Next question';
+  btn.disabled = false;
+  btn.onclick = next;
+  btn.focus();
+}
+
+function next(){
+  idx++;
+  if(idx >= deck.length) return summary();
+  render();
+}
+
+function summary(){
+  progressText.textContent = 'Done';
+  barFill.style.width = '100%';
+  scoreText.textContent = `Score ${score}/${deck.length}`;
+  const pct = Math.round(100*score/deck.length);
+  card.innerHTML = `
+    <div class="summary">
+      <h2>${score} / ${deck.length} (${pct}%)</h2>
+      <p>${missed.length === 0 ? 'Perfect round — nothing missed.' :
+          'Review the ones you missed below, then reshuffle and go again.'}</p>
+      ${missed.map(({q,chosen})=>`
+        <div class="missed">
+          <div class="skill">${q.skill}</div>
+          <div>${q.prompt}</div>
+          <div>Your answer: <span class="your">${chosen}</span> ·
+               Correct: <span class="right">${q.answer}</span></div>
+          <div class="explain">${q.explanation}</div>
+        </div>`).join('')}
+      <div class="actions">
+        <button class="primary" id="againBtn">New round (reshuffled)</button>
+        ${missed.length ? '<button class="ghost" id="retryBtn">Retry missed only</button>' : ''}
+      </div>
+    </div>`;
+  document.getElementById('againBtn').addEventListener('click',start);
+  const retry = document.getElementById('retryBtn');
+  if(retry) retry.addEventListener('click',()=>{
+    deck = shuffle(missed.map(m=>m.q)).map(q=>({...q, shuffledChoices: shuffle(q.choices)}));
+    idx = 0; score = 0; answered = 0; missed = [];
+    render();
+  });
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key >= '1' && e.key <= '4' && !checked) pick(parseInt(e.key,10)-1);
+  else if(e.key === 'Enter'){
+    const btn = document.getElementById('checkBtn');
+    if(btn && !btn.disabled) btn.click();
+  }
+});
+lengthSel.addEventListener('change',start);
+start();
+</script>
+</body>
+</html>
