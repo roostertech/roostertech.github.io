@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pose Tester — Mac + TV Building Exploder</title>
+<style>
+  :root{
+    --bg:#070b18; --panel:#10182e; --panel2:#16213d; --text:#f4f7ff; --muted:#a9b6d3;
+    --accent:#ffb020; --accent2:#ff5a3c; --good:#39d98a; --bad:#ff5a6e; --line:#2a3a63;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:grid; grid-template-rows:auto 1fr; overflow:hidden;
+  }
+  header{
+    display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center;
+    padding:10px 12px; background:linear-gradient(180deg,#131e3a,#0d1529);
+    border-bottom:1px solid var(--line); z-index:5;
+  }
+  .brand{font-weight:800; letter-spacing:.02em; margin-right:4px; white-space:nowrap}
+  .brand span{color:var(--accent)}
+  label{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px}
+  select,button{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line);
+    border-radius:9px; padding:7px 9px; font-size:13px; cursor:pointer;
+  }
+  button:hover,select:hover{border-color:#43588c}
+  button.primary{background:linear-gradient(180deg,#ffc44d,#ff9d1c); color:#231300; border-color:#ffcf7a; font-weight:800}
+  button.danger{background:linear-gradient(180deg,#ff7a5c,#f0442e); color:white; border-color:#ff9a86; font-weight:800}
+  button[aria-pressed="true"]{background:#27406f; border-color:#5b7fc4}
+  .spacer{flex:1}
+  #stage{position:relative; min-height:0; background:#050812}
+  #stage:fullscreen{background:#050812}
+  canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .panel{
+    position:absolute; background:rgba(10,16,34,.78); border:1px solid rgba(90,120,190,.45);
+    border-radius:14px; padding:10px 12px; backdrop-filter:blur(8px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  #stats{left:12px; top:12px; width:270px; font-size:13px; line-height:1.45}
+  #stats h2{font-size:13px; margin:0 0 6px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  #stats .row{display:flex; justify-content:space-between; gap:12px}
+  #stats .k{color:var(--muted)} #stats .v{font-variant-numeric:tabular-nums; text-align:right}
+  #checks{display:grid; grid-template-columns:1fr 1fr; gap:2px 10px; margin-top:7px; font-size:12.5px}
+  .ok{color:var(--good)} .no{color:var(--bad)} .warn{color:var(--accent)}
+  #stats button{width:100%; margin-top:9px}
+  #prompt{
+    left:50%; bottom:16px; transform:translateX(-50%); max-width:min(860px,92%);
+    text-align:center; font-size:clamp(17px,2.4vw,28px); font-weight:750; padding:10px 18px;
+    pointer-events:none;
+  }
+  #score{
+    right:12px; top:12px; text-align:right; min-width:190px; display:none;
+  }
+  #score .big{font-size:34px; font-weight:900; line-height:1}
+  #score .sub{color:var(--muted); font-size:13px; margin-top:4px}
+  #startCard{
+    left:50%; top:50%; transform:translate(-50%,-50%); width:min(640px,92%);
+    padding:26px 28px; text-align:left;
+  }
+  #startCard h1{margin:0 0 8px; font-size:clamp(28px,4vw,44px); line-height:1.05}
+  #startCard h1 span{color:var(--accent)}
+  #startCard p{color:var(--muted); line-height:1.55; margin:8px 0}
+  #startCard ol{color:var(--muted); line-height:1.6; margin:10px 0 16px; padding-left:22px}
+  #startCard .actions{display:flex; gap:10px; flex-wrap:wrap}
+  #startCard button{font-size:16px; padding:11px 16px}
+  #status{margin-top:14px; font-size:14px; min-height:20px}
+  .hidden{display:none !important}
+  @media (max-width:760px){
+    #stats{width:225px; font-size:12px}
+    header{gap:6px} .brand{width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">💥 Pose Tester <span>Mac + TV</span></div>
+
+  <label>Camera
+    <select id="cameraSelect"><option value="">Default camera</option></select>
+  </label>
+  <label>Quality
+    <select id="qualitySelect">
+      <option value="720p60" selected>720p · prefer 60 fps</option>
+      <option value="1080p30">1080p · 30 fps</option>
+      <option value="480p60">480p · prefer 60 fps</option>
+    </select>
+  </label>
+  <label>Model
+    <select id="modelSelect">
+      <option value="lite" selected>Lite · fastest</option>
+      <option value="full">Full · more accurate</option>
+    </select>
+  </label>
+  <label>Players
+    <select id="playersSelect">
+      <option value="1" selected>1</option>
+      <option value="2">2</option>
+      <option value="4">4</option>
+    </select>
+  </label>
+  <label>Video
+    <select id="videoSelect">
+      <option value="dim" selected>Dim</option>
+      <option value="full">Full</option>
+      <option value="off">Skeleton only</option>
+    </select>
+  </label>
+
+  <button id="mirrorBtn" aria-pressed="true" title="M">Mirror</button>
+  <button id="smoothBtn" aria-pressed="true" title="Light smoothing; turn off to see raw jitter">Smooth</button>
+  <button id="modeBtn" aria-pressed="false" title="1 = tester, 2 = explode">Mode: Tester</button>
+  <div class="spacer"></div>
+  <button id="explodeBtn" class="danger hidden">▶ Start 60s explode</button>
+  <button id="fullscreenBtn" title="F">⛶ Fullscreen</button>
+</header>
+
+<main id="stage">
+  <canvas id="canvas"></canvas>
+  <video id="video" playsinline muted class="hidden"></video>
+
+  <section id="stats" class="panel hidden" aria-live="polite">
+    <h2>Tracking</h2>
+    <div class="row"><span class="k">Camera</span><span class="v" id="stCamera">—</span></div>
+    <div class="row"><span class="k">Render / inference</span><span class="v" id="stFps">—</span></div>
+    <div class="row"><span class="k">Inference time</span><span class="v" id="stInfer">—</span></div>
+    <div class="row"><span class="k">Model / delegate</span><span class="v" id="stModel">—</span></div>
+    <div class="row"><span class="k">People detected</span><span class="v" id="stPeople">0</span></div>
+    <div class="row"><span class="k">Body height in frame</span><span class="v" id="stHeight">—</span></div>
+    <div class="row"><span class="k">Pose found</span><span class="v" id="stFound">—</span></div>
+    <div class="row"><span class="k">Dropouts</span><span class="v" id="stDrop">0</span></div>
+    <div class="row"><span class="k">Fastest hand</span><span class="v" id="stHand">—</span></div>
+    <div id="checks">
+      <span id="ckHead">○ Head</span><span id="ckHands">○ Hands</span>
+      <span id="ckHips">○ Hips</span><span id="ckFeet">○ Feet</span>
+    </div>
+    <button id="copyBtn">Copy test report</button>
+  </section>
+
+  <section id="score" class="panel">
+    <div class="big" id="scoreBig">0</div>
+    <div class="sub" id="scoreSub">Hit TNT with hands, feet, or head</div>
+  </section>
+
+  <div id="prompt" class="panel hidden">Stand where your whole body is inside the frame.</div>
+
+  <section id="startCard" class="panel">
+    <h1>Can the camera<br>track your <span>whole body?</span></h1>
+    <p>A quick living-room test before building the real building-exploder: skeleton tracking, frame rate, dropouts, reach, and a 60-second TNT-punching mode.</p>
+    <ol>
+      <li>Connect the Mac to the TV with HDMI and turn on the TV’s Game Mode.</li>
+      <li>Put the Mac/camera centered under the TV, roughly waist-to-chest height.</li>
+      <li>Stand about 2–3 m back, with room to step sideways and raise both arms.</li>
+      <li>Click Start, allow camera access, then go fullscreen.</li>
+    </ol>
+    <div class="actions">
+      <button id="startBtn" class="primary">Start camera</button>
+      <button id="startFullscreenBtn">Start + fullscreen</button>
+    </div>
+    <div id="status">Video stays on this Mac. Only the pose model downloads from Google/jsDelivr.</div>
+  </section>
+</main>
+
+<script type="module">
+import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $ = id => document.getElementById(id);
+const stage = $("stage"), canvas = $("canvas"), ctx = canvas.getContext("2d"), video = $("video");
+const startCard = $("startCard"), statusEl = $("status"), promptEl = $("prompt"), statsEl = $("stats");
+
+const MODEL_URLS = {
+  lite: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+  full: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+};
+const CONNECTIONS = [
+  [0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],
+  [11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],
+  [12,14],[14,16],[16,18],[16,20],[16,22],[18,20],
+  [11,23],[12,24],[23,24],[23,25],[24,26],[25,27],[26,28],
+  [27,29],[28,30],[29,31],[30,32],[27,31],[28,32]
+];
+const KEY = {head:0, lShoulder:11, rShoulder:12, lWrist:15, rWrist:16, lHip:23, rHip:24, lAnkle:27, rAnkle:28, lFoot:31, rFoot:32};
+const EFFECTORS = [
+  {i:15,label:"L hand",color:"#39d98a"}, {i:16,label:"R hand",color:"#39d98a"},
+  {i:27,label:"L foot",color:"#4dc3ff"}, {i:28,label:"R foot",color:"#4dc3ff"},
+  {i:0,label:"Head",color:"#ffb020"}
+];
+const POSE_COLORS = ["#ffb020","#4dc3ff","#39d98a","#ff6ee7"];
+
+const state = {
+  running:false, starting:false, landmarker:null, delegate:"—", stream:null,
+  mirror:true, smooth:true, mode:"tester",
+  poses:[], rawPoses:[], smoothed:[], view:{x:0,y:0,w:0,h:0},
+  lastVideoTime:-1, lastTimestamp:0, lastFrameAt:performance.now(),
+  renderFps:0, inferenceTimes:[], inferenceStamps:[],
+  frames:0, detectedFrames:0, dropouts:0, wasDetected:false, sessionStart:0,
+  fastestHand:0, prevEffectors:new Map(), buildings:[], targets:[], particles:[], rings:[],
+  game:{active:false, endsAt:0, score:0, combo:0, lastHit:0, hits:0, spawned:0, nextSpawn:0}
+};
+
+function setStatus(msg, cls=""){ statusEl.textContent = msg; statusEl.className = cls; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+function now(){ return performance.now(); }
+
+function resize(){
+  const r = stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.max(2, Math.round(r.width * dpr));
+  canvas.height = Math.max(2, Math.round(r.height * dpr));
+  if (!state.buildings.length) makeBuildings();
+}
+new ResizeObserver(resize).observe(stage);
+window.addEventListener("resize", resize);
+resize();
+
+async function createLandmarker(){
+  const model = $("modelSelect").value;
+  const numPoses = Number($("playersSelect").value);
+  setStatus(`Loading ${model} pose model…`);
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
+  let lastError;
+  for (const delegate of ["GPU","CPU"]){
+    try{
+      const lm = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions:{ modelAssetPath: MODEL_URLS[model], delegate },
+        runningMode:"VIDEO",
+        numPoses,
+        minPoseDetectionConfidence:0.5,
+        minPosePresenceConfidence:0.5,
+        minTrackingConfidence:0.5
+      });
+      if (state.landmarker?.close) { try{ state.landmarker.close(); }catch{} }
+      state.landmarker = lm;
+      state.delegate = delegate;
+      state.smoothed = [];
+      return;
+    }catch(e){ lastError = e; console.warn(delegate, e); }
+  }
+  throw lastError || new Error("Could not create pose landmarker");
+}
+
+function qualityConstraints(){
+  const q = $("qualitySelect").value;
+  if (q === "1080p30") return {width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30, max:30}};
+  if (q === "480p60")  return {width:{ideal:854},  height:{ideal:480},  frameRate:{ideal:60}};
+  return {width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:60}};
+}
+
+async function startCamera(){
+  if (state.stream) state.stream.getTracks().forEach(t=>t.stop());
+  const deviceId = $("cameraSelect").value;
+  const videoConstraints = { ...qualityConstraints() };
+  if (deviceId) videoConstraints.deviceId = {exact:deviceId};
+  else videoConstraints.facingMode = "user";
+  state.stream = await navigator.mediaDevices.getUserMedia({video:videoConstraints, audio:false});
+  video.srcObject = state.stream;
+  await video.play();
+  state.lastVideoTime = -1;
+  await refreshCameraList();
+  updateCameraStat();
+}
+
+async function refreshCameraList(){
+  try{
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d=>d.kind==="videoinput");
+    const current = state.stream?.getVideoTracks?.()[0]?.getSettings?.().deviceId || $("cameraSelect").value;
+    $("cameraSelect").innerHTML = "";
+    cams.forEach((cam,i)=>{
+      const opt = document.createElement("option");
+      opt.value = cam.deviceId;
+      opt.textContent = cam.label || `Camera ${i+1}`;
+      if (cam.deviceId === current) opt.selected = true;
+      $("cameraSelect").appendChild(opt);
+    });
+    if (!cams.length) $("cameraSelect").innerHTML = '<option value="">Default camera</option>';
+  }catch(e){ console.warn(e); }
+}
+
+function updateCameraStat(){
+  const track = state.stream?.getVideoTracks?.()[0];
+  const s = track?.getSettings?.() || {};
+  const label = track?.label || "Camera";
+  $("stCamera").textContent = `${s.width||video.videoWidth||"—"}×${s.height||video.videoHeight||"—"} @ ${s.frameRate ? Math.round(s.frameRate) : "—"} fps`;
+  $("stCamera").title = label;
+}
+
+async function start(fullscreen=false){
+  if (state.starting) return;
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
+    setStatus("Camera access needs HTTPS or localhost. Open this page from GitHub Pages, or serve it locally — not as a plain file on some browsers.", "no");
+    return;
+  }
+  state.starting = true;
+  $("startBtn").disabled = true;
+  try{
+    if (!state.landmarker) await createLandmarker();
+    setStatus("Starting camera…");
+    await startCamera();
+    state.running = true;
+    state.sessionStart = now();
+    state.frames = 0; state.detectedFrames = 0; state.dropouts = 0; state.fastestHand = 0;
+    startCard.classList.add("hidden");
+    statsEl.classList.remove("hidden");
+    promptEl.classList.remove("hidden");
+    if (fullscreen) await goFullscreen().catch(()=>{});
+  }catch(e){
+    console.error(e);
+    const msg = e?.name === "NotAllowedError"
+      ? "Camera permission was denied. Allow it in the browser’s site settings, then try again."
+      : `Could not start: ${e?.message || e}`;
+    setStatus(msg, "no");
+    startCard.classList.remove("hidden");
+  }finally{
+    state.starting = false;
+    $("startBtn").disabled = false;
+  }
+}
+
+async function goFullscreen(){
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await stage.requestFullscreen();
+}
+
+function smoothPoses(raw){
+  if (!state.smooth) { state.smoothed = raw; return raw; }
+  const alpha = 0.62;
+  const out = raw.map((pose,pi)=>{
+    const prev = state.smoothed[pi];
+    if (!prev || prev.length !== pose.length) return pose.map(p=>({...p}));
+    return pose.map((p,i)=>({
+      ...p,
+      x: prev[i].x + (p.x-prev[i].x)*alpha,
+      y: prev[i].y + (p.y-prev[i].y)*alpha,
+      z: (prev[i].z||0) + ((p.z||0)-(prev[i].z||0))*alpha
+    }));
+  });
+  state.smoothed = out;
+  return out;
+}
+
+function infer(){
+  if (!state.running || !state.landmarker || video.readyState < 2) return;
+  if (video.currentTime === state.lastVideoTime) return;
+  state.lastVideoTime = video.currentTime;
+  const t0 = now();
+  const ts = Math.max(t0, state.lastTimestamp + 0.01);
+  state.lastTimestamp = ts;
+  let result;
+  try{ result = state.landmarker.detectForVideo(video, ts); }
+  catch(e){ console.warn(e); return; }
+  const dt = now() - t0;
+  state.inferenceTimes.push(dt);
+  if (state.inferenceTimes.length > 180) state.inferenceTimes.shift();
+  state.inferenceStamps.push(t0);
+  while (state.inferenceStamps.length && t0 - state.inferenceStamps[0] > 1000) state.inferenceStamps.shift();
+
+  state.rawPoses = result?.landmarks || [];
+  state.poses = smoothPoses(state.rawPoses);
+  state.frames++;
+  const detected = state.rawPoses.length > 0;
+  if (detected) state.detectedFrames++;
+  if (state.wasDetected && !detected) state.dropouts++;
+  state.wasDetected = detected;
+  trackEffectorSpeeds(t0);
+  if (state.mode === "explode") checkTargetHits(t0);
+}
+
+function trackEffectorSpeeds(t){
+  state.rawPoses.forEach((pose,pi)=>{
+    [KEY.lWrist, KEY.rWrist].forEach(i=>{
+      const p = pose[i]; if (!p) return;
+      const key = `${pi}:${i}`, prev = state.prevEffectors.get(key);
+      if (prev){
+        const dt = (t-prev.t)/1000;
+        if (dt > 0.005 && dt < 0.25){
+          const aspect = (video.videoWidth||16)/(video.videoHeight||9);
+          const speed = Math.hypot((p.x-prev.x)*aspect, p.y-prev.y) / dt;
+          if (speed < 8) state.fastestHand = Math.max(state.fastestHand, speed);
+        }
+      }
+      state.prevEffectors.set(key,{x:p.x,y:p.y,t});
+    });
+  });
+}
+
+function computeView(){
+  const W = canvas.width, H = canvas.height;
+  const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  const scale = Math.min(W/vw, H/vh);
+  const w = vw*scale, h = vh*scale;
+  state.view = {x:(W-w)/2, y:(H-h)/2, w, h};
+  return state.view;
+}
+function mapPoint(p){
+  const v = state.view;
+  return {
+    x: state.mirror ? v.x + v.w - p.x*v.w : v.x + p.x*v.w,
+    y: v.y + p.y*v.h
+  };
+}
+
+function makeBuildings(){
+  state.buildings = [];
+  let x = -0.02;
+  while (x < 1.02){
+    const w = 0.07 + Math.random()*0.075;
+    const h = 0.20 + Math.random()*0.34;
+    const windows = [];
+    const cols = Math.max(2, Math.round(w*46)), rows = Math.max(3, Math.round(h*22));
+    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++)
+      windows.push({r,c,lit:Math.random()<0.48});
+    state.buildings.push({x,w,h,cols,rows,windows,damage:0,seed:Math.random()});
+    x += w + 0.006;
+  }
+}
+
+function drawBackground(){
+  const W=canvas.width,H=canvas.height;
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#0a1230"); g.addColorStop(0.62,"#17264f"); g.addColorStop(1,"#2b1830");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.55)";
+  for (let i=0;i<70;i++){
+    const x=((i*137.5)%100)/100*W, y=((i*89.3)%42)/100*H;
+    ctx.fillRect(x,y,Math.max(1,W*0.0012),Math.max(1,W*0.0012));
+  }
+  ctx.beginPath(); ctx.arc(W*0.88,H*0.13,Math.min(W,H)*0.045,0,Math.PI*2);
+  ctx.fillStyle="#f6ead0"; ctx.fill();
+}
+
+function drawBuildings(alpha=1){
+  const W=canvas.width,H=canvas.height;
+  ctx.save(); ctx.globalAlpha=alpha;
+  for (const b of state.buildings){
+    const shrink = Math.min(0.55, b.damage*0.10);
+    const bw=b.w*W, bh=b.h*H*(1-shrink), bx=b.x*W, by=H-bh;
+    ctx.fillStyle = b.damage ? "#241a2e" : "#111a33";
+    ctx.beginPath();
+    ctx.moveTo(bx,H); ctx.lineTo(bx,by+bh*0.04);
+    const jag = 5;
+    for (let i=1;i<=jag;i++){
+      const xx=bx+bw*i/jag;
+      const yy=by + (b.damage ? Math.sin(i*12.9+b.seed*40)*bh*0.035 : 0);
+      ctx.lineTo(xx,yy);
+    }
+    ctx.lineTo(bx+bw,H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="rgba(120,150,220,.25)"; ctx.stroke();
+    const padX=bw*0.14, padY=bh*0.09;
+    const cw=(bw-padX*2)/b.cols, ch=(bh-padY*2)/b.rows;
+    for (const win of b.windows){
+      if (!win.lit || win.r < b.damage) continue;
+      ctx.fillStyle="rgba(255,205,92,.88)";
+      ctx.fillRect(bx+padX+win.c*cw+cw*0.18, by+padY+win.r*ch+ch*0.2, cw*0.58, ch*0.48);
+    }
+  }
+  ctx.restore();
+}
+
+function drawVideo(){
+  const mode = $("videoSelect").value;
+  if (mode === "off" || video.readyState < 2) return;
+  const v=state.view;
+  ctx.save();
+  ctx.globalAlpha = mode === "dim" ? 0.58 : 0.96;
+  ctx.beginPath(); ctx.rect(v.x,v.y,v.w,v.h); ctx.clip();
+  if (state.mirror){
+    ctx.translate(v.x+v.w, v.y); ctx.scale(-1,1);
+    ctx.drawImage(video,0,0,v.w,v.h);
+  }else{
+    ctx.drawImage(video,v.x,v.y,v.w,v.h);
+  }
+  ctx.restore();
+  ctx.strokeStyle="rgba(255,255,255,.18)";
+  ctx.strokeRect(v.x,v.y,v.w,v.h);
+}
+
+function drawSafeZone(){
+  if (state.mode !== "tester") return;
+  const v=state.view;
+  ctx.save();
+  ctx.setLineDash([10,9]);
+  ctx.strokeStyle="rgba(57,217,138,.75)";
+  ctx.lineWidth=Math.max(2,canvas.width*0.0016);
+  ctx.strokeRect(v.x+v.w*0.07, v.y+v.h*0.05, v.w*0.86, v.h*0.90);
+  ctx.setLineDash([]);
+  ctx.fillStyle="rgba(57,217,138,.9)";
+  ctx.font=`600 ${Math.max(13,canvas.width*0.011)}px -apple-system,sans-serif`;
+  ctx.fillText("SAFE ZONE — keep head, hands and feet inside", v.x+v.w*0.075, v.y+v.h*0.05-8);
+  ctx.restore();
+}
+
+function drawPoses(){
+  const unit = Math.min(canvas.width,canvas.height);
+  state.poses.forEach((pose,pi)=>{
+    const color = POSE_COLORS[pi % POSE_COLORS.length];
+    ctx.save();
+    ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.strokeStyle=color; ctx.lineWidth=Math.max(3,unit*0.006);
+    ctx.shadowColor="rgba(0,0,0,.65)"; ctx.shadowBlur=6;
+    for (const [a,b] of CONNECTIONS){
+      if (!pose[a] || !pose[b]) continue;
+      const pa=mapPoint(pose[a]), pb=mapPoint(pose[b]);
+      ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.stroke();
+    }
+    pose.forEach((p,i)=>{
+      const q=mapPoint(p);
+      const vis = p.visibility ?? 1;
+      ctx.beginPath();
+      ctx.arc(q.x,q.y,Math.max(3,unit*0.006),0,Math.PI*2);
+      ctx.fillStyle = vis < 0.45 ? "rgba(255,90,110,.95)" : "#ffffff";
+      ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+    });
+    for (const e of EFFECTORS){
+      const p=pose[e.i]; if(!p) continue;
+      const q=mapPoint(p), r=Math.max(15,unit*0.030);
+      ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2);
+      ctx.strokeStyle=e.color; ctx.lineWidth=Math.max(3,unit*0.005); ctx.stroke();
+      ctx.fillStyle="rgba(0,0,0,.55)";
+      const label=`P${pi+1} ${e.label}`;
+      ctx.font=`700 ${Math.max(12,unit*0.016)}px -apple-system,sans-serif`;
+      const tw=ctx.measureText(label).width;
+      ctx.fillRect(q.x-tw/2-5,q.y-r-24,tw+10,19);
+      ctx.fillStyle="#fff"; ctx.textAlign="center";
+      ctx.fillText(label,q.x,q.y-r-10);
+      ctx.textAlign="left";
+    }
+    ctx.restore();
+  });
+}
+
+function spawnTarget(t){
+  const g=state.game;
+  if (!g.active || state.targets.length>=3 || t<g.nextSpawn) return;
+  g.nextSpawn=t+850;
+  const x=0.14+Math.random()*0.72;
+  const y=0.20+Math.random()*0.56;
+  let bi=0,bd=1e9;
+  state.buildings.forEach((b,i)=>{ const d=Math.abs((b.x+b.w/2)-x); if(d<bd){bd=d;bi=i;} });
+  state.targets.push({x,y,r:0.052,born:t,ttl:4200,building:bi});
+  g.spawned++;
+}
+
+function explodeAt(x,y,power=1){
+  const W=canvas.width,H=canvas.height;
+  const colors=["#fff3b0","#ffb020","#ff5a3c","#8d99b8","#3a435e"];
+  for (let i=0;i<Math.round(70*power);i++){
+    const a=Math.random()*Math.PI*2, sp=(0.08+Math.random()*0.42)*power;
+    state.particles.push({
+      x:x*W,y:y*H,vx:Math.cos(a)*sp*W,vy:Math.sin(a)*sp*H-0.16*H,
+      life:0,max:650+Math.random()*850,size:2+Math.random()*7*power,
+      color:colors[i%colors.length],rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.02
+    });
+  }
+  state.rings.push({x:x*W,y:y*H,life:0,max:420,power});
+}
+
+function checkTargetHits(t){
+  const g=state.game;
+  if (!g.active) return;
+  const W=canvas.width,H=canvas.height;
+  const points=[];
+  state.poses.forEach(pose=>{
+    for (const e of EFFECTORS){
+      const p=pose[e.i]; if(!p) continue;
+      const q=mapPoint(p);
+      points.push({x:q.x/W,y:q.y/H,label:e.label});
+    }
+  });
+  state.targets = state.targets.filter(target=>{
+    if (t-target.born > target.ttl){ g.combo=0; return false; }
+    const hit = points.find(p=>Math.hypot((p.x-target.x)*W/H,p.y-target.y) < target.r*1.18);
+    if (!hit) return true;
+    g.combo = (t-g.lastHit < 2600) ? g.combo+1 : 1;
+    g.lastHit=t; g.hits++;
+    const gained=100+(g.combo-1)*25;
+    g.score+=gained;
+    const b=state.buildings[target.building];
+    if (b) b.damage=Math.min(6,b.damage+1);
+    explodeAt(target.x,target.y,1+Math.min(0.8,g.combo*0.08));
+    promptEl.textContent=`💥 ${hit.label} hit! +${gained}${g.combo>1?` · combo ×${g.combo}`:""}`;
+    return false;
+  });
+}
+
+function drawTargets(t){
+  if (state.mode!=="explode") return;
+  const W=canvas.width,H=canvas.height,unit=Math.min(W,H);
+  for (const target of state.targets){
+    const x=target.x*W,y=target.y*H,r=target.r*unit*(1+Math.sin(t/130)*0.05);
+    const left=1-(t-target.born)/target.ttl;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x,y,r*1.25,0,Math.PI*2);
+    ctx.strokeStyle="rgba(255,176,32,.75)"; ctx.lineWidth=4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,r*1.42,-Math.PI/2,-Math.PI/2+left*Math.PI*2);
+    ctx.strokeStyle="#ff5a3c"; ctx.lineWidth=6; ctx.stroke();
+    ctx.fillStyle="#c92f22";
+    ctx.beginPath(); ctx.roundRect(x-r*0.82,y-r*0.62,r*1.64,r*1.24,r*0.18); ctx.fill();
+    ctx.strokeStyle="#ffd166"; ctx.lineWidth=3; ctx.stroke();
+    ctx.fillStyle="#fff"; ctx.textAlign="center";
+    ctx.font=`900 ${r*0.52}px -apple-system,sans-serif`;
+    ctx.fillText("TNT",x,y+r*0.19);
+    ctx.strokeStyle="#ffd166"; ctx.beginPath();
+    ctx.moveTo(x+r*0.25,y-r*0.62); ctx.quadraticCurveTo(x+r*0.65,y-r*1.05,x+r*0.9,y-r*0.9); ctx.stroke();
+    ctx.fillStyle="#fff3b0"; ctx.beginPath(); ctx.arc(x+r*0.92,y-r*0.9,r*0.13,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawParticles(dt){
+  const H=canvas.height;
+  state.particles=state.particles.filter(p=>{
+    p.life+=dt; if(p.life>p.max) return false;
+    p.vy += H*0.00000085*dt*dt;
+    p.x+=p.vx*dt/1000; p.y+=p.vy*dt/1000; p.rot+=p.vr*dt;
+    const a=1-p.life/p.max;
+    ctx.save(); ctx.globalAlpha=a; ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.72);
+    ctx.restore();
+    return true;
+  });
+  state.rings=state.rings.filter(r=>{
+    r.life+=dt; if(r.life>r.max) return false;
+    const k=r.life/r.max;
+    ctx.save(); ctx.globalAlpha=(1-k)*0.8;
+    ctx.beginPath(); ctx.arc(r.x,r.y,20+k*150*r.power,0,Math.PI*2);
+    ctx.strokeStyle="#ffb020"; ctx.lineWidth=8*(1-k)+1; ctx.stroke();
+    ctx.restore();
+    return true;
+  });
+}
+
+function poseMetrics(){
+  const pose=state.rawPoses[0];
+  if (!pose) return null;
+  const ids=[KEY.head,KEY.lShoulder,KEY.rShoulder,KEY.lWrist,KEY.rWrist,KEY.lHip,KEY.rHip,KEY.lAnkle,KEY.rAnkle,KEY.lFoot,KEY.rFoot];
+  const pts=ids.map(i=>pose[i]).filter(Boolean);
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const inFrame=p=>p && p.x>0.03 && p.x<0.97 && p.y>0.03 && p.y<0.97 && (p.visibility??1)>0.35;
+  return {
+    minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys),
+    height:Math.max(...ys)-Math.min(...ys),
+    head:inFrame(pose[KEY.head]),
+    hands:inFrame(pose[KEY.lWrist])&&inFrame(pose[KEY.rWrist]),
+    hips:inFrame(pose[KEY.lHip])&&inFrame(pose[KEY.rHip]),
+    feet:inFrame(pose[KEY.lFoot])&&inFrame(pose[KEY.rFoot])
+  };
+}
+
+function updatePrompt(m){
+  if (state.mode==="explode"){
+    const g=state.game;
+    if (g.active){
+      const left=Math.max(0,Math.ceil((g.endsAt-now())/1000));
+      $("scoreSub").textContent=`${left}s left · ${g.hits} hits · combo ×${Math.max(1,g.combo)}`;
+      if (left<=0) endGame();
+    }
+    return;
+  }
+  if (!m){ promptEl.textContent="No body detected — step into view, improve lighting, or move back."; return; }
+  if (m.minY<0.05) promptEl.textContent="Head/hands are near the top — step back or tilt the camera up.";
+  else if (m.maxY>0.97) promptEl.textContent="Feet are cut off — step back or tilt the camera down.";
+  else if (m.minX<0.04||m.maxX>0.96) promptEl.textContent="You’re near a side edge — center yourself or step back.";
+  else if (m.height<0.45) promptEl.textContent="Tracking works, but you’re small in frame — step closer.";
+  else if (m.height>0.92) promptEl.textContent="Very tight framing — step back a little for jumps and side steps.";
+  else promptEl.textContent="✅ Good framing. Raise both hands, step sideways, crouch, and punch fast.";
+}
+
+function setCheck(id,label,ok){
+  const el=$(id);
+  el.textContent=`${ok?"●":"○"} ${label}`;
+  el.className=ok?"ok":"no";
+}
+
+let lastStats=0;
+function updateStats(t){
+  if (t-lastStats<240) return;
+  lastStats=t;
+  const times=[...state.inferenceTimes].sort((a,b)=>a-b);
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0;
+  const p95=times.length?times[Math.min(times.length-1,Math.floor(times.length*0.95))]:0;
+  $("stFps").textContent=`${Math.round(state.renderFps)} / ${state.inferenceStamps.length} fps`;
+  $("stInfer").textContent=times.length?`${avg.toFixed(1)} ms avg · ${p95.toFixed(1)} p95`:"—";
+  $("stModel").textContent=`${$("modelSelect").value} · ${state.delegate}`;
+  $("stPeople").textContent=String(state.rawPoses.length);
+  const m=poseMetrics();
+  $("stHeight").textContent=m?`${Math.round(m.height*100)}%`:"—";
+  $("stFound").textContent=state.frames?`${Math.round(state.detectedFrames/state.frames*100)}% of frames`:"—";
+  $("stDrop").textContent=String(state.dropouts);
+  $("stHand").textContent=state.fastestHand?`${state.fastestHand.toFixed(1)} frame-heights/s`:"—";
+  setCheck("ckHead","Head",!!m?.head);
+  setCheck("ckHands","Hands",!!m?.hands);
+  setCheck("ckHips","Hips",!!m?.hips);
+  setCheck("ckFeet","Feet",!!m?.feet);
+  updatePrompt(m);
+  if (state.mode==="explode") $("scoreBig").textContent=state.game.score.toLocaleString();
+}
+
+function draw(t){
+  const dt=Math.min(50,t-state.lastFrameAt);
+  if (dt>0) state.renderFps=state.renderFps*0.92+(1000/dt)*0.08;
+  state.lastFrameAt=t;
+  infer();
+  computeView();
+  drawBackground();
+  drawVideo();
+  drawBuildings(state.mode==="explode"?0.96:0.55);
+  drawSafeZone();
+  if (state.mode==="explode") spawnTarget(t);
+  drawTargets(t);
+  drawPoses();
+  drawParticles(dt);
+  updateStats(t);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+function setMode(mode){
+  state.mode=mode;
+  $("modeBtn").textContent=`Mode: ${mode==="explode"?"Explode":"Tester"}`;
+  $("modeBtn").setAttribute("aria-pressed",String(mode==="explode"));
+  $("explodeBtn").classList.toggle("hidden",mode!=="explode");
+  $("score").style.display=mode==="explode"?"block":"none";
+  promptEl.textContent=mode==="explode"
+    ? "Hit the TNT crates with your hands, feet, or head."
+    : "Stand where your whole body is inside the frame.";
+}
+function startGame(){
+  makeBuildings();
+  state.targets=[]; state.particles=[]; state.rings=[];
+  state.game={active:true,endsAt:now()+60000,score:0,combo:0,lastHit:0,hits:0,spawned:0,nextSpawn:0};
+  $("scoreBig").textContent="0";
+  promptEl.textContent="💥 Go! Punch, kick, or headbutt the TNT.";
+}
+function endGame(){
+  const g=state.game;
+  g.active=false; state.targets=[];
+  promptEl.textContent=`⏱ Time! Score ${g.score.toLocaleString()} · ${g.hits} hits. Press Start to play again.`;
+  $("scoreSub").textContent=`Finished · ${g.hits} hits`;
+}
+
+$("startBtn").addEventListener("click",()=>start(false));
+$("startFullscreenBtn").addEventListener("click",()=>start(true));
+$("fullscreenBtn").addEventListener("click",()=>goFullscreen().catch(()=>{}));
+$("mirrorBtn").addEventListener("click",e=>{
+  state.mirror=!state.mirror;
+  e.currentTarget.setAttribute("aria-pressed",String(state.mirror));
+});
+$("smoothBtn").addEventListener("click",e=>{
+  state.smooth=!state.smooth; state.smoothed=[];
+  e.currentTarget.setAttribute("aria-pressed",String(state.smooth));
+});
+$("modeBtn").addEventListener("click",()=>setMode(state.mode==="tester"?"explode":"tester"));
+$("explodeBtn").addEventListener("click",()=>{
+  if (!state.running){ start(false).then(()=>{ if(state.running) startGame(); }); }
+  else startGame();
+});
+$("cameraSelect").addEventListener("change",()=>{ if(state.running) startCamera().catch(err=>setStatus(err.message,"no")); });
+$("qualitySelect").addEventListener("change",()=>{ if(state.running) startCamera().catch(err=>setStatus(err.message,"no")); });
+$("modelSelect").addEventListener("change",async()=>{ if(state.running){ promptEl.textContent="Reloading pose model…"; await createLandmarker(); }});
+$("playersSelect").addEventListener("change",async()=>{ if(state.running){ promptEl.textContent="Reloading pose model…"; await createLandmarker(); }});
+$("copyBtn").addEventListener("click",async()=>{
+  const track=state.stream?.getVideoTracks?.()[0];
+  const s=track?.getSettings?.()||{};
+  const times=[...state.inferenceTimes].sort((a,b)=>a-b);
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0;
+  const report=[
+    "Pose tester report",
+    `Camera: ${track?.label||"unknown"} ${s.width||video.videoWidth}x${s.height||video.videoHeight} @ ${s.frameRate?Math.round(s.frameRate):"?"} fps`,
+    `Model: ${$("modelSelect").value}, delegate: ${state.delegate}, players setting: ${$("playersSelect").value}`,
+    `Render/inference: ${Math.round(state.renderFps)} / ${state.inferenceStamps.length} fps`,
+    `Inference: ${avg.toFixed(1)} ms avg`,
+    `Pose found: ${state.frames?Math.round(state.detectedFrames/state.frames*100):0}% of ${state.frames} frames; dropouts: ${state.dropouts}`,
+    `Fastest hand: ${state.fastestHand.toFixed(1)} frame-heights/s`,
+    state.mode==="explode"||state.game.score?`Explode score: ${state.game.score}, hits: ${state.game.hits}`:""
+  ].filter(Boolean).join("\n");
+  try{ await navigator.clipboard.writeText(report); $("copyBtn").textContent="Copied ✓"; }
+  catch{ $("copyBtn").textContent="Copy failed — screenshot stats"; }
+  setTimeout(()=>$("copyBtn").textContent="Copy test report",1800);
+});
+
+window.addEventListener("keydown",e=>{
+  if (e.key==="f"||e.key==="F") goFullscreen().catch(()=>{});
+  if (e.key==="m"||e.key==="M") $("mirrorBtn").click();
+  if (e.key==="1") setMode("tester");
+  if (e.key==="2") setMode("explode");
+  if (e.code==="Space" && state.mode==="explode"){ e.preventDefault(); startGame(); }
+});
+navigator.mediaDevices?.addEventListener?.("devicechange",refreshCameraList);
+</script>
+</body>
+</html>
