@@ -18,9 +18,9 @@ A hands-on, project-based curriculum built around **two VEX IQ Competition Kits*
 4. [Lab notebook template](templates/lab-notebook.md)
 5. [Optional parts and safety](docs/optional-parts-and-safety.md)
 
-## Assumptions to verify
+## Verified kit generation
 
-The inventory is based on the **VEX IQ Competition Kit (2nd generation), SKU 228-7980**. If your kits are 1st generation, the mechanical lessons still work; substitute the older Brain/controller/radio and note that built-in inertial sensing, USB-C battery charging, Optical Sensor, and 2nd-gen Distance Sensor features may differ.
+Both kits are **VEX IQ Competition Kit (2nd Generation), SKU 228-7980**, verified from VEX order confirmations #11908695 (Mar 9, 2022) and #11924332 (May 24, 2022).
 
 ## Learning rule
 

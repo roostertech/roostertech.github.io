@@ -2,7 +2,7 @@
 
 ## Assumed kit
 
-Two **VEX IQ Competition Kits (2nd generation)**. One kit is listed by VEX as 1,750+ parts and 6 Smart Motors; two kits therefore provide roughly 3,500+ parts and 12 Smart Motors before losses or substitutions.
+Two **VEX IQ Competition Kits (2nd generation), SKU 228-7980**, verified from VEX order confirmations #11908695 and #11924332. One kit is listed by VEX as 1,750+ parts and 6 Smart Motors; two kits therefore provide roughly 3,500+ parts and 12 Smart Motors before losses or substitutions.
 
 ## Electronics available from two kits
 
@@ -44,7 +44,7 @@ Two **VEX IQ Competition Kits (2nd generation)**. One kit is listed by VEX as 1,
 1. Photograph each bin before mixing kits.
 2. Label Brains, controllers, batteries, and motors A/B.
 3. Charge batteries and update firmware/VEXcode.
-4. Verify generation and sensor types; record substitutions in the lab notebook.
+4. Verify sensor types and record any substitutions or missing parts in the lab notebook.
 5. Create a shared test area: tape measure, floor grid, ramp, objects to manipulate, and a failure log.
 6. Keep one kit mostly intact as the reference/spares kit during early lessons.
 
