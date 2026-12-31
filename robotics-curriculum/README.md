@@ -2,6 +2,12 @@
 
 A hands-on, project-based curriculum built around **two VEX IQ Competition Kits**, a **Bambu Lab P2S Combo**, a **Seeed Studio XIAO Robot Board (ESP32-S3)**, MG90S servos, and common M2.5/M3 fasteners.
 
+## Read on the web
+
+https://roostertech.github.io/robotics-curriculum/
+
+The HTML version expands every lesson with step-by-step builds, diagrams, measurement tables, troubleshooting, images, and resource links.
+
 ## Format
 
 - **24 lessons**
