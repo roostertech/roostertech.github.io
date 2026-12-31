@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juggling Test — Mac + TV</title>
+<style>
+  :root{
+    --bg:#070b18; --panel:#10182e; --panel2:#16213d; --text:#f4f7ff; --muted:#a9b6d3;
+    --accent:#ffb020; --accent2:#ff5a3c; --good:#39d98a; --bad:#ff5a6e; --line:#2a3a63;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:grid; grid-template-rows:auto 1fr; overflow:hidden;
+  }
+  header{
+    display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center;
+    padding:10px 12px; background:linear-gradient(180deg,#131e3a,#0d1529);
+    border-bottom:1px solid var(--line); z-index:5;
+  }
+  .brand{font-weight:800; letter-spacing:.02em; margin-right:4px; white-space:nowrap}
+  .brand span{color:var(--accent)}
+  label{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px}
+  select,button{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line);
+    border-radius:9px; padding:7px 9px; font-size:13px; cursor:pointer;
+  }
+  button:hover,select:hover{border-color:#43588c}
+  button.primary{background:linear-gradient(180deg,#ffc44d,#ff9d1c); color:#231300; border-color:#ffcf7a; font-weight:800}
+  button[aria-pressed="true"]{background:#27406f; border-color:#5b7fc4}
+  button:disabled{opacity:.45; cursor:default}
+  .ballBtns{display:flex; gap:4px; align-items:center}
+  .ballBtns button{min-width:34px; font-weight:800}
+  .ballBtns button[aria-pressed="true"]{background:linear-gradient(180deg,#ffc44d,#ff9d1c); color:#231300; border-color:#ffcf7a}
+  .spacer{flex:1}
+  #stage{position:relative; min-height:0; background:#050812}
+  #stage:fullscreen{background:#050812}
+  canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .panel{
+    position:absolute; background:rgba(10,16,34,.78); border:1px solid rgba(90,120,190,.45);
+    border-radius:14px; padding:10px 12px; backdrop-filter:blur(8px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  #hud{left:12px; top:12px; font-size:15px; line-height:1.5; min-width:210px}
+  #hud .lives{font-size:26px; letter-spacing:2px; line-height:1.15}
+  #hud .row{display:flex; justify-content:space-between; gap:14px}
+  #hud .k{color:var(--muted)} #hud .v{font-variant-numeric:tabular-nums; font-weight:750}
+  #prompt{
+    left:50%; bottom:16px; transform:translateX(-50%); max-width:min(900px,94%);
+    text-align:center; font-size:clamp(17px,2.4vw,30px); font-weight:800; padding:10px 20px;
+    pointer-events:none; white-space:nowrap;
+  }
+  #startCard{
+    left:50%; top:50%; transform:translate(-50%,-50%); width:min(640px,92%);
+    padding:26px 28px; text-align:left;
+  }
+  #startCard h1{margin:0 0 8px; font-size:clamp(28px,4vw,44px); line-height:1.05}
+  #startCard h1 span{color:var(--accent)}
+  #startCard p{color:var(--muted); line-height:1.55; margin:8px 0}
+  #startCard ol{color:var(--muted); line-height:1.6; margin:10px 0 16px; padding-left:22px}
+  #startCard .actions{display:flex; gap:10px; flex-wrap:wrap}
+  #startCard button{font-size:16px; padding:11px 16px}
+  #status{margin-top:14px; font-size:14px; min-height:20px; color:var(--muted)}
+  .hidden{display:none !important}
+  @media (max-width:760px){ header{gap:6px} .brand{width:100%} #prompt{white-space:normal} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🤹 Juggling Test <span>Mac + TV</span></div>
+
+  <label>Balls
+    <span class="ballBtns" id="ballBtns">
+      <button data-balls="1" aria-pressed="true">1</button>
+      <button data-balls="2" aria-pressed="false">2</button>
+      <button data-balls="3" aria-pressed="false">3</button>
+    </span>
+  </label>
+  <label>Camera
+    <select id="cameraSelect"><option value="">Default camera</option></select>
+  </label>
+  <label>Quality
+    <select id="qualitySelect">
+      <option value="720p60" selected>720p · prefer 60 fps</option>
+      <option value="1080p30">1080p · 30 fps</option>
+      <option value="480p60">480p · prefer 60 fps</option>
+    </select>
+  </label>
+  <label>Video
+    <select id="videoSelect">
+      <option value="dim" selected>Dim</option>
+      <option value="full">Full</option>
+      <option value="off">Hands only</option>
+    </select>
+  </label>
+
+  <button id="mirrorBtn" aria-pressed="true" title="M">Mirror</button>
+  <button id="soundBtn" aria-pressed="true" title="S">Sound</button>
+  <div class="spacer"></div>
+  <button id="startGameBtn" class="primary hidden">▶ Start game</button>
+  <button id="fullscreenBtn" title="F">⛶ Fullscreen</button>
+</header>
+
+<main id="stage">
+  <canvas id="canvas"></canvas>
+  <video id="video" playsinline muted class="hidden"></video>
+
+  <section id="hud" class="panel hidden" aria-live="polite">
+    <div class="lives" id="hudLives">❤️❤️❤️❤️❤️</div>
+    <div class="row"><span class="k">Bounces</span><span class="v" id="hudScore">0</span></div>
+    <div class="row"><span class="k">Time</span><span class="v" id="hudTime">0.0s</span></div>
+    <div class="row"><span class="k">Best</span><span class="v" id="hudBest">—</span></div>
+    <div class="row"><span class="k">Tracking</span><span class="v" id="hudTrack">—</span></div>
+  </section>
+
+  <div id="prompt" class="panel hidden">👍 Thumbs up to start</div>
+
+  <section id="startCard" class="panel">
+    <h1>Keep the balls<br><span>in the air!</span></h1>
+    <p>Bounce each ball back up with your hand. A ball that drops off the bottom costs <b>1 life</b> — you start with <b>5 lives</b>. Pick 1, 2, or 3 balls up top.</p>
+    <ol>
+      <li>Connect the Mac to the TV with HDMI and turn on the TV’s Game Mode.</li>
+      <li>Stand where the camera sees your upper body and both hands.</li>
+      <li>Click Start, allow camera access, then give a <b>thumbs up 👍</b> to begin.</li>
+    </ol>
+    <div class="actions">
+      <button id="startBtn" class="primary">Start camera</button>
+      <button id="startFullscreenBtn">Start + fullscreen</button>
+    </div>
+    <div id="status">Video stays on this Mac. Only the tracking models download from Google/jsDelivr.</div>
+  </section>
+</main>
+
+<script type="module">
+import { FilesetResolver, PoseLandmarker, HandLandmarker }
+  from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $ = id => document.getElementById(id);
+const stage = $("stage"), canvas = $("canvas"), ctx = canvas.getContext("2d"), video = $("video");
+const startCard = $("startCard"), statusEl = $("status"), promptEl = $("prompt"), hudEl = $("hud");
+
+const POSE_MODEL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+const HAND_MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const HAND_CONNECTIONS = [
+  [0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+  [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]
+];
+const BALL_COLORS = [
+  {main:"#ff5a3c", light:"#ffb59d", dark:"#b02a16"},
+  {main:"#ffb020", light:"#ffe3a3", dark:"#b06f00"},
+  {main:"#4dc3ff", light:"#bde7ff", dark:"#1668a8"}
+];
+
+const state = {
+  running:false, starting:false, stream:null, mirror:true, sound:true,
+  poseLm:null, handLm:null, delegate:"—",
+  poses:[], hands:[], view:{x:0,y:0,w:0,h:0},
+  lastVideoTime:-1, lastTimestamp:0, lastFrameAt:performance.now(),
+  renderFps:0, inferMs:0, inferStamps:[],
+  paddles:[], prevPaddles:new Map(), mouse:{x:0,y:0,at:-1e9},
+  phase:"ready",           // ready | countdown | playing | gameover
+  ballCount:1, balls:[], particles:[], floaters:[],
+  lives:5, bounces:0, startedAt:0, countdownEnds:0,
+  thumbSince:0, thumbArmed:true, thumbSeen:false, flash:0, shake:0,
+  best: JSON.parse(localStorage.getItem("juggle-best") || "{}")
+};
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+function now(){ return performance.now(); }
+function setStatus(msg){ statusEl.textContent = msg; }
+
+function resize(){
+  const r = stage.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.max(2, Math.round(r.width * dpr));
+  canvas.height = Math.max(2, Math.round(r.height * dpr));
+}
+new ResizeObserver(resize).observe(stage);
+window.addEventListener("resize", resize);
+resize();
+
+/* ---------- models + camera ---------- */
+
+async function createModels(){
+  setStatus("Loading hand + pose models…");
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
+  let lastError;
+  for (const delegate of ["GPU","CPU"]){
+    try{
+      state.handLm = await HandLandmarker.createFromOptions(vision, {
+        baseOptions:{ modelAssetPath:HAND_MODEL, delegate },
+        runningMode:"VIDEO", numHands:2,
+        minHandDetectionConfidence:0.5, minHandPresenceConfidence:0.5, minTrackingConfidence:0.5
+      });
+      state.poseLm = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions:{ modelAssetPath:POSE_MODEL, delegate },
+        runningMode:"VIDEO", numPoses:1,
+        minPoseDetectionConfidence:0.5, minPosePresenceConfidence:0.5, minTrackingConfidence:0.5
+      });
+      state.delegate = delegate;
+      return;
+    }catch(e){ lastError = e; console.warn(delegate, e); }
+  }
+  throw lastError || new Error("Could not create tracking models");
+}
+
+function qualityConstraints(){
+  const q = $("qualitySelect").value;
+  if (q === "1080p30") return {width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30, max:30}};
+  if (q === "480p60")  return {width:{ideal:854},  height:{ideal:480},  frameRate:{ideal:60}};
+  return {width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:60}};
+}
+
+async function startCamera(){
+  if (state.stream) state.stream.getTracks().forEach(t=>t.stop());
+  const deviceId = $("cameraSelect").value;
+  const vc = { ...qualityConstraints() };
+  if (deviceId) vc.deviceId = {exact:deviceId}; else vc.facingMode = "user";
+  state.stream = await navigator.mediaDevices.getUserMedia({video:vc, audio:false});
+  video.srcObject = state.stream;
+  await video.play();
+  state.lastVideoTime = -1;
+  await refreshCameraList();
+}
+
+async function refreshCameraList(){
+  try{
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d=>d.kind==="videoinput");
+    const current = state.stream?.getVideoTracks?.()[0]?.getSettings?.().deviceId || $("cameraSelect").value;
+    $("cameraSelect").innerHTML = "";
+    cams.forEach((cam,i)=>{
+      const opt = document.createElement("option");
+      opt.value = cam.deviceId;
+      opt.textContent = cam.label || `Camera ${i+1}`;
+      if (cam.deviceId === current) opt.selected = true;
+      $("cameraSelect").appendChild(opt);
+    });
+    if (!cams.length) $("cameraSelect").innerHTML = '<option value="">Default camera</option>';
+  }catch(e){ console.warn(e); }
+}
+
+async function start(fullscreen=false){
+  if (state.starting) return;
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
+    setStatus("Camera access needs HTTPS or localhost. Open this page from GitHub Pages, or serve it locally.");
+    return;
+  }
+  state.starting = true;
+  $("startBtn").disabled = true;
+  try{
+    if (!state.handLm) await createModels();
+    setStatus("Starting camera…");
+    await startCamera();
+    state.running = true;
+    startCard.classList.add("hidden");
+    hudEl.classList.remove("hidden");
+    promptEl.classList.remove("hidden");
+    $("startGameBtn").classList.remove("hidden");
+    resetToReady();
+    if (fullscreen) await goFullscreen().catch(()=>{});
+  }catch(e){
+    console.error(e);
+    setStatus(e?.name === "NotAllowedError"
+      ? "Camera permission was denied. Allow it in the browser’s site settings, then try again."
+      : `Could not start: ${e?.message || e}`);
+    startCard.classList.remove("hidden");
+  }finally{
+    state.starting = false;
+    $("startBtn").disabled = false;
+  }
+}
+
+async function goFullscreen(){
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await stage.requestFullscreen();
+}
+
+/* ---------- tracking ---------- */
+
+function computeView(){
+  const W = canvas.width, H = canvas.height;
+  const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  const scale = Math.min(W/vw, H/vh);
+  const w = vw*scale, h = vh*scale;
+  state.view = {x:(W-w)/2, y:(H-h)/2, w, h};
+  return state.view;
+}
+function mapPoint(p){
+  const v = state.view;
+  return { x: state.mirror ? v.x + v.w - p.x*v.w : v.x + p.x*v.w, y: v.y + p.y*v.h };
+}
+
+function infer(){
+  if (!state.running || !state.handLm || video.readyState < 2) return;
+  if (video.currentTime === state.lastVideoTime) return;
+  state.lastVideoTime = video.currentTime;
+  const t0 = now();
+  const ts = Math.max(t0, state.lastTimestamp + 0.01);
+  state.lastTimestamp = ts;
+  try{
+    const hr = state.handLm.detectForVideo(video, ts);
+    state.hands = (hr?.landmarks || []).map((lm,i)=>({
+      landmarks: lm,
+      label: hr.handedness?.[i]?.[0]?.categoryName || `Hand${i}`
+    }));
+  }catch(e){ console.warn(e); }
+  try{
+    const pr = state.poseLm.detectForVideo(video, ts + 0.005);
+    state.poses = pr?.landmarks || [];
+  }catch(e){ console.warn(e); }
+  state.inferMs = state.inferMs*0.85 + (now()-t0)*0.15;
+  state.inferStamps.push(t0);
+  while (state.inferStamps.length && t0 - state.inferStamps[0] > 1000) state.inferStamps.shift();
+  updatePaddles(t0);
+  updateThumb(t0);
+}
+
+function isThumbsUp(lm){
+  // Thumb extended upward; the other four fingers curled.
+  const wrist = lm[0], thumbTip = lm[4], thumbIp = lm[3], thumbMcp = lm[2];
+  const palmSize = Math.hypot(lm[9].x-wrist.x, lm[9].y-wrist.y) || 0.1;
+  const thumbUp = thumbTip.y < thumbIp.y - palmSize*0.25
+               && thumbTip.y < thumbMcp.y - palmSize*0.55
+               && thumbTip.y < wrist.y - palmSize*0.9;
+  if (!thumbUp) return false;
+  let curled = 0;
+  for (const [tip,pip] of [[8,6],[12,10],[16,14],[20,18]]){
+    const dTip = Math.hypot(lm[tip].x-wrist.x, lm[tip].y-wrist.y);
+    const dPip = Math.hypot(lm[pip].x-wrist.x, lm[pip].y-wrist.y);
+    if (dTip < dPip*1.12) curled++;
+  }
+  return curled >= 3;
+}
+
+function updateThumb(t){
+  const seen = state.hands.some(h=>isThumbsUp(h.landmarks));
+  state.thumbSeen = seen;
+  if (!seen){ state.thumbSince = 0; state.thumbArmed = true; return; }
+  if (!state.thumbArmed) return;
+  if (!state.thumbSince) state.thumbSince = t;
+  if ((state.phase === "ready" || state.phase === "gameover") && t - state.thumbSince > 650){
+    state.thumbArmed = false;   // must lower the thumb before it can trigger again
+    state.thumbSince = 0;
+    startGame();
+  }
+}
+
+function updatePaddles(t){
+  computeView();
+  const unit = Math.min(canvas.width, canvas.height);
+  const next = [];
+  for (const hand of state.hands){
+    const lm = hand.landmarks;
+    const pts = [0,5,9,13,17].map(i=>mapPoint(lm[i]));
+    const cx = pts.reduce((s,p)=>s+p.x,0)/pts.length;
+    const cy = pts.reduce((s,p)=>s+p.y,0)/pts.length;
+    const wrist = mapPoint(lm[0]), mid = mapPoint(lm[9]);
+    const r = clamp(Math.hypot(mid.x-wrist.x, mid.y-wrist.y)*1.25, unit*0.045, unit*0.11);
+    next.push({id:"hand:"+hand.label, x:cx, y:cy, r, kind:"hand", landmarks:lm});
+  }
+  if (!next.length && state.poses[0]){
+    // Fallback: pose wrists when hands are too far/small for the hand model.
+    for (const [i,id] of [[15,"wrist:L"],[16,"wrist:R"]]){
+      const p = state.poses[0][i];
+      if (p && (p.visibility ?? 1) > 0.4){
+        const q = mapPoint(p);
+        next.push({id, x:q.x, y:q.y, r:unit*0.065, kind:"wrist"});
+      }
+    }
+  }
+  if (t - state.mouse.at < 2500 && !next.length){
+    next.push({id:"mouse", x:state.mouse.x, y:state.mouse.y, r:unit*0.065, kind:"mouse"});
+  }
+  for (const p of next){
+    const prev = state.prevPaddles.get(p.id);
+    p.vx = 0; p.vy = 0;
+    if (prev){
+      const dt = (t - prev.t)/1000;
+      if (dt > 0.004 && dt < 0.2 && Math.hypot(p.x-prev.x, p.y-prev.y) < canvas.width*0.35){
+        p.vx = clamp((p.x-prev.x)/dt, -canvas.width*2.2, canvas.width*2.2);
+        p.vy = clamp((p.y-prev.y)/dt, -canvas.height*2.2, canvas.height*2.2);
+      }
+    }
+    state.prevPaddles.set(p.id, {x:p.x, y:p.y, t});
+  }
+  state.paddles = next;
+}
+
+/* ---------- game ---------- */
+
+function makeBalls(){
+  const W = canvas.width, H = canvas.height, unit = Math.min(W,H);
+  state.balls = [];
+  for (let i=0;i<state.ballCount;i++){
+    state.balls.push({
+      i, x: W*(0.5 + (i-(state.ballCount-1)/2)*0.22), y: H*0.20,
+      vx:0, vy:0, r: unit*0.040, spin:0, angle:0,
+      spawnAt: 0, active:false, lastHitAt:0, trail:[]
+    });
+  }
+}
+
+function resetToReady(){
+  state.phase = "ready";
+  state.lives = 5; state.bounces = 0;
+  makeBalls();
+  promptEl.textContent = "👍 Thumbs up to start";
+  updateHud(0);
+}
+
+function startGame(){
+  if (!state.running) return;
+  state.phase = "countdown";
+  state.lives = 5; state.bounces = 0;
+  state.particles = []; state.floaters = [];
+  makeBalls();
+  const t = now();
+  state.countdownEnds = t + 1600;
+  state.balls.forEach((b,i)=>{ b.spawnAt = state.countdownEnds + i*650; });
+  promptEl.textContent = "Ready…";
+  beep(440, 0.09, "sine", 0.12);
+  updateHud(0);
+}
+
+function endGame(){
+  state.phase = "gameover";
+  const secs = (now()-state.startedAt)/1000;
+  const key = String(state.ballCount);
+  const prevBest = state.best[key];
+  if (!prevBest || state.bounces > prevBest.bounces){
+    state.best[key] = {bounces:state.bounces, secs:Math.round(secs*10)/10};
+    localStorage.setItem("juggle-best", JSON.stringify(state.best));
+  }
+  promptEl.textContent = `Game over — ${state.bounces} bounces in ${secs.toFixed(1)}s · 👍 to play again`;
+  beep(196, 0.35, "triangle", 0.16);
+  setTimeout(()=>beep(147, 0.45, "triangle", 0.16), 220);
+  updateHud(secs);
+}
+
+function dropBall(ball, t){
+  state.lives--;
+  state.flash = t; state.shake = t;
+  burst(ball.x, canvas.height - 6, "#ff5a6e", 26);
+  addFloater(ball.x, canvas.height*0.88, "-1 ❤️", "#ff8fa0");
+  beep(160, 0.22, "sawtooth", 0.10);
+  if (state.lives <= 0){
+    ball.active = false;
+    endGame();
+    return;
+  }
+  promptEl.textContent = `Dropped! ${state.lives} ${state.lives===1?"life":"lives"} left`;
+  // Respawn the same ball from the top so the ball count stays as selected.
+  ball.active = false;
+  ball.spawnAt = t + 950;
+  ball.x = canvas.width*(0.25 + Math.random()*0.5);
+  ball.y = canvas.height*0.14;
+  ball.vx = (Math.random()-0.5)*canvas.width*0.12;
+  ball.vy = 0;
+  ball.trail = [];
+}
+
+function updateGame(dtMs, t){
+  const W = canvas.width, H = canvas.height;
+  if (state.phase === "countdown"){
+    const left = state.countdownEnds - t;
+    promptEl.textContent = left > 1050 ? "Ready… 3" : left > 550 ? "Ready… 2" : left > 0 ? "Ready… 1" : "🤹 Go!";
+    if (left <= 0){
+      state.phase = "playing";
+      state.startedAt = t;
+      promptEl.textContent = "Bounce the ball with your hand!";
+    }
+  }
+  if (state.phase !== "playing" && state.phase !== "countdown") return;
+
+  const dt = Math.min(dtMs, 34)/1000;
+  const elapsed = state.phase === "playing" ? (t-state.startedAt)/1000 : 0;
+  const ramp = 1 + Math.min(0.35, elapsed/240);          // gentle speed-up over ~4 min
+  const gravity = H*1.55*ramp;
+
+  for (const ball of state.balls){
+    if (!ball.active){
+      if (t >= ball.spawnAt && state.phase === "playing"){
+        ball.active = true;
+        if (!ball.vx) ball.vx = (Math.random()-0.5)*W*0.10;
+      } else continue;
+    }
+    ball.vy += gravity*dt;
+    ball.x += ball.vx*dt;
+    ball.y += ball.vy*dt;
+    ball.angle += ball.spin*dt;
+    ball.trail.push({x:ball.x, y:ball.y});
+    if (ball.trail.length > 9) ball.trail.shift();
+
+    if (ball.x < ball.r){ ball.x = ball.r; ball.vx = Math.abs(ball.vx)*0.92; }
+    if (ball.x > W-ball.r){ ball.x = W-ball.r; ball.vx = -Math.abs(ball.vx)*0.92; }
+    if (ball.y < ball.r){ ball.y = ball.r; ball.vy = Math.abs(ball.vy)*0.6; }
+
+    // Hand bounce: circle vs palm paddle.
+    for (const p of state.paddles){
+      const dx = ball.x-p.x, dy = ball.y-p.y;
+      const dist = Math.hypot(dx,dy), minDist = ball.r + p.r;
+      if (dist >= minDist || t-ball.lastHitAt < 140) continue;
+      const nx = dist > 0.001 ? dx/dist : 0, ny = dist > 0.001 ? dy/dist : -1;
+      ball.x = p.x + nx*minDist;
+      ball.y = p.y + ny*minDist;
+      const offset = clamp(dx/p.r, -1, 1);
+      const handBoost = clamp(-p.vy, 0, H*1.1);
+      ball.vy = -Math.max(H*0.92*ramp, H*0.78 + handBoost*0.55);
+      ball.vx = clamp(offset*W*0.34 + p.vx*0.45 + ball.vx*0.25, -W*0.55, W*0.55);
+      ball.spin = clamp(ball.vx/W*9, -7, 7);
+      ball.lastHitAt = t;
+      state.bounces++;
+      burst(ball.x, ball.y+ball.r*0.6, BALL_COLORS[ball.i].main, 10);
+      beep(520 + Math.min(500, state.bounces*14), 0.07, "sine", 0.10);
+      if (state.bounces % 10 === 0) addFloater(ball.x, ball.y-ball.r*2.2, `${state.bounces}!`, "#ffd166");
+      break;
+    }
+
+    if (ball.y - ball.r > H) dropBall(ball, t);
+    if (state.phase === "gameover") break;
+  }
+
+  // Simple ball-vs-ball bounce so 2–3 balls don't pass through each other.
+  const act = state.balls.filter(b=>b.active);
+  for (let i=0;i<act.length;i++) for (let j=i+1;j<act.length;j++){
+    const a = act[i], b = act[j];
+    const dx = b.x-a.x, dy = b.y-a.y, dist = Math.hypot(dx,dy), min = a.r+b.r;
+    if (dist > 0.001 && dist < min){
+      const nx = dx/dist, ny = dy/dist, push = (min-dist)/2;
+      a.x -= nx*push; a.y -= ny*push; b.x += nx*push; b.y += ny*push;
+      const rvx = b.vx-a.vx, rvy = b.vy-a.vy, vn = rvx*nx + rvy*ny;
+      if (vn < 0){
+        a.vx += vn*nx; a.vy += vn*ny;
+        b.vx -= vn*nx; b.vy -= vn*ny;
+      }
+    }
+  }
+}
+
+function burst(x,y,color,n){
+  for (let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, sp = 60+Math.random()*320;
+    state.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-90,life:0,max:420+Math.random()*380,color,size:2+Math.random()*4});
+  }
+}
+function addFloater(x,y,text,color){
+  state.floaters.push({x,y,text,color,life:0,max:1100});
+}
+
+/* ---------- sound ---------- */
+let audioCtx = null;
+function beep(freq, dur, type="sine", gain=0.1){
+  if (!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch(e){ /* sound is optional */ }
+}
+
+/* ---------- drawing ---------- */
+
+function drawBackground(t){
+  const W=canvas.width,H=canvas.height;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"#0a1230"); g.addColorStop(0.65,"#17264f"); g.addColorStop(1,"#2b1830");
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.5)";
+  for (let i=0;i<70;i++){
+    const x=((i*137.5)%100)/100*W, y=((i*89.3)%42)/100*H;
+    ctx.fillRect(x,y,Math.max(1,W*0.0012),Math.max(1,W*0.0012));
+  }
+  // Danger zone at the bottom.
+  const dz = ctx.createLinearGradient(0,H*0.9,0,H);
+  dz.addColorStop(0,"rgba(255,90,110,0)"); dz.addColorStop(1,"rgba(255,90,110,.30)");
+  ctx.fillStyle=dz; ctx.fillRect(0,H*0.9,W,H*0.1);
+  ctx.fillStyle="rgba(255,120,140,.85)";
+  ctx.fillRect(0,H-3,W,3);
+  if (t-state.flash < 260){
+    ctx.fillStyle=`rgba(255,60,80,${0.20*(1-(t-state.flash)/260)})`;
+    ctx.fillRect(0,0,W,H);
+  }
+}
+
+function drawVideo(){
+  const mode = $("videoSelect").value;
+  if (mode === "off" || video.readyState < 2) return;
+  const v=state.view;
+  ctx.save();
+  ctx.globalAlpha = mode === "dim" ? 0.50 : 0.94;
+  ctx.beginPath(); ctx.rect(v.x,v.y,v.w,v.h); ctx.clip();
+  if (state.mirror){
+    ctx.translate(v.x+v.w, v.y); ctx.scale(-1,1);
+    ctx.drawImage(video,0,0,v.w,v.h);
+  }else ctx.drawImage(video,v.x,v.y,v.w,v.h);
+  ctx.restore();
+}
+
+function drawPaddles(t){
+  const unit = Math.min(canvas.width,canvas.height);
+  for (const p of state.paddles){
+    ctx.save();
+    if (p.landmarks){
+      ctx.strokeStyle="rgba(57,217,138,.85)";
+      ctx.lineWidth=Math.max(2,unit*0.004); ctx.lineCap="round";
+      for (const [a,b] of HAND_CONNECTIONS){
+        const pa=mapPoint(p.landmarks[a]), pb=mapPoint(p.landmarks[b]);
+        ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.stroke();
+      }
+    }
+    const pulse = 1 + Math.sin(t/160)*0.04;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);
+    ctx.fillStyle="rgba(57,217,138,.16)"; ctx.fill();
+    ctx.strokeStyle="#39d98a"; ctx.lineWidth=Math.max(3,unit*0.005); ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(4,unit*0.008),0,Math.PI*2);
+    ctx.fillStyle="#39d98a"; ctx.fill();
+    ctx.restore();
+  }
+  if (state.running && !state.paddles.length && state.phase !== "gameover"){
+    ctx.save();
+    ctx.fillStyle="rgba(255,176,32,.95)";
+    ctx.font=`800 ${Math.max(16,unit*0.026)}px -apple-system,sans-serif`;
+    ctx.textAlign="center";
+    ctx.fillText("✋ Show your hands to the camera", canvas.width/2, canvas.height*0.12);
+    ctx.restore();
+  }
+}
+
+function drawBall(ball, t, preview=false){
+  const c = BALL_COLORS[ball.i % BALL_COLORS.length];
+  ctx.save();
+  if (!preview){
+    ball.trail.forEach((pt,i)=>{
+      ctx.beginPath();
+      ctx.arc(pt.x,pt.y,ball.r*(0.35+0.6*i/ball.trail.length),0,Math.PI*2);
+      ctx.fillStyle=c.main; ctx.globalAlpha=0.05+0.10*i/ball.trail.length; ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+  const bob = preview ? Math.sin(t/420 + ball.i*2.1)*ball.r*0.35 : 0;
+  const x=ball.x, y=ball.y+bob;
+  const g=ctx.createRadialGradient(x-ball.r*0.35,y-ball.r*0.4,ball.r*0.15,x,y,ball.r);
+  g.addColorStop(0,c.light); g.addColorStop(0.55,c.main); g.addColorStop(1,c.dark);
+  ctx.beginPath(); ctx.arc(x,y,ball.r,0,Math.PI*2);
+  ctx.fillStyle=g; ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.65)"; ctx.lineWidth=2; ctx.stroke();
+  // Curved stripe so spin is visible.
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x,y,ball.r,0,Math.PI*2); ctx.clip();
+  ctx.translate(x,y); ctx.rotate(ball.angle);
+  ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.lineWidth=ball.r*0.22;
+  ctx.beginPath(); ctx.arc(0,-ball.r*1.25,ball.r*1.25,Math.PI*0.25,Math.PI*0.75); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawThumbProgress(t){
+  if (!state.thumbSeen || !state.thumbSince) return;
+  if (state.phase !== "ready" && state.phase !== "gameover") return;
+  const k = clamp((t-state.thumbSince)/650, 0, 1);
+  const unit = Math.min(canvas.width,canvas.height);
+  const x=canvas.width/2, y=canvas.height*0.30, r=unit*0.075;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle="rgba(10,16,34,.72)"; ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,r,-Math.PI/2,-Math.PI/2+k*Math.PI*2);
+  ctx.strokeStyle="#39d98a"; ctx.lineWidth=unit*0.012; ctx.stroke();
+  ctx.font=`${r*0.95}px -apple-system,sans-serif`;
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("👍",x,y+2);
+  ctx.restore();
+}
+
+function drawParticles(dtMs){
+  const dt = dtMs/1000;
+  state.particles = state.particles.filter(p=>{
+    p.life += dtMs; if (p.life > p.max) return false;
+    p.vy += canvas.height*1.1*dt;
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    ctx.save(); ctx.globalAlpha = 1-p.life/p.max;
+    ctx.fillStyle=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    return true;
+  });
+  state.floaters = state.floaters.filter(f=>{
+    f.life += dtMs; if (f.life > f.max) return false;
+    const k = f.life/f.max;
+    ctx.save(); ctx.globalAlpha = 1-k;
+    ctx.fillStyle=f.color; ctx.textAlign="center";
+    ctx.font=`900 ${Math.min(canvas.width,canvas.height)*0.045}px -apple-system,sans-serif`;
+    ctx.fillText(f.text, f.x, f.y - k*canvas.height*0.07);
+    ctx.restore();
+    return true;
+  });
+}
+
+function updateHud(elapsedSecs){
+  $("hudLives").textContent = "❤️".repeat(Math.max(0,state.lives)) + "🖤".repeat(Math.max(0,5-state.lives));
+  $("hudScore").textContent = String(state.bounces);
+  $("hudTime").textContent = `${elapsedSecs.toFixed(1)}s`;
+  const best = state.best[String(state.ballCount)];
+  $("hudBest").textContent = best ? `${best.bounces} bounces · ${best.secs}s` : "—";
+  const track = state.hands.length ? `${state.hands.length} hand${state.hands.length>1?"s":""}`
+    : state.poses.length ? "wrists" : "none";
+  $("hudTrack").textContent = `${track} · ${state.inferStamps.length} fps`;
+}
+
+let lastHud = 0;
+function draw(t){
+  const dtMs = Math.min(50, t-state.lastFrameAt);
+  if (dtMs > 0) state.renderFps = state.renderFps*0.92 + (1000/dtMs)*0.08;
+  state.lastFrameAt = t;
+  infer();
+  computeView();
+  updateGame(dtMs, t);
+
+  ctx.save();
+  if (t-state.shake < 220){
+    const s = (1-(t-state.shake)/220)*7;
+    ctx.translate((Math.random()-0.5)*s, (Math.random()-0.5)*s);
+  }
+  drawBackground(t);
+  drawVideo();
+  if (state.phase === "ready" || state.phase === "gameover"){
+    if (!state.balls.length) makeBalls();
+    state.balls.forEach(b=>drawBall(b,t,true));
+  }else{
+    state.balls.filter(b=>b.active).forEach(b=>drawBall(b,t));
+    // Incoming-ball warning arrows for respawns.
+    for (const b of state.balls){
+      if (!b.active && state.phase==="playing" && b.spawnAt-t < 950 && b.spawnAt > t){
+        ctx.save();
+        ctx.fillStyle=BALL_COLORS[b.i].main;
+        ctx.font=`900 ${Math.min(canvas.width,canvas.height)*0.05}px -apple-system,sans-serif`;
+        ctx.textAlign="center";
+        ctx.fillText("⬇", b.x, canvas.height*0.09);
+        ctx.restore();
+      }
+    }
+  }
+  drawPaddles(t);
+  drawParticles(dtMs);
+  drawThumbProgress(t);
+  ctx.restore();
+
+  if (t-lastHud > 200){
+    lastHud = t;
+    updateHud(state.phase==="playing" ? (t-state.startedAt)/1000
+      : state.phase==="gameover" ? (state.best[String(state.ballCount)]?.secs || 0) : 0);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+/* ---------- controls ---------- */
+
+function setBallCount(n){
+  state.ballCount = n;
+  document.querySelectorAll("#ballBtns button").forEach(b=>{
+    b.setAttribute("aria-pressed", String(Number(b.dataset.balls) === n));
+  });
+  if (state.phase === "ready" || state.phase === "gameover") resetToReady();
+}
+document.querySelectorAll("#ballBtns button").forEach(b=>{
+  b.addEventListener("click", ()=>setBallCount(Number(b.dataset.balls)));
+});
+
+$("startBtn").addEventListener("click", ()=>start(false));
+$("startFullscreenBtn").addEventListener("click", ()=>start(true));
+$("startGameBtn").addEventListener("click", startGame);
+$("fullscreenBtn").addEventListener("click", ()=>goFullscreen().catch(()=>{}));
+$("mirrorBtn").addEventListener("click", e=>{
+  state.mirror = !state.mirror;
+  e.currentTarget.setAttribute("aria-pressed", String(state.mirror));
+});
+$("soundBtn").addEventListener("click", e=>{
+  state.sound = !state.sound;
+  e.currentTarget.setAttribute("aria-pressed", String(state.sound));
+});
+$("cameraSelect").addEventListener("change", ()=>{ if (state.running) startCamera().catch(()=>{}); });
+$("qualitySelect").addEventListener("change", ()=>{ if (state.running) startCamera().catch(()=>{}); });
+
+stage.addEventListener("pointermove", e=>{
+  const r = canvas.getBoundingClientRect();
+  state.mouse.x = (e.clientX-r.left) * canvas.width/r.width;
+  state.mouse.y = (e.clientY-r.top) * canvas.height/r.height;
+  state.mouse.at = now();
+});
+
+window.addEventListener("keydown", e=>{
+  const k = e.key.toLowerCase();
+  if (k === "f") goFullscreen().catch(()=>{});
+  else if (k === "m") $("mirrorBtn").click();
+  else if (k === "s") $("soundBtn").click();
+  else if (k === " "){ e.preventDefault(); if (state.running) startGame(); }
+  else if (["1","2","3"].includes(k)) setBallCount(Number(k));
+});
+</script>
+</body>
+</html>
